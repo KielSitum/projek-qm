@@ -3,30 +3,35 @@
 @section('title', 'Library Laporan · Portal Kinerja dan Mutu Audit')
 
 @section('content')
-<nav class="tabs" aria-label="Kategori dokumen">
-    @foreach ($kategoris as $k)
-        <a href="{{ route('library-laporan.index', ['kategori' => $k->id]) }}" @if($aktif && $k->id === $aktif->id) aria-current="page" @endif>{{ $k->judul }}</a>
-    @endforeach
-</nav>
-
 @if ($aktif)
-    <h3>{{ $aktif->judul }}</h3>
-    <form class="toolbar" method="GET" action="{{ route('library-laporan.index') }}" style="justify-content:flex-start">
-        <input type="hidden" name="kategori" value="{{ $aktif->id }}">
-        @if ($aktif->jenisDokumens->isNotEmpty())
-            <label>Jenis dokumen
-                <select name="jenis" onchange="this.form.submit()">
-                    <option value="0">Semua jenis</option>
-                    @foreach ($aktif->jenisDokumens as $j)
-                        <option value="{{ $j->id }}" @selected($j->id === $jenisId)>{{ $j->nama }}</option>
-                    @endforeach
-                </select>
-            </label>
-        @endif
-        <label>Cari dalam kategori
-            <input name="q" value="{{ $q }}" placeholder="Judul, unit, nomor, atau tema">
+    <form class="filter-bar" method="GET" action="{{ route('library-laporan.index') }}">
+        <label class="f-item">
+            <span class="f-label">Kategori dokumen</span>
+            <select name="kategori" onchange="this.form.elements.jenis.value = 0; this.form.submit()">
+                @foreach ($kategoris as $k)
+                    <option value="{{ $k->id }}" @selected($k->id === $aktif->id)>{{ $k->judul }}</option>
+                @endforeach
+            </select>
         </label>
-        <button type="submit" class="btn">Cari</button>
+        <label class="f-item">
+            <span class="f-label">Jenis dokumen</span>
+            <select name="jenis" onchange="this.form.submit()" @disabled($aktif->jenisDokumens->isEmpty())>
+                <option value="0">{{ $aktif->jenisDokumens->isEmpty() ? 'Tidak ada jenis' : 'Semua jenis' }}</option>
+                @foreach ($aktif->jenisDokumens as $j)
+                    <option value="{{ $j->id }}" @selected($j->id === $jenisId)>{{ $j->nama }}</option>
+                @endforeach
+            </select>
+        </label>
+        <label class="f-item f-search">
+            <span class="f-label">Cari dalam kategori</span>
+            <input type="search" name="q" value="{{ $q }}" placeholder="Judul, unit, nomor, atau tema" autocomplete="off">
+        </label>
+        <div class="f-actions">
+            <button type="submit" class="f-btn">Cari</button>
+            @if ($q !== '' || $jenisId)
+                <a class="f-reset" href="{{ route('library-laporan.index', ['kategori' => $aktif->id]) }}">Reset</a>
+            @endif
+        </div>
     </form>
 
     @forelse ($dokumens as $d)

@@ -3,7 +3,7 @@
 
 @section('content')
 <div class="metrics">
-    <div class="metric"><span>Realisasi PKAT</span><strong>{{ $pkatPct }}%</strong><small>{{ $pkatTerbit }} dari {{ $pkatTotal }} penugasan terbit</small></div>
+    <div class="metric"><span> Realisasi PKAT</span><strong>{{ $pkatPct }}%</strong><small>{{ $pkatTerbit }} dari {{ $pkatTotal }} penugasan terbit</small></div>
     <div class="metric"><span>Laporan tepat waktu</span><strong>{{ round($kpi['pct']) }}%</strong><small>{{ $kpi['dasar'] }}</small></div>
     <div class="metric"><span>Tindak lanjut</span><strong>{{ $tlPct }}%</strong><small>{{ $tlSelesai }} dari {{ $tlTotal }} terverifikasi</small></div>
     <div class="metric">

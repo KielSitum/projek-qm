@@ -18,6 +18,9 @@ return [
         'pengaduan' => 10,
     ],
 
+    // Pilihan jabatan pada form tambah auditor (jabatan yang sudah ada di data ikut ditampilkan).
+    'jabatan' => ['Pemimpin Auditor Wilayah', 'Auditor Wilayah'],
+
     'jenis_audit' => ['Audit Berkala', 'Audit Rutin', 'Surveillance Audit', 'Audit Tematik', 'Surprise Audit'],
 
     'jenis_unit' => ['Kantor Cabang', 'Kantor Cabang Pembantu', 'Divisi', 'Unit Kerja Khusus'],

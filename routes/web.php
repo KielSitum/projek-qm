@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\AnalisisTemuanController;
+use App\Http\Controllers\AuditorController;
+use App\Http\Controllers\PenilaianManualController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\KompetensiAuditorController;
 use App\Http\Controllers\LibraryLaporanController;
@@ -8,7 +10,6 @@ use App\Http\Controllers\LoginController;
 use App\Http\Controllers\PelatihanController;
 use App\Http\Controllers\PerjalananDinasController;
 use App\Http\Controllers\PkatController;
-use App\Http\Controllers\TampilanController;
 use App\Http\Controllers\TindakLanjutController;
 use Illuminate\Support\Facades\Route;
 
@@ -32,7 +33,8 @@ Route::middleware('auth')->group(function () {
 
     // Khusus Pemimpin Divisi.
     Route::middleware('role:pindiv')->group(function () {
-        Route::post('/tampilan', [TampilanController::class, 'update'])->name('tampilan.update');
+        Route::post('/kompetensi-auditor/auditor', [AuditorController::class, 'store'])->name('auditor.store');
+        Route::put('/kompetensi-auditor/{auditor}/penilaian', [PenilaianManualController::class, 'update'])->name('penilaian.update');
         Route::resource('perjalanan-dinas', PerjalananDinasController::class)
             ->parameters(['perjalanan-dinas' => 'perjalananDina'])
             ->only(['index', 'store', 'update', 'destroy']);

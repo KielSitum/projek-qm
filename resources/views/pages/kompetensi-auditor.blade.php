@@ -3,31 +3,67 @@
 @section('title', 'Kompetensi Auditor · Portal Kinerja dan Mutu Audit')
 
 @section('content')
+<div class="aud-page">
+
 @if ($individual && $bisaFilter)
-    <form class="panel" method="GET" action="{{ route('kompetensi-auditor.index') }}">
-        <div class="auditor-filters">
-            <label>Nama auditor
-                <input type="search" name="q" value="{{ $q }}" placeholder="Cari nama auditor" autocomplete="off">
+    {{-- Bilah atas: pencarian, filter jabatan, dan tombol tambah dalam satu baris --}}
+    <div class="aud-bar">
+        <form method="GET" action="{{ route('kompetensi-auditor.index') }}" class="aud-filter">
+            <input type="search" name="q" value="{{ $q }}" placeholder="Cari nama auditor" autocomplete="off" aria-label="Cari nama auditor">
+            <select name="jabatan" onchange="this.form.submit()" aria-label="Filter jabatan">
+                <option value="">Semua jabatan</option>
+                @foreach ($jabatans as $j)
+                    <option @selected($j === $jabatan)>{{ $j }}</option>
+                @endforeach
+            </select>
+            @if ($q !== '' || $jabatan !== '')
+                <a class="aud-reset" href="{{ route('kompetensi-auditor.index') }}">Reset</a>
+            @endif
+        </form>
+        <button type="button" class="aud-add" onclick="document.getElementById('dlg-auditor').showModal()">
+            <span aria-hidden="true">+</span> Tambah auditor
+        </button>
+    </div>
+
+    <dialog class="modal" id="dlg-auditor">
+        <header>
+            <h3>Tambah auditor</h3>
+            <button type="button" aria-label="Tutup" onclick="this.closest('dialog').close()">&times;</button>
+        </header>
+        <form method="POST" action="{{ route('auditor.store') }}">
+            @csrf
+            <label class="field">Nama
+                <input name="nama" maxlength="100" required value="{{ old('nama') }}" placeholder="Nama lengkap auditor">
             </label>
-            <label>Jabatan
-                <select name="jabatan" onchange="this.form.submit()">
-                    <option value="">Semua jabatan</option>
-                    @foreach ($jabatans as $j)
-                        <option @selected($j === $jabatan)>{{ $j }}</option>
+            <label class="field">Jabatan
+                <select name="jabatan" id="pilih-jabatan" required onchange="document.getElementById('jabatan-lain').hidden = this.value !== '__lain'; document.getElementById('input-jabatan-lain').required = this.value === '__lain'">
+                    <option value="">Pilih jabatan</option>
+                    @foreach ($daftarJabatan as $j)
+                        <option value="{{ $j }}" @selected(old('jabatan') === $j)>{{ $j }}</option>
                     @endforeach
+                    <option value="__lain" @selected(old('jabatan') === '__lain')>Lainnya…</option>
                 </select>
             </label>
-            <button type="submit" class="btn" style="min-height:42px">Cari</button>
-            <a class="btn" id="qa-clear" href="{{ route('kompetensi-auditor.index') }}" style="min-height:42px;padding-top:10px">Reset filter</a>
-        </div>
-    </form>
+            <label class="field" id="jabatan-lain" @if (old('jabatan') !== '__lain') hidden @endif>Nama jabatan lain
+                <input name="jabatan_lain" id="input-jabatan-lain" maxlength="100" value="{{ old('jabatan_lain') }}" placeholder="Tulis jabatan">
+            </label>
+            <div class="form-actions">
+                <button type="button" class="aud-btn" onclick="this.closest('dialog').close()">Batal</button>
+                <button type="submit" class="aud-btn aud-btn-primary">Simpan</button>
+            </div>
+        </form>
+    </dialog>
+    @if ($errors->has('nama') || $errors->has('jabatan') || $errors->has('jabatan_lain'))
+        <script>document.getElementById('dlg-auditor').showModal()</script>
+    @endif
 @endif
+
 @if ($individual)
-    <small>{{ $entries->count() }} dari {{ $totalAuditor }} auditor · Data simulasi</small>
+    <p class="aud-count">{{ $entries->count() }} dari {{ $totalAuditor }} auditor</p>
 @endif
 
 @if ($entries->isEmpty())
-    <section class="panel"><h3>Auditor tidak ditemukan</h3>Coba nama lain atau pilih semua jabatan.</section>
+    <div class="aud-empty">Auditor tidak ditemukan. Coba nama lain atau pilih semua jabatan.</div>
 @else
     <section class="panel">
         <h3>Penilaian QA</h3>
@@ -50,23 +86,85 @@
         </table>
     </section>
 
+    <div class="aud-list">
     @foreach ($entries as $e)
-        <details>
-            <summary>{{ $e['nama'] }} · Rincian parameter</summary>
-            <table>
-                <thead><tr><th>Parameter</th><th>Bobot</th><th>Skor</th><th>Dasar</th></tr></thead>
-                <tbody>
-                @foreach ($e['parameter'] as $p)
-                    <tr><td>{{ $p['nama'] }}</td><td>{{ $p['bobot'] }}%</td><td>{{ Fmt::angka($p['skor'], $p['skor'] == floor($p['skor']) ? 0 : 2) }}</td><td>{{ $p['dasar'] }}</td></tr>
-                @endforeach
-                </tbody>
-            </table>
+        <details class="aud-card" @if (session('buka') === ($e['auditor']->id ?? null)) open @endif>
+            <summary>
+                <span class="aud-name">
+                    <b>{{ $e['nama'] }}</b>
+                    <small>Rincian parameter</small>
+                </span>
+            </summary>
+
+            <div class="aud-body">
+                <table class="aud-table">
+                    <thead><tr><th>Parameter</th><th class="num">Bobot</th><th class="num">Skor</th><th>Dasar</th></tr></thead>
+                    <tbody>
+                    @foreach ($e['parameter'] as $p)
+                        <tr>
+                            <td>{{ $p['nama'] }}</td>
+                            <td class="num">{{ $p['bobot'] }}%</td>
+                            <td class="num">{{ Fmt::angka($p['skor'], $p['skor'] == floor($p['skor']) ? 0 : 2) }}</td>
+                            <td>{{ $p['dasar'] }}</td>
+                        </tr>
+                    @endforeach
+                    </tbody>
+                </table>
+
+                <div class="aud-grid">
+                    <section class="aud-box">
+                        <h4>Pengaduan auditee</h4>
+                        <p>{{ $e['skor_pengaduan'] !== null ? Fmt::angka($e['skor_pengaduan']) : 'Belum diinput.' }}</p>
+                        @if ($individual && $bisaFilter)
+                            <button type="button" class="aud-btn aud-edit" onclick="aud.buka(this)">{{ $e['skor_pengaduan'] !== null ? 'Ubah skor' : 'Isi skor' }}</button>
+                            <form method="POST" action="{{ route('penilaian.update', $e['auditor']) }}" hidden>
+                                @csrf @method('PUT')
+                                <label class="field">Skor (0–100)
+                                    <input name="skor_pengaduan" type="number" min="0" max="100" step="0.01" inputmode="decimal"
+                                           value="{{ $e['skor_pengaduan'] }}" placeholder="Contoh: 100">
+                                </label>
+                                <p class="aud-hint">Kosongkan jika belum ada data.</p>
+                                <div class="aud-actions">
+                                    <button type="submit" class="aud-btn aud-btn-primary">Simpan</button>
+                                    <button type="button" class="aud-btn" onclick="aud.tutup(this)">Batal</button>
+                                </div>
+                            </form>
+                        @endif
+                    </section>
+
+                    <section class="aud-box">
+                        <h4>Pengembangan auditor</h4>
+                        @foreach ($e['pengembangan'] as $p)
+                            <p class="aud-text">@if (! $individual)<b>{{ $p['nama'] }}:</b> @endif{{ $p['teks'] ?: 'Belum diinput.' }}</p>
+                        @endforeach
+                        @if ($individual && $bisaFilter)
+                            <button type="button" class="aud-btn aud-edit" onclick="aud.buka(this)">{{ $e['pengembangan']->first()['teks'] ?? null ? 'Ubah pengembangan' : 'Isi pengembangan' }}</button>
+                            <form method="POST" action="{{ route('penilaian.update', $e['auditor']) }}" hidden>
+                                @csrf @method('PUT')
+                                <label class="field">Kalimat pengembangan
+                                    <textarea name="pengembangan" rows="3" maxlength="2000" required placeholder="Tulis kalimat pengembangan"></textarea>
+                                </label>
+                                <div class="aud-actions">
+                                    <button type="submit" class="aud-btn aud-btn-primary">Simpan</button>
+                                    <button type="button" class="aud-btn" onclick="aud.tutup(this)">Batal</button>
+                                </div>
+                            </form>
+                        @endif
+                    </section>
+                </div>
+            </div>
         </details>
     @endforeach
-
-    <section class="panel">
-        <h3>Pengembangan auditor</h3>
-        <p>Reviu berikutnya memprioritaskan kejelasan bukti penyelesaian rekomendasi dan ketepatan penyusunan laporan.</p>
-    </section>
+    </div>
+@endif
+</div>
+@if ($individual && $bisaFilter)
+<script>
+    // Form input hanya tampil setelah tombol Ubah/Isi diklik.
+    window.aud = {
+        buka(btn) { const box = btn.closest('.aud-box'); box.querySelector('form').hidden = false; btn.hidden = true; box.querySelector('input,textarea').focus(); },
+        tutup(btn) { const box = btn.closest('.aud-box'); box.querySelector('form').hidden = true; box.querySelector('.aud-edit').hidden = false; },
+    };
+</script>
 @endif
 @endsection
