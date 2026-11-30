@@ -1,0 +1,94 @@
+#qa-sumut-app{font:15px/1.5 "Segoe UI",Arial,sans-serif;color:#172f49;container-type:inline-size}
+#qa-sumut-app *{box-sizing:border-box}
+#qa-sumut-app .window{background:#f3f6fa;border:1px solid #cbd8e3;border-radius:16px;overflow:hidden}
+#qa-sumut-app .brand{background:#10365b;color:white;padding:15px 22px;display:flex;align-items:center;gap:12px;border-bottom:3px solid #ed8429}
+#qa-sumut-app .mark{background:white;color:#123858;padding:4px 9px;border-radius:5px;font-weight:700}
+#qa-sumut-app .mark b{color:#ab4c10}
+#qa-sumut-app .demo{margin-left:auto;font-size:13px}
+#qa-sumut-app .layout{display:grid;grid-template-columns:180px minmax(0,1fr)}
+#qa-sumut-app aside{background:#eaf0f6;padding:16px 8px}
+#qa-sumut-app main{padding:20px;min-width:0}
+#qa-sumut-app button,#qa-sumut-app select,#qa-sumut-app input{font:inherit;color:inherit}
+#qa-sumut-app button{cursor:pointer}
+#qa-sumut-app aside button{display:block;text-align:left;width:100%;padding:9px 12px;border:0;border-radius:6px;background:transparent;margin-bottom:3px}
+#qa-sumut-app aside button[aria-pressed=true],#qa-sumut-app .tabs button[aria-pressed=true]{background:#174975;color:white}
+#qa-sumut-app h2,#qa-sumut-app h3,#qa-sumut-app p{margin:0}
+#qa-sumut-app h2{font-size:25px;color:#12375b;line-height:1.25}
+#qa-sumut-app h3{font-size:17px;margin-bottom:8px}
+#qa-sumut-app .meta,#qa-sumut-app small{color:#4a6174;font-size:13px}
+#qa-sumut-app .toolbar{margin:12px 0 16px;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#qa-sumut-app select,#qa-sumut-app input{background:white;border:1px solid #9bb0c2;border-radius:5px;padding:6px 8px;max-width:100%;margin-left:4px}
+#qa-sumut-app .metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:12px}
+#qa-sumut-app .metric,#qa-sumut-app .panel{background:white;border:1px solid #d6e0e9;border-radius:9px;padding:12px 15px}
+#qa-sumut-app .metric strong{display:block;font-size:28px;line-height:1.25;color:#144c78}
+#qa-sumut-app .metric span{font-weight:600}
+#qa-sumut-app .panel{margin:10px 0}
+#qa-sumut-app table{width:100%;border-collapse:collapse;font-size:14px}
+#qa-sumut-app td,#qa-sumut-app th{text-align:left;vertical-align:top;padding:8px 5px;border-bottom:1px solid #e3eaf0;overflow-wrap:anywhere}
+#qa-sumut-app th{color:#34526b;font-weight:600;background:#f2f6fa}
+#qa-sumut-app details{background:white;border:1px solid #d5e0e8;border-radius:8px;margin:8px 0;padding:10px 13px}
+#qa-sumut-app summary{cursor:pointer;font-weight:600}
+#qa-sumut-app details p{margin-top:7px}
+#qa-sumut-app .tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+#qa-sumut-app .tabs button{background:white;border:1px solid #abc1d2;border-radius:6px;padding:7px 10px}
+#qa-sumut-app .bar{margin:5px 0;background:#e0e9f1;height:7px;border-radius:4px;overflow:hidden}
+#qa-sumut-app .bar i{display:block;background:#2474a5;height:100%}
+#qa-sumut-app .alert{border-left:3px solid #df7a25;padding-left:10px;margin:8px 0}
+@container(min-width:850px){#qa-sumut-app .metrics{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@container(max-width:660px){#qa-sumut-app .layout{display:block}#qa-sumut-app aside{display:flex;flex-wrap:wrap;padding:8px}#qa-sumut-app aside button{width:auto;font-size:13px;padding:6px 8px}#qa-sumut-app main{padding:13px}#qa-sumut-app .brand{flex-wrap:wrap;padding:12px}#qa-sumut-app .demo{margin:0}#qa-sumut-app table{font-size:13px}}
+#qa-sumut-app .travel-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr));gap:12px;align-items:end}
+#qa-sumut-app .travel-form label{display:grid;gap:4px;font-weight:600}
+#qa-sumut-app .travel-form input,#qa-sumut-app .travel-form select{margin:0;width:100%;min-height:42px;font-weight:400}
+#qa-sumut-app .save-trip{padding:10px;background:#174975;color:white;border:0;border-radius:6px}
+#qa-sumut-app .trip-total{font-size:24px;color:#144c78;font-weight:650}
+#qa-sumut-app .sla-scroll{overflow-x:auto;margin:10px 0}#qa-sumut-app .sla-scroll table{min-width:1060px}#qa-sumut-app .sla-scroll th{min-width:89px;vertical-align:bottom}#qa-sumut-app .sla-scroll td{white-space:normal}
+#qa-sumut-app .window{background:#f2f6fc;border-color:#c5d6e8}
+#qa-sumut-app .brand{background:#082b54;border-bottom:3px solid #ff8c32;padding:14px 20px}
+#qa-sumut-app .brand strong{font-size:17px}
+#qa-sumut-app aside{background:#103b66;padding-top:20px}
+#qa-sumut-app aside button{color:#eaf4ff;margin-bottom:6px}
+#qa-sumut-app aside button:hover{background:#184c7a}
+#qa-sumut-app aside button[aria-pressed=true]{background:#fff;color:#123e69;box-shadow:inset 4px 0 #f68932;font-weight:650}
+#qa-sumut-app main{padding:17px}
+#qa-sumut-app .audit-hero{position:relative;isolation:isolate;overflow:hidden;min-height:155px;display:flex;align-items:center;border-radius:12px;background:#092c58;color:white}
+#qa-sumut-app .audit-building{position:absolute;z-index:-2;inset:0 0 0 auto;width:56%;height:100%;object-fit:contain;object-position:right center;background:#092c58}
+#qa-sumut-app .audit-hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#092c58 32%,rgba(9,44,88,.84) 44%,transparent 72%)}
+#qa-sumut-app .hero-copy{width:60%;padding:18px 20px}
+#qa-sumut-app .hero-copy:before{content:"";display:block;width:32px;height:3px;background:#ff983d;margin-bottom:8px}
+#qa-sumut-app .hero-copy .meta{color:#d8e8fc;font-size:13px}
+#qa-sumut-app .hero-copy h2{color:white;margin-top:4px;font-size:clamp(23px,3.8cqw,37px);line-height:1.1;letter-spacing:-.025em}
+#qa-sumut-app .toolbar{justify-content:flex-end}
+#qa-sumut-app .metric{border-top:3px solid #2875b0}
+#qa-sumut-app .metric:last-child{border-top-color:#ef822d}
+#qa-sumut-app .metric:last-child strong{color:#a84c12}
+#qa-sumut-app .panel h3{color:#133d67}
+#qa-sumut-app button[data-go]:not(aside button),#qa-sumut-app button[data-repeat]{border:1px solid #bbcee1;background:white;color:#164777;border-radius:5px;padding:4px 8px}
+#qa-sumut-app .chartwrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#qa-sumut-app .chartwrap .panel{margin:0;padding:14px}
+#qa-sumut-app .chartwrap small{display:block}
+#qa-sumut-app .chartrow{display:grid;grid-template-columns:32px 1fr 22px;align-items:center;gap:8px;margin:12px 0;font-variant-numeric:tabular-nums}
+#qa-sumut-app .track{background:#e9eff7;border-radius:3px;height:12px;overflow:hidden}
+#qa-sumut-app .track i{display:block;height:100%;background:#2272b3}
+#qa-sumut-app .donut{position:relative;display:grid;place-items:center;width:90px;height:90px;border-radius:50%;flex:none}
+#qa-sumut-app .donut b{display:grid;place-items:center;width:68px;height:68px;background:white;border-radius:50%;color:#174777;font-size:20px}
+#qa-sumut-app .donutrow{display:flex;align-items:center;gap:11px;flex-wrap:wrap}
+#qa-sumut-app .key{display:inline-block;width:10px;height:10px;margin-right:4px;background:#2272b3;border-radius:2px}
+#qa-sumut-app .key.late{background:#ed812d}
+@container(max-width:700px){#qa-sumut-app .chartwrap{grid-template-columns:1fr}#qa-sumut-app .hero-copy{padding:13px;width:66%}#qa-sumut-app .audit-hero{min-height:128px}#qa-sumut-app aside{padding:8px}}
+#qa-sumut-app .auditor-filters{display:flex;gap:12px;align-items:end;flex-wrap:wrap}
+#qa-sumut-app .auditor-filters label{flex:1 1 170px;display:grid;gap:4px;font-weight:600}
+#qa-sumut-app .auditor-filters input,#qa-sumut-app .auditor-filters select{margin:0;height:42px;width:100%;font-weight:400}
+#qa-sumut-app #qa-clear{min-height:42px;padding:6px 12px;background:#fff;border:1px solid #adc2d5;border-radius:5px}
+/* Tambahan untuk versi Laravel (link, bukan button) */
+#qa-sumut-app aside a,#qa-sumut-app .tabs a,#qa-sumut-app a.btn{text-decoration:none;color:inherit;cursor:pointer}
+#qa-sumut-app aside a{display:block;padding:9px 12px;border-radius:6px;margin-bottom:6px;color:#eaf4ff}
+#qa-sumut-app aside a:hover{background:#184c7a}
+#qa-sumut-app aside a[aria-current=page]{background:#fff;color:#123e69;box-shadow:inset 4px 0 #f68932;font-weight:650}
+#qa-sumut-app .tabs a{display:inline-block;background:white;border:1px solid #abc1d2;border-radius:6px;padding:7px 10px}
+#qa-sumut-app .tabs a[aria-current=page]{background:#174975;color:white}
+#qa-sumut-app a.btn,#qa-sumut-app button.btn{display:inline-block;border:1px solid #bbcee1;background:white;color:#164777;border-radius:5px;padding:4px 8px;font-size:14px}
+#qa-sumut-app .btn-danger{color:#a12b1b;border-color:#e2b3ac}
+#qa-sumut-app .flash{background:#e5f3e8;border:1px solid #a9d3b2;border-radius:6px;padding:8px 12px;margin-bottom:10px}
+#qa-sumut-app .errors{background:#fdeceb;border:1px solid #e8b4af;border-radius:6px;padding:8px 12px;margin-bottom:10px}
+#qa-sumut-app .actions{display:flex;gap:6px;flex-wrap:wrap}
+#qa-sumut-app .actions form{margin:0}
