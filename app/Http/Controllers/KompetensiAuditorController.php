@@ -30,6 +30,8 @@ class KompetensiAuditorController extends Controller
             'totalAuditor' => $request->user()->isPindiv() ? Auditor::count() : 1,
             'bisaFilter' => $request->user()->isPindiv(),
             'jabatans' => Auditor::distinct()->orderBy('jabatan')->pluck('jabatan'),
+            'daftarJabatan' => collect(config('audit.jabatan'))
+                ->merge(Auditor::distinct()->pluck('jabatan'))->unique()->sort()->values(),
             'q' => $q,
             'jabatan' => $jabatan,
         ]);

@@ -38,8 +38,8 @@ class AuditSeeder extends Seeder
                 'periode_selesai' => '2026-09-30',
                 'poin_qa' => $poin,
                 'poin_qa_maks' => $maks,
-                'pengaduan_terbukti' => 0,
-                'pengaduan_total' => 2,
+                'skor_pengaduan' => 100,
+                'pengembangan' => 'Reviu berikutnya memprioritaskan kejelasan bukti penyelesaian rekomendasi dan ketepatan penyusunan laporan.',
             ]);
         }
 

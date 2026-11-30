@@ -21,6 +21,6 @@ class KategoriDokumen extends Model
 
     public function getJudulAttribute(): string
     {
-        return $this->kode.'. '.$this->nama;
+        return $this->nama;
     }
 }

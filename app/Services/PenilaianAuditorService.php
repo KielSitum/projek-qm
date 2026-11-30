@@ -4,55 +4,56 @@ namespace App\Services;
 
 use App\Models\Auditor;
 use App\Models\PenilaianAuditor;
-use App\Models\Rekomendasi;
-use App\Support\Fmt;
+use App\Services\EAudit\SumberDataEAudit;
 
 /**
- * Skor kompetensi auditor = Σ bobot × skor parameter
- * (pelaksanaan audit, pelaporan tepat waktu, tindak lanjut terverifikasi, pengaduan auditee).
+ * Skor kompetensi auditor = Σ bobot × skor parameter.
+ * Tiga parameter otomatis datang dari SumberDataEAudit; "Pengaduan auditee" dan
+ * "Pengembangan auditor" diinput manual oleh Pemimpin Divisi (tabel penilaian_auditors).
  */
 class PenilaianAuditorService
 {
-    public function __construct(private SlaService $sla) {}
+    public function __construct(private SumberDataEAudit $sumber, private SlaService $sla) {}
+
+    /** Baris penilaian manual satu auditor pada periode berjalan (null bila belum ada). */
+    public function baris(Auditor $auditor): ?PenilaianAuditor
+    {
+        return PenilaianAuditor::where('auditor_id', $auditor->id)
+            ->whereDate('periode_mulai', $this->sla->periodeMulai())
+            ->whereDate('periode_selesai', $this->sla->periodeSelesai())
+            ->first();
+    }
 
     /**
      * @param  Auditor|null  $auditor  null = portofolio seluruh auditor
-     * @return array{nama:string,skor:float,parameter:array<int,array{nama:string,bobot:int,skor:float,dasar:string}>}
      */
     public function hitung(?Auditor $auditor): array
     {
         $bobot = config('audit.bobot');
-        $id = $auditor?->id;
+        $otomatis = $this->sumber->parameter($auditor);
 
-        $qa = PenilaianAuditor::query()
-            ->whereDate('periode_mulai', $this->sla->periodeMulai())
-            ->whereDate('periode_selesai', $this->sla->periodeSelesai())
-            ->when($id, fn ($q) => $q->where('auditor_id', $id))
-            ->get();
-        $poin = $qa->sum('poin_qa');
-        $maks = $qa->sum('poin_qa_maks');
-        $terbukti = $qa->sum('pengaduan_terbukti');
-        $pengaduan = $qa->sum('pengaduan_total');
-
-        $kpi = $this->sla->kpi($id);
-
-        $rekom = Rekomendasi::query()
-            ->whereDate('tenggat', '<=', $this->sla->periodeSelesai())
-            ->when($id, fn ($q) => $q->whereHas('laporanAudit', fn ($l) => $l->where('auditor_id', $id)))
-            ->get();
-        $selesai = $rekom->where('status', Rekomendasi::SELESAI)->count();
+        if ($auditor) {
+            $baris = $this->baris($auditor);
+            $pengaduan = $baris?->skor_pengaduan;
+            $pengembangan = collect([['nama' => $auditor->nama, 'teks' => $baris?->pengembangan]]);
+        } else {
+            $semua = Auditor::orderBy('id')->get()->map(fn ($a) => [$a, $this->baris($a)]);
+            $diisi = $semua->map(fn ($p) => $p[1]?->skor_pengaduan)->filter(fn ($v) => $v !== null);
+            $pengaduan = $diisi->isEmpty() ? null : $diisi->avg();
+            $pengembangan = $semua->map(fn ($p) => ['nama' => $p[0]->nama, 'teks' => $p[1]?->pengembangan]);
+        }
 
         $skor = [
-            'pelaksanaan' => $maks ? 100 * $poin / $maks : 0,
-            'pelaporan' => $kpi['pct'],
-            'tindak_lanjut' => $rekom->count() ? 100 * $selesai / $rekom->count() : 0,
-            'pengaduan' => $pengaduan ? 100 * (1 - $terbukti / $pengaduan) : 100,
+            'pelaksanaan' => $otomatis['pelaksanaan']['skor'],
+            'pelaporan' => $otomatis['pelaporan']['skor'],
+            'tindak_lanjut' => $otomatis['tindak_lanjut']['skor'],
+            'pengaduan' => (float) ($pengaduan ?? 0),
         ];
         $dasar = [
-            'pelaksanaan' => "{$poin}/{$maks} poin QA",
-            'pelaporan' => $kpi['dasar'],
-            'tindak_lanjut' => "{$selesai}/{$rekom->count()} rekomendasi",
-            'pengaduan' => "{$terbukti}/{$pengaduan} penugasan berpengaduan terbukti",
+            'pelaksanaan' => $otomatis['pelaksanaan']['dasar'],
+            'pelaporan' => $otomatis['pelaporan']['dasar'],
+            'tindak_lanjut' => $otomatis['tindak_lanjut']['dasar'],
+            'pengaduan' => $pengaduan === null ? 'Belum diinput' : 'Input manual Pemimpin Divisi',
         ];
         $nama = [
             'pelaksanaan' => 'Pelaksanaan audit',
@@ -77,6 +78,8 @@ class PenilaianAuditorService
             'nama' => $auditor?->nama ?? 'Portofolio wilayah ('.Auditor::count().' auditor)',
             'skor' => $total,
             'parameter' => $parameter,
+            'skor_pengaduan' => $pengaduan,
+            'pengembangan' => $pengembangan,
         ];
     }
 
@@ -85,10 +88,5 @@ class PenilaianAuditorService
         $auditors = Auditor::all();
 
         return $auditors->isEmpty() ? 0 : $auditors->avg(fn ($a) => $this->hitung($a)['skor']);
-    }
-
-    public function teks(float $skor): string
-    {
-        return Fmt::angka($skor);
     }
 }

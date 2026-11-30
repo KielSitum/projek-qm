@@ -51,22 +51,13 @@
                 </div>
             </div>
 
-            @if ($user->isPindiv())
-            <form class="toolbar" method="POST" action="{{ route('tampilan.update') }}">
-                @csrf
-                <label>Tampilan
-                    <select name="tampilan" onchange="this.form.submit()">
-                        @foreach (config('audit.tampilan') as $key => $t)
-                            <option value="{{ $key }}" @selected($key === $tampilanAktif)>{{ $t['label'] }}</option>
-                        @endforeach
-                    </select>
-                </label>
-                <noscript><button type="submit" class="btn">Terapkan</button></noscript>
-            </form>
-            @endif
-
             @if (session('status'))
-                <div class="flash" role="status">{{ session('status') }}</div>
+                <div class="toast" role="status" id="toast">
+                    <span class="toast-icon" aria-hidden="true">&#10003;</span>
+                    <span>{{ session('status') }}</span>
+                    <button type="button" aria-label="Tutup" onclick="this.parentElement.remove()">&times;</button>
+                </div>
+                <script>setTimeout(function () { var t = document.getElementById('toast'); if (t) { t.classList.add('toast-out'); setTimeout(function () { t.remove(); }, 300); } }, 4500);</script>
             @endif
             @if ($errors->any())
                 <div class="errors" role="alert">

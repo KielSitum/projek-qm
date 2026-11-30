@@ -92,3 +92,98 @@
 #qa-sumut-app .errors{background:#fdeceb;border:1px solid #e8b4af;border-radius:6px;padding:8px 12px;margin-bottom:10px}
 #qa-sumut-app .actions{display:flex;gap:6px;flex-wrap:wrap}
 #qa-sumut-app .actions form{margin:0}
+/* Pop up dan form input manual penilaian auditor */
+#qa-sumut-app dialog.modal{border:0;border-radius:12px;padding:0;width:min(440px,calc(100vw - 32px));box-shadow:0 12px 40px rgba(8,43,84,.35);color:#172f49}
+#qa-sumut-app dialog.modal::backdrop{background:rgba(8,43,84,.45)}
+#qa-sumut-app dialog.modal header{background:#082b54;color:#fff;padding:12px 18px;border-bottom:3px solid #ff8c32;display:flex;align-items:center;justify-content:space-between}
+#qa-sumut-app dialog.modal header h3{margin:0;color:#fff}
+#qa-sumut-app dialog.modal header button{background:transparent;border:0;color:#fff;font-size:22px;line-height:1}
+#qa-sumut-app dialog.modal form{display:grid;gap:14px;padding:18px}
+#qa-sumut-app .field{display:grid;gap:4px;font-weight:600}
+#qa-sumut-app .field input,#qa-sumut-app .field textarea{margin:0;width:100%;font-weight:400;min-height:42px}
+#qa-sumut-app .field textarea{font:inherit;padding:8px;border:1px solid #9bb0c2;border-radius:5px;resize:vertical}
+#qa-sumut-app .field .hint{font-weight:400}
+#qa-sumut-app .form-actions{display:flex;gap:8px;justify-content:flex-end}
+#qa-sumut-app .manual-box{margin-top:14px;padding:14px;background:#f2f6fa;border:1px solid #d6e0e9;border-radius:9px;display:grid;gap:14px}
+#qa-sumut-app .manual-box h4{margin:0;color:#133d67}
+#qa-sumut-app .manual-box .score-field{max-width:240px}
+#qa-sumut-app .dev-note{margin-top:14px;padding:10px 12px;background:#fff;border-left:3px solid #2875b0;border-radius:4px}
+#qa-sumut-app .dev-note h4{margin:0 0 4px;color:#133d67}
+#qa-sumut-app .btn-primary{background:#174975;color:#fff;border:0;border-radius:6px;padding:9px 16px}
+#qa-sumut-app .toolbar-row{display:flex;justify-content:flex-end;margin-bottom:10px}
+#qa-sumut-app .dev-edit{margin-top:10px;display:grid;gap:10px}
+#qa-sumut-app [hidden]{display:none !important}
+
+/* ===== Halaman Kompetensi Auditor: minimalis ===== */
+#qa-sumut-app .aud-page{display:grid;gap:12px}
+#qa-sumut-app .aud-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+#qa-sumut-app .aud-filter{display:flex;gap:8px;align-items:center;flex:1 1 320px;flex-wrap:wrap}
+#qa-sumut-app .aud-filter input,#qa-sumut-app .aud-filter select{margin:0;height:38px;background:#fff;border:1px solid #c9d6e2;border-radius:8px;padding:0 10px}
+#qa-sumut-app .aud-filter input{flex:1 1 180px;min-width:0}
+#qa-sumut-app .aud-filter select{flex:0 1 200px}
+#qa-sumut-app .aud-reset{color:#4a6174;font-size:13px;text-decoration:none}
+#qa-sumut-app .aud-reset:hover{text-decoration:underline}
+#qa-sumut-app .aud-add,#qa-sumut-app .aud-btn{height:38px;padding:0 14px;border-radius:8px;border:1px solid #c9d6e2;background:#fff;color:#174975;font-weight:600;cursor:pointer}
+#qa-sumut-app .aud-add{background:#174975;border-color:#174975;color:#fff;display:inline-flex;align-items:center;gap:6px}
+#qa-sumut-app .aud-add span{font-size:18px;line-height:1}
+#qa-sumut-app .aud-add:hover,#qa-sumut-app .aud-btn-primary:hover{background:#0f3a60;border-color:#0f3a60}
+#qa-sumut-app .aud-btn-primary{background:#174975;border-color:#174975;color:#fff}
+#qa-sumut-app .aud-count{margin:0;color:#4a6174;font-size:13px}
+#qa-sumut-app .aud-empty{background:#fff;border:1px dashed #c9d6e2;border-radius:10px;padding:24px;text-align:center;color:#4a6174}
+#qa-sumut-app .aud-list{display:grid;gap:8px}
+#qa-sumut-app .aud-card{margin:0;padding:0;background:#fff;border:1px solid #dbe4ec;border-radius:10px;overflow:hidden}
+#qa-sumut-app .aud-card[open]{border-color:#b7c9da}
+#qa-sumut-app .aud-card summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;font-weight:400}
+#qa-sumut-app .aud-card summary::-webkit-details-marker{display:none}
+#qa-sumut-app .aud-card summary::after{content:"›";order:3;color:#7d93a6;font-size:20px;transition:transform .15s}
+#qa-sumut-app .aud-card[open] summary::after{transform:rotate(90deg)}
+#qa-sumut-app .aud-name{display:grid;flex:1;min-width:0}
+#qa-sumut-app .aud-name small{color:#4a6174}
+#qa-sumut-app .aud-score{order:2;font-size:20px;font-weight:650;color:#144c78;font-variant-numeric:tabular-nums}
+#qa-sumut-app .aud-body{padding:4px 16px 16px;border-top:1px solid #eef2f6;display:grid;gap:14px}
+#qa-sumut-app .aud-table{font-size:14px}
+#qa-sumut-app .aud-table th{background:transparent;color:#4a6174;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.03em;border-bottom:1px solid #dbe4ec}
+#qa-sumut-app .aud-table td{border-bottom:1px solid #f0f4f8}
+#qa-sumut-app .aud-table .num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+#qa-sumut-app .aud-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+#qa-sumut-app .aud-box{background:#f7f9fc;border-radius:8px;padding:12px 14px;display:grid;gap:8px;align-content:start}
+#qa-sumut-app .aud-box h4{margin:0;font-size:14px;color:#133d67}
+#qa-sumut-app .aud-box form{display:grid;gap:8px}
+#qa-sumut-app .aud-box p{margin:0}
+#qa-sumut-app .aud-hint{color:#4a6174;font-size:12px}
+#qa-sumut-app .aud-text{white-space:pre-line}
+#qa-sumut-app .aud-box .field input,#qa-sumut-app .aud-box .field textarea{background:#fff}
+#qa-sumut-app .aud-box .aud-btn{justify-self:start;height:36px}
+#qa-sumut-app .aud-page{margin-top:20px}
+#qa-sumut-app .aud-bar{margin-bottom:6px}
+
+/* Halaman selalu memenuhi tinggi layar, walau isinya sedikit (mis. hasil pencarian) */
+body{background:#f2f6fc}
+#qa-sumut-app:not(.login-wrap){min-height:100vh;display:flex;flex-direction:column}
+#qa-sumut-app:not(.login-wrap) .window{flex:1;display:flex;flex-direction:column;border-radius:0;border-left:0;border-right:0;border-bottom:0}
+#qa-sumut-app .layout{flex:1;align-items:stretch}
+#qa-sumut-app main{align-self:start}
+#qa-sumut-app .aud-actions{display:flex;gap:8px}
+
+/* Notifikasi berhasil (toast) */
+#qa-sumut-app .toast{position:fixed;top:16px;right:16px;z-index:1000;display:flex;align-items:center;gap:10px;max-width:min(380px,calc(100vw - 32px));padding:12px 14px;background:#fff;border:1px solid #bfe0c8;border-left:4px solid #2e9e57;border-radius:10px;box-shadow:0 8px 24px rgba(8,43,84,.18);animation:toast-in .25s ease-out}
+#qa-sumut-app .toast-icon{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:#2e9e57;color:#fff;font-size:13px;font-weight:700}
+#qa-sumut-app .toast button{flex:none;margin-left:auto;background:transparent;border:0;color:#6b7f90;font-size:20px;line-height:1;cursor:pointer}
+#qa-sumut-app .toast-out{opacity:0;transform:translateY(-6px);transition:opacity .3s,transform .3s}
+@keyframes toast-in{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+
+/* Filter modern (Library Laporan) */
+#qa-sumut-app .filter-bar{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) minmax(0,1.4fr) auto;gap:12px;align-items:end;margin:18px 0 14px;padding:14px 16px;background:#fff;border:1px solid #dbe4ec;border-radius:12px;box-shadow:0 1px 2px rgba(8,43,84,.05)}
+#qa-sumut-app .f-item{display:grid;gap:5px;min-width:0}
+#qa-sumut-app .f-label{font-size:12px;font-weight:600;color:#4a6174;text-transform:uppercase;letter-spacing:.04em}
+#qa-sumut-app .f-item select,#qa-sumut-app .f-item input{margin:0;width:100%;height:40px;padding:0 12px;background:#f7f9fc;border:1px solid #d3dee8;border-radius:8px;font-size:14px;transition:border-color .15s,box-shadow .15s,background .15s}
+#qa-sumut-app .f-item select{appearance:none;-webkit-appearance:none;padding-right:34px;background:#f7f9fc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1.5l5 5 5-5' fill='none' stroke='%234a6174' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 12px center}
+#qa-sumut-app .f-item select:focus,#qa-sumut-app .f-item input:focus{outline:0;background-color:#fff;border-color:#2474a5;box-shadow:0 0 0 3px rgba(36,116,165,.15)}
+#qa-sumut-app .f-item select:disabled{color:#8a9cac;cursor:not-allowed;background-color:#eef2f6}
+#qa-sumut-app .f-actions{display:flex;align-items:center;gap:10px}
+#qa-sumut-app .f-btn{height:40px;padding:0 20px;border:0;border-radius:8px;background:#174975;color:#fff;font-weight:600;cursor:pointer}
+#qa-sumut-app .f-btn:hover{background:#0f3a60}
+#qa-sumut-app .f-reset{color:#4a6174;font-size:13px;text-decoration:none}
+#qa-sumut-app .f-reset:hover{text-decoration:underline}
+@media (max-width:860px){#qa-sumut-app .filter-bar{grid-template-columns:1fr 1fr}#qa-sumut-app .f-search{grid-column:1/-1}}
+@media (max-width:520px){#qa-sumut-app .filter-bar{grid-template-columns:1fr}}
