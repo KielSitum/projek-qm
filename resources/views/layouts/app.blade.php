@@ -1,3 +1,4 @@
+```blade
 <!doctype html>
 <html lang="id">
 
@@ -11,10 +12,30 @@
         @yield('title', 'Portal Kinerja dan Mutu Audit')
     </title>
 
+    {{-- =========================================================
+         FONT
+    ========================================================== --}}
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet"
+    >
 
     {{-- =========================================================
-         CSS UTAMA APLIKASI
-         Diletakkan TERLEBIH DAHULU
+         FONT AWESOME
+    ========================================================== --}}
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    {{-- =========================================================
+         CSS APLIKASI
     ========================================================== --}}
 
     <link
@@ -22,12 +43,11 @@
         href="{{ asset('css/portal-audit.css') }}"
     >
 
-
     <style>
 
         /* =========================================================
-           RESET DASAR
-        ========================================================= */
+           RESET
+        ========================================================== */
 
         *,
         *::before,
@@ -35,30 +55,51 @@
             box-sizing: border-box;
         }
 
-
-        html,
-        body {
+        html {
             margin: 0;
             padding: 0;
             width: 100%;
             min-height: 100%;
         }
 
-
         body {
+            margin: 0 !important;
+            padding: 0 !important;
+
+            width: 100%;
+            min-height: 100vh;
+
             overflow-x: hidden;
+
+            font-family:
+                'Plus Jakarta Sans',
+                Arial,
+                sans-serif;
+
+            background: #f3f7fb;
+
+            color: #1e293b;
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family:
+                'Plus Jakarta Sans',
+                Arial,
+                sans-serif;
         }
 
 
         /* =========================================================
-           LAYOUT UTAMA
-        ========================================================= */
+           APP
+        ========================================================== */
 
         #qa-sumut-app {
             width: 100%;
             min-height: 100vh;
         }
-
 
         #qa-sumut-app .window {
             width: 100%;
@@ -66,85 +107,179 @@
         }
 
 
+        /* =========================================================
+           HEADER
+        ========================================================== */
+
+        #qa-sumut-app .brand {
+
+            position: relative;
+            z-index: 1000;
+
+            width: 100%;
+            height: 60px;
+            min-height: 60px;
+
+            display: flex;
+            align-items: center;
+
+            padding: 0 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #062b59 0%,
+                    #073e7d 55%,
+                    #062b59 100%
+                );
+
+            border-bottom: 3px solid #ff7900;
+
+            color: #ffffff;
+        }
+
+
+        #qa-sumut-app .brand > strong {
+
+            color: #ffffff;
+
+            font-size: 16px;
+            font-weight: 800;
+
+            letter-spacing: -.3px;
+
+            line-height: 1;
+
+            white-space: nowrap;
+        }
+
+
+        #qa-sumut-app .brand .demo {
+
+            margin-left: auto;
+
+            display: flex;
+            align-items: center;
+
+            color: rgba(255,255,255,.85);
+
+            font-size: 11px;
+            font-weight: 500;
+
+            white-space: nowrap;
+        }
+
+
+        #qa-sumut-app .brand .btn {
+
+            margin-left: 9px;
+
+            padding: 7px 13px;
+
+            border: 0;
+            border-radius: 7px;
+
+            background: #ffffff;
+
+            color: #0754a6;
+
+            font-size: 11px;
+            font-weight: 700;
+
+            cursor: pointer;
+
+            transition: .2s ease;
+        }
+
+
+        #qa-sumut-app .brand .btn:hover {
+
+            background: #fff0e1;
+
+            color: #d66c00;
+        }
+
+
+        /* =========================================================
+           LAYOUT UTAMA
+        ========================================================== */
+
         #qa-sumut-app .layout {
+
+            position: relative;
 
             display: flex;
 
             width: 100%;
 
             min-height:
-                calc(100vh - 64px);
-
-            margin: 0;
-
-            padding: 0;
-
-            overflow: visible;
+                calc(100vh - 60px);
 
             align-items: stretch;
+
+            background: #f3f7fb;
         }
 
 
         /* =========================================================
            SIDEBAR
-        ========================================================= */
+           
+           PENTING:
+           SIDEBAR SEKARANG SELALU PENUH TINGGI
+        ========================================================== */
 
         #qa-sumut-app .layout > aside {
 
-            position: relative;
+            position: sticky !important;
 
-            flex:
-                0 0 210px;
+            top: 60px !important;
 
-            width: 210px;
+            align-self: flex-start !important;
 
-            min-width: 210px;
+            flex: 0 0 276px !important;
 
-            max-width: 210px;
+            width: 276px !important;
+
+            min-width: 276px !important;
+
+            max-width: 276px !important;
+
+            height:
+                calc(100vh - 60px) !important;
 
             min-height:
-                calc(100vh - 64px);
+                calc(100vh - 60px) !important;
 
-            padding:
-                18px 8px 28px;
+            max-height:
+                calc(100vh - 60px) !important;
 
-            margin: 0;
+            overflow: hidden !important;
 
-            box-sizing: border-box;
+            margin: 0 !important;
 
-            overflow: hidden;
+            padding: 0 !important;
 
             background:
-                radial-gradient(
-                    circle at 100% 0%,
-                    rgba(255, 121, 0, .20),
-                    transparent 27%
-                ),
-                radial-gradient(
-                    circle at 0% 42%,
-                    rgba(8, 121, 209, .20),
-                    transparent 31%
-                ),
                 linear-gradient(
-                    160deg,
-                    #031a35 0%,
-                    #062b59 46%,
-                    #073b70 100%
-                );
+                    180deg,
+                    #075aaa 0%,
+                    #07519c 42%,
+                    #064680 100%
+                ) !important;
 
             border-right:
-                1px solid rgba(255,255,255,.10);
+                1px solid rgba(255,255,255,.12) !important;
 
             box-shadow:
-                6px 0 20px rgba(3,26,53,.14);
+                7px 0 24px rgba(3,26,53,.12) !important;
 
-            z-index: 20;
+            z-index: 100 !important;
         }
 
 
         /* =========================================================
-           CORAK LINGKARAN ATAS SIDEBAR
-        ========================================================= */
+           DEKORASI SIDEBAR
+        ========================================================== */
 
         #qa-sumut-app .layout > aside::before {
 
@@ -152,28 +287,22 @@
 
             position: absolute;
 
-            width: 235px;
-            height: 235px;
+            width: 390px;
+            height: 390px;
 
-            top: -140px;
-            right: -125px;
+            right: -285px;
+            top: 170px;
 
             border-radius: 50%;
 
-            border:
-                30px solid rgba(255,121,0,.11);
-
-            box-shadow:
-                0 0 0 20px rgba(255,255,255,.025),
-                0 0 0 45px rgba(255,121,0,.018);
+            background:
+                rgba(255,255,255,.035);
 
             pointer-events: none;
+
+            z-index: 0;
         }
 
-
-        /* =========================================================
-           CORAK LINGKARAN BAWAH SIDEBAR
-        ========================================================= */
 
         #qa-sumut-app .layout > aside::after {
 
@@ -181,300 +310,394 @@
 
             position: absolute;
 
-            width: 270px;
-            height: 270px;
+            width: 330px;
+            height: 330px;
 
-            left: -195px;
-            bottom: -165px;
+            left: -245px;
+            bottom: 80px;
 
             border-radius: 50%;
 
-            border:
-                38px solid rgba(8,121,209,.12);
-
-            box-shadow:
-                0 0 0 22px rgba(255,121,0,.035),
-                0 0 0 48px rgba(255,255,255,.018);
+            background:
+                rgba(255,255,255,.025);
 
             pointer-events: none;
+
+            z-index: 0;
         }
 
 
         /* =========================================================
-           GARIS ORANGE ATAS SIDEBAR
-        ========================================================= */
+           LOGO BANK SUMUT
+           
+           FULL PUTIH
+        ========================================================== */
 
-        #qa-sumut-app .sidebar-top-line {
+        #qa-sumut-app .sidebar-logo {
 
-            position: absolute;
+            position: relative !important;
 
-            z-index: 5;
+            z-index: 20 !important;
 
-            top: 7px;
+            width: 100% !important;
 
-            left: 7px;
-            right: 7px;
+            height: 110px !important;
 
-            height: 3px;
+            min-height: 110px !important;
 
-            border-radius: 10px;
+            max-height: 110px !important;
 
-            background:
-                linear-gradient(
-                    90deg,
-                    #ff7900 0%,
-                    #ff9d45 30%,
-                    rgba(255,255,255,.18) 65%,
-                    transparent 100%
-                );
+            display: flex !important;
 
-            box-shadow:
-                0 2px 8px rgba(255,121,0,.25);
+            flex-direction: column !important;
+
+            justify-content: center !important;
+
+            padding:
+                14px 22px 12px !important;
+
+            margin: 0 !important;
+
+            background: #ffffff !important;
+
+            border: 0 !important;
+
+            border-bottom:
+                3px solid #ff7900 !important;
+
+            overflow: hidden !important;
+        }
+
+
+        /* HILANGKAN SEMUA DEKORASI DI AREA PUTIH */
+
+        #qa-sumut-app .sidebar-logo::before,
+        #qa-sumut-app .sidebar-logo::after {
+
+            content: none !important;
+
+            display: none !important;
         }
 
 
         /* =========================================================
-           MENU SIDEBAR
-        ========================================================= */
+           LOGO
+        ========================================================== */
 
-        #qa-sumut-app .layout > aside a {
-
-            --menu-color: #ff7900;
-            --menu-soft: rgba(255,121,0,.17);
-            --menu-hover: rgba(255,121,0,.25);
-            --menu-ring: rgba(255,121,0,.22);
+        #qa-sumut-app .bank-logo {
 
             position: relative;
 
-            z-index: 3;
+            z-index: 5;
 
             display: flex;
 
             align-items: center;
 
+            gap: 10px;
+
+            height: 35px;
+
+            margin: 0;
+        }
+
+
+        #qa-sumut-app .bank-symbol {
+
+            position: relative;
+
+            width: 27px;
+            height: 19px;
+
+            flex: 0 0 27px;
+
+            transform: rotate(-12deg);
+        }
+
+
+        #qa-sumut-app .bank-symbol::before {
+
+            content: "";
+
+            position: absolute;
+
+            left: 0;
+            top: 2px;
+
+            width: 27px;
+            height: 15px;
+
+            border: 2px solid #df8a19;
+
+            border-left-color: transparent;
+
+            border-radius: 50%;
+        }
+
+
+        #qa-sumut-app .bank-symbol::after {
+
+            content: "";
+
+            position: absolute;
+
+            left: 3px;
+            top: 3px;
+
+            width: 21px;
+            height: 12px;
+
+            border: 2px solid #0754a6;
+
+            border-right-color: transparent;
+
+            border-radius: 50%;
+        }
+
+
+        #qa-sumut-app .bank-name {
+
+            display: flex;
+
+            align-items: baseline;
+
+            gap: 3px;
+
+            line-height: 1;
+
+            white-space: nowrap;
+
+            letter-spacing: -.6px;
+        }
+
+
+        #qa-sumut-app .bank-name .bank-orange {
+
+            color: #df7d12;
+
+            font-size: 18px;
+
+            font-weight: 800;
+        }
+
+
+        #qa-sumut-app .bank-name .bank-blue {
+
+            color: #0754a6;
+
+            font-size: 18px;
+
+            font-weight: 900;
+        }
+
+
+        #qa-sumut-app .division-name {
+
+            position: relative;
+
+            z-index: 5;
+
+            margin-left: 37px;
+
+            margin-top: 7px;
+
+            color: #7a8795;
+
+            font-size: 8.5px;
+
+            font-weight: 800;
+
+            letter-spacing: 1.25px;
+
+            line-height: 1;
+
+            white-space: nowrap;
+        }
+
+
+        /* =========================================================
+           AREA MENU
+        ========================================================== */
+
+        #qa-sumut-app .sidebar-menu-area {
+
+            position: relative;
+
+            z-index: 10;
+
             width: 100%;
 
-            min-height: 44px;
+            height:
+                calc(100% - 110px) !important;
 
-            margin:
-                0 0 7px;
+            min-height:
+                calc(100% - 110px) !important;
 
             padding:
-                9px 10px 9px 12px;
+                21px 12px 92px !important;
 
-            border-radius: 9px;
+            margin: 0 !important;
 
-            color:
-                rgba(255,255,255,.92);
+            overflow-y: auto !important;
 
-            text-decoration: none;
+            overflow-x: hidden !important;
+        }
 
-            font-size:
-                11.5px;
 
-            font-weight:
-                700;
+        #qa-sumut-app .sidebar-menu-area::-webkit-scrollbar {
 
-            line-height:
-                1.3;
+            width: 4px;
+        }
 
-            letter-spacing:
-                .02px;
 
-            border:
-                1px solid rgba(255,255,255,.055);
+        #qa-sumut-app .sidebar-menu-area::-webkit-scrollbar-track {
 
-            border-left:
-                4px solid var(--menu-color);
+            background: transparent;
+        }
+
+
+        #qa-sumut-app .sidebar-menu-area::-webkit-scrollbar-thumb {
 
             background:
-                linear-gradient(
-                    90deg,
-                    var(--menu-soft),
-                    rgba(255,255,255,.035)
-                );
+                rgba(255,121,0,.55);
 
-            box-shadow:
-                inset 0 1px 0 rgba(255,255,255,.025);
+            border-radius: 10px;
+        }
+
+
+        /* =========================================================
+           JUDUL SECTION MENU
+        ========================================================== */
+
+        #qa-sumut-app .menu-section-title {
+
+            margin:
+                0 8px 9px !important;
+
+            color:
+                rgba(255,255,255,.62) !important;
+
+            font-size:
+                9px !important;
+
+            font-weight:
+                800 !important;
+
+            letter-spacing:
+                1.2px !important;
+
+            line-height:
+                1.2 !important;
+
+            text-transform:
+                uppercase !important;
+        }
+
+
+        #qa-sumut-app .menu-section-title:not(:first-child) {
+
+            margin-top:
+                21px !important;
+        }
+
+
+        /* =========================================================
+           MENU
+        ========================================================== */
+
+        #qa-sumut-app .layout > aside a {
+
+            position: relative !important;
+
+            z-index: 20 !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            width: 100% !important;
+
+            min-height: 46px !important;
+
+            margin:
+                0 0 4px !important;
+
+            padding:
+                8px 11px !important;
+
+            border:
+                1px solid transparent !important;
+
+            border-radius:
+                9px !important;
+
+            background:
+                transparent !important;
+
+            color:
+                rgba(255,255,255,.92) !important;
+
+            text-decoration:
+                none !important;
+
+            font-size:
+                11.5px !important;
+
+            font-weight:
+                600 !important;
+
+            line-height:
+                1.35 !important;
 
             transition:
-                all .22s ease;
+                all .2s ease !important;
+        }
 
-            overflow: hidden;
+
+        #qa-sumut-app .menu-icon {
+
+            width:
+                29px;
+
+            min-width:
+                29px;
+
+            height:
+                29px;
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            margin-right:
+                7px;
+
+            color:
+                rgba(255,255,255,.78);
+
+            font-size:
+                13px;
+        }
+
+
+        #qa-sumut-app .menu-label {
+
+            display: block;
+
+            flex: 1;
+
+            min-width: 0;
         }
 
 
         /* =========================================================
-           WARNA MENU 1
-           EXECUTIVE SUMMARY
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(1) {
-
-            --menu-color:
-                #ff7900;
-
-            --menu-soft:
-                rgba(255,121,0,.18);
-
-            --menu-hover:
-                rgba(255,121,0,.26);
-
-            --menu-ring:
-                rgba(255,121,0,.23);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 2
-           KOMPETENSI
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(2) {
-
-            --menu-color:
-                #22b8e6;
-
-            --menu-soft:
-                rgba(34,184,230,.14);
-
-            --menu-hover:
-                rgba(34,184,230,.22);
-
-            --menu-ring:
-                rgba(34,184,230,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 3
-           PKAT
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(3) {
-
-            --menu-color:
-                #9b6cff;
-
-            --menu-soft:
-                rgba(155,108,255,.14);
-
-            --menu-hover:
-                rgba(155,108,255,.22);
-
-            --menu-ring:
-                rgba(155,108,255,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 4
-           GAP
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(4) {
-
-            --menu-color:
-                #ffb02e;
-
-            --menu-soft:
-                rgba(255,176,46,.15);
-
-            --menu-hover:
-                rgba(255,176,46,.22);
-
-            --menu-ring:
-                rgba(255,176,46,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 5
-           ANALISIS
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(5) {
-
-            --menu-color:
-                #20c997;
-
-            --menu-soft:
-                rgba(32,201,151,.14);
-
-            --menu-hover:
-                rgba(32,201,151,.22);
-
-            --menu-ring:
-                rgba(32,201,151,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 6
-           LIBRARY
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(6) {
-
-            --menu-color:
-                #35b7ff;
-
-            --menu-soft:
-                rgba(53,183,255,.14);
-
-            --menu-hover:
-                rgba(53,183,255,.22);
-
-            --menu-ring:
-                rgba(53,183,255,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 7
-           PERJALANAN DINAS
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(7) {
-
-            --menu-color:
-                #ff6b5f;
-
-            --menu-soft:
-                rgba(255,107,95,.14);
-
-            --menu-hover:
-                rgba(255,107,95,.22);
-
-            --menu-ring:
-                rgba(255,107,95,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 8
-           PELATIHAN
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(8) {
-
-            --menu-color:
-                #d28cff;
-
-            --menu-soft:
-                rgba(210,140,255,.14);
-
-            --menu-hover:
-                rgba(210,140,255,.22);
-
-            --menu-ring:
-                rgba(210,140,255,.20);
-        }
-
-
-        /* =========================================================
-           LINGKARAN PADA SETIAP MENU
-        ========================================================= */
+           GARIS ORANGE
+        ========================================================== */
 
         #qa-sumut-app .layout > aside a::before {
 
@@ -482,186 +705,242 @@
 
             position: absolute;
 
-            width: 43px;
-            height: 43px;
-
-            right: -17px;
-
-            top: 50%;
-
-            transform:
-                translateY(-50%);
-
-            border-radius: 50%;
-
-            border:
-                7px solid var(--menu-ring);
-
-            box-shadow:
-                0 0 0 6px rgba(255,255,255,.015);
-
-            transition:
-                all .25s ease;
-
-            pointer-events: none;
-        }
-
-
-        /* =========================================================
-           GARIS WARNA KIRI MENU
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a::after {
-
-            content: "";
-
-            position: absolute;
-
             left: 0;
 
-            top: 7px;
-            bottom: 7px;
+            top: 8px;
+
+            bottom: 8px;
 
             width: 0;
+
+            background: #ff7900;
 
             border-radius:
                 0 5px 5px 0;
 
-            background:
-                var(--menu-color);
-
             box-shadow:
-                0 0 9px var(--menu-color);
+                0 0 10px rgba(255,121,0,.55);
 
-            transition:
-                width .22s ease;
-
-            pointer-events: none;
+            transition: .2s ease;
         }
 
-
-        /* =========================================================
-           HOVER MENU
-        ========================================================= */
 
         #qa-sumut-app .layout > aside a:hover {
 
-            color:
-                #ffffff;
-
             background:
-                linear-gradient(
-                    90deg,
-                    var(--menu-hover),
-                    rgba(255,255,255,.07)
-                );
+                rgba(255,255,255,.09) !important;
 
-            border-color:
-                rgba(255,255,255,.14);
+            color:
+                #ffffff !important;
 
             transform:
-                translateX(3px);
-
-            box-shadow:
-                0 6px 14px rgba(0,0,0,.13),
-                0 0 0 1px var(--menu-ring);
-        }
-
-
-        #qa-sumut-app .layout > aside a:hover::after {
-            width: 4px;
+                translateX(2px);
         }
 
 
         #qa-sumut-app .layout > aside a:hover::before {
 
-            transform:
-                translateY(-50%)
-                scale(1.10);
+            width: 3px;
+        }
+
+
+        #qa-sumut-app .layout > aside a:hover .menu-icon {
+
+            color:
+                #ffb267;
         }
 
 
         /* =========================================================
            MENU AKTIF
-        ========================================================= */
+        ========================================================== */
 
         #qa-sumut-app .layout > aside a[aria-current="page"] {
-
-            color:
-                #062b59;
-
-            font-weight:
-                800;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #ffffff 0%,
-                    #f8fbfe 58%,
-                    var(--menu-soft) 100%
-                );
-
-            border:
-                1px solid rgba(255,255,255,.80);
-
-            border-left:
-                5px solid var(--menu-color);
-
-            transform:
-                translateX(2px);
-
-            box-shadow:
-                0 7px 17px rgba(0,0,0,.16);
-        }
-
-
-        #qa-sumut-app .layout > aside a[aria-current="page"]::after {
-            width: 5px;
-        }
-
-
-        /* =========================================================
-           GARIS BAWAH SIDEBAR
-        ========================================================= */
-
-        #qa-sumut-app .sidebar-bottom-line {
-
-            position: absolute;
-
-            z-index: 4;
-
-            left: 14px;
-            right: 14px;
-
-            bottom: 14px;
-
-            height: 1px;
 
             background:
                 linear-gradient(
                     90deg,
-                    transparent,
-                    rgba(255,121,0,.60),
-                    rgba(255,255,255,.18),
-                    transparent
-                );
+                    #ff7900 0%,
+                    #ff7900 70%,
+                    #ff8d20 100%
+                ) !important;
+
+            color:
+                #ffffff !important;
+
+            font-weight:
+                800 !important;
+
+            border:
+                1px solid rgba(255,205,150,.45) !important;
+
+            box-shadow:
+                0 7px 18px rgba(255,121,0,.28) !important;
+
+            transform:
+                none !important;
+        }
+
+
+        #qa-sumut-app .layout > aside a[aria-current="page"]::before {
+
+            width: 0 !important;
+        }
+
+
+        #qa-sumut-app .layout > aside a[aria-current="page"] .menu-icon {
+
+            color:
+                #ffffff !important;
         }
 
 
         /* =========================================================
-           =========================================================
+           PROFILE BAWAH SIDEBAR
+        ========================================================== */
+
+        #qa-sumut-app .sidebar-user {
+
+            position: absolute !important;
+
+            z-index: 100 !important;
+
+            left: 12px !important;
+
+            right: 12px !important;
+
+            bottom: 13px !important;
+
+            width:
+                calc(100% - 24px) !important;
+
+            min-height: 64px !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            padding:
+                8px 10px !important;
+
+            border:
+                1px solid rgba(255,255,255,.20) !important;
+
+            border-radius:
+                13px !important;
+
+            background:
+                rgba(255,255,255,.10) !important;
+
+            box-shadow:
+                0 8px 20px rgba(0,0,0,.14) !important;
+
+            backdrop-filter:
+                blur(5px);
+        }
+
+
+        #qa-sumut-app .sidebar-user-avatar {
+
+            width: 38px !important;
+
+            min-width: 38px !important;
+
+            height: 38px !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            justify-content: center !important;
+
+            margin-right: 9px !important;
+
+            border-radius: 50% !important;
+
+            background: #ffffff !important;
+
+            color: #0754a6 !important;
+
+            font-size: 13px !important;
+
+            font-weight: 900 !important;
+        }
+
+
+        #qa-sumut-app .sidebar-user-info {
+
+            min-width: 0 !important;
+
+            flex: 1 !important;
+        }
+
+
+        #qa-sumut-app .sidebar-user-name {
+
+            color: #ffffff !important;
+
+            font-size: 10.5px !important;
+
+            font-weight: 800 !important;
+
+            line-height: 1.3 !important;
+
+            white-space: nowrap !important;
+
+            overflow: hidden !important;
+
+            text-overflow: ellipsis !important;
+        }
+
+
+        #qa-sumut-app .sidebar-user-role {
+
+            margin-top: 3px !important;
+
+            color:
+                rgba(255,255,255,.58) !important;
+
+            font-size: 7.5px !important;
+
+            font-weight: 700 !important;
+
+            letter-spacing: .7px !important;
+
+            line-height: 1.2 !important;
+
+            text-transform: uppercase !important;
+        }
+
+
+        #qa-sumut-app .sidebar-power {
+
+            width: 28px !important;
+
+            height: 28px !important;
+
+            display: flex !important;
+
+            align-items: center !important;
+
+            justify-content: center !important;
+
+            color:
+                rgba(255,255,255,.70) !important;
+
+            font-size: 15px !important;
+        }
+
+
+        /* =========================================================
            MAIN CONTENT
            
-           BAGIAN INI YANG MEMPERBAIKI MASALAH JARAK.
-           CSS DILETAKKAN SETELAH portal-audit.css.
-           =========================================================
+           DIBERI JARAK DARI SIDEBAR
         ========================================================== */
 
         #qa-sumut-app .layout > main {
 
-            position: relative;
-
-            display: block;
+            position: relative !important;
 
             flex:
                 1 1 0% !important;
@@ -675,26 +954,20 @@
             max-width:
                 none !important;
 
-            height:
-                auto;
-
             margin:
                 0 !important;
 
-            /*
-             * JARAK DARI SIDEBAR
-             */
             padding:
-                24px 24px 40px 24px !important;
+                28px 30px 50px 32px !important;
 
             background:
-                #f4f8fc;
+                #f3f7fb !important;
 
             overflow-x:
-                auto !important;
+                hidden !important;
 
             overflow-y:
-                visible;
+                visible !important;
 
             box-sizing:
                 border-box !important;
@@ -702,214 +975,454 @@
 
 
         /* =========================================================
-           KONTEN LANGSUNG DI DALAM MAIN
-        ========================================================= */
+           JUDUL HALAMAN
+        ========================================================== */
 
-        #qa-sumut-app .layout > main > * {
+        #qa-sumut-app .page-hero {
 
-            box-sizing:
-                border-box;
+            position:
+                relative;
 
-            max-width:
+            width:
                 100%;
+
+            min-height:
+                195px;
+
+            margin:
+                0 0 24px;
+
+            padding:
+                32px 40px;
+
+            overflow:
+                hidden;
+
+            border-radius:
+                16px;
+
+            background:
+                linear-gradient(
+                    115deg,
+                    #17233b 0%,
+                    #062b59 45%,
+                    #0754a6 100%
+                );
+
+            border-top:
+                4px solid #ff7900;
+
+            box-shadow:
+                0 10px 25px rgba(6,43,89,.12);
         }
 
 
-        /* =========================================================
-           EXECUTIVE HERO
-           
-           Memastikan hero tidak menarik diri kembali
-           ke arah sidebar.
-        ========================================================= */
+        #qa-sumut-app .page-hero::before {
 
-        #qa-sumut-app .layout > main .dashboard-hero {
+            content: "";
 
-            position: relative;
+            position: absolute;
 
-            margin-left:
-                0 !important;
+            width: 300px;
+            height: 300px;
 
-            margin-right:
-                0 !important;
+            left: -110px;
+            bottom: -215px;
+
+            border-radius: 50%;
+
+            border:
+                34px solid rgba(255,121,0,.16);
+
+            pointer-events: none;
+        }
+
+
+        #qa-sumut-app .page-hero::after {
+
+            content: "";
+
+            position: absolute;
+
+            width: 350px;
+            height: 350px;
+
+            right: -190px;
+            top: -240px;
+
+            border-radius: 50%;
+
+            border:
+                40px solid rgba(53,183,255,.09);
+
+            pointer-events: none;
+        }
+
+
+        #qa-sumut-app .page-hero-content {
+
+            position:
+                relative;
+
+            z-index:
+                5;
 
             max-width:
-                100% !important;
+                850px;
         }
 
 
-        /* =========================================================
-           CARD DASHBOARD
-        ========================================================= */
+        #qa-sumut-app .page-hero-label {
 
-        #qa-sumut-app .layout > main .dashboard-metric,
-        #qa-sumut-app .layout > main .dashboard-card,
-        #qa-sumut-app .layout > main .dashboard-section {
+            display:
+                inline-flex;
 
-            box-sizing:
-                border-box;
+            align-items:
+                center;
+
+            gap:
+                8px;
+
+            margin-bottom:
+                13px;
+
+            padding:
+                7px 13px;
+
+            border-radius:
+                30px;
+
+            color:
+                #ffb56d;
+
+            background:
+                rgba(255,121,0,.10);
+
+            border:
+                1px solid rgba(255,121,0,.40);
+
+            font-size:
+                9px;
+
+            font-weight:
+                800;
+
+            letter-spacing:
+                1px;
+
+            text-transform:
+                uppercase;
+        }
+
+
+        #qa-sumut-app .page-hero-label::before {
+
+            content: "";
+
+            width: 7px;
+            height: 7px;
+
+            border-radius: 50%;
+
+            background:
+                #ff7900;
+        }
+
+
+        #qa-sumut-app .page-hero h1 {
+
+            margin:
+                0 0 9px;
+
+            color:
+                #ffffff;
+
+            font-size:
+                31px;
+
+            font-weight:
+                800;
+
+            line-height:
+                1.15;
+
+            letter-spacing:
+                -.7px;
+        }
+
+
+        #qa-sumut-app .page-hero p {
+
+            margin:
+                0;
 
             max-width:
-                100%;
+                820px;
+
+            color:
+                rgba(255,255,255,.80);
+
+            font-size:
+                12.5px;
+
+            font-weight:
+                500;
+
+            line-height:
+                1.65;
         }
 
 
-        /* =========================================================
-           MENCEGAH ELEMEN PERTAMA MENEMPEL KE SIDEBAR
-        ========================================================= */
+        #qa-sumut-app .page-hero-accent {
 
-        #qa-sumut-app .layout > main > :first-child {
+            position:
+                absolute;
 
-            margin-left:
-                0 !important;
+            left:
+                40px;
+
+            bottom:
+                16px;
+
+            width:
+                82px;
+
+            height:
+                4px;
+
+            border-radius:
+                10px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #ff7900,
+                    #ffad63
+                );
         }
 
 
         /* =========================================================
            TOAST
-        ========================================================= */
+        ========================================================== */
 
         #qa-sumut-app .toast {
 
-            z-index:
-                100;
+            position: fixed;
+
+            top: 75px;
+            right: 25px;
+
+            z-index: 9999;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+
+            padding: 12px 15px;
+
+            border-radius: 10px;
+
+            background: #ffffff;
+
+            box-shadow:
+                0 12px 35px rgba(0,0,0,.15);
+
+            font-size: 12px;
+
+            font-weight: 600;
+        }
+
+
+        #qa-sumut-app .toast-icon {
+
+            color: #ffffff;
+
+            width: 24px;
+            height: 24px;
+
+            display: flex;
+
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 50%;
+
+            background: #16a36b;
+        }
+
+
+        #qa-sumut-app .toast button {
+
+            border: 0;
+
+            background: transparent;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            color: #64748b;
         }
 
 
         /* =========================================================
-           RESPONSIVE 1100px
-        ========================================================= */
+           RESPONSIVE
+        ========================================================== */
 
         @media (max-width: 1100px) {
 
             #qa-sumut-app .layout > aside {
 
                 flex-basis:
-                    200px;
+                    260px !important;
 
                 width:
-                    200px;
+                    260px !important;
 
                 min-width:
-                    200px;
+                    260px !important;
 
                 max-width:
-                    200px;
+                    260px !important;
             }
 
 
             #qa-sumut-app .layout > main {
 
                 padding:
-                    20px 20px 35px 20px !important;
+                    22px 22px 40px 24px !important;
             }
-
-
-            #qa-sumut-app .layout > aside a {
-
-                font-size:
-                    11px;
-
-                padding-left:
-                    10px;
-
-                padding-right:
-                    9px;
-            }
-
         }
 
 
-        /* =========================================================
-           RESPONSIVE 800px
-        ========================================================= */
-
-        @media (max-width: 800px) {
+        @media (max-width: 850px) {
 
             #qa-sumut-app .layout > aside {
 
                 flex-basis:
-                    190px;
+                    245px !important;
 
                 width:
-                    190px;
+                    245px !important;
 
                 min-width:
-                    190px;
+                    245px !important;
 
                 max-width:
-                    190px;
+                    245px !important;
             }
 
 
-            #qa-sumut-app .layout > main {
+            #qa-sumut-app .bank-name .bank-orange,
+            #qa-sumut-app .bank-name .bank-blue {
 
-                padding:
-                    18px 18px 30px 18px !important;
+                font-size:
+                    16px;
             }
 
 
             #qa-sumut-app .layout > aside a {
 
-                min-height:
-                    43px;
-
                 font-size:
-                    10.5px;
+                    11px !important;
             }
-
         }
 
 
-        /* =========================================================
-           RESPONSIVE 650px
-        ========================================================= */
-
-        @media (max-width: 650px) {
+        @media (max-width: 700px) {
 
             #qa-sumut-app .layout > aside {
 
                 flex-basis:
-                    175px;
+                    225px !important;
 
                 width:
-                    175px;
+                    225px !important;
 
                 min-width:
-                    175px;
+                    225px !important;
 
                 max-width:
-                    175px;
+                    225px !important;
+            }
 
-                padding-left:
-                    6px;
 
-                padding-right:
-                    6px;
+            #qa-sumut-app .brand {
+
+                padding:
+                    0 15px;
+            }
+
+
+            #qa-sumut-app .brand > strong {
+
+                font-size:
+                    14px;
             }
 
 
             #qa-sumut-app .layout > main {
 
                 padding:
-                    14px 14px 25px 14px !important;
+                    18px !important;
+            }
+        }
+
+
+        @media (max-width: 550px) {
+
+            #qa-sumut-app .layout > aside {
+
+                flex-basis:
+                    210px !important;
+
+                width:
+                    210px !important;
+
+                min-width:
+                    210px !important;
+
+                max-width:
+                    210px !important;
+            }
+
+
+            #qa-sumut-app .sidebar-logo {
+
+                padding-left:
+                    14px !important;
+
+                padding-right:
+                    14px !important;
+            }
+
+
+            #qa-sumut-app .bank-name .bank-orange,
+            #qa-sumut-app .bank-name .bank-blue {
+
+                font-size:
+                    14px;
+            }
+
+
+            #qa-sumut-app .division-name {
+
+                margin-left:
+                    34px;
+
+                font-size:
+                    7px;
             }
 
 
             #qa-sumut-app .layout > aside a {
 
-                min-height:
-                    41px;
-
                 font-size:
-                    10px;
-
-                padding:
-                    8px 7px 8px 9px;
-
-                border-radius:
-                    8px;
+                    10px !important;
             }
-
         }
 
     </style>
@@ -922,31 +1435,75 @@
 
 @php
 
+    /* =========================================================
+       MENU
+    ========================================================== */
+
     $menu = [
 
-        ['dashboard', 'Executive Summary'],
+        [
+            'dashboard',
+            'Executive Summary',
+            'fa-solid fa-chart-line'
+        ],
 
-        ['kompetensi-auditor.index', 'Kompetensi Auditor'],
+        [
+            'kompetensi-auditor.index',
+            'Kompetensi Auditor',
+            'fa-solid fa-user-tie'
+        ],
 
-        ['pkat.index', 'PKAT & Audit Rating'],
+        [
+            'pkat.index',
+            'PKAT & Audit Rating',
+            'fa-solid fa-clipboard-check'
+        ],
 
-        ['tindak-lanjut.index', 'GAP Tindak Lanjut'],
+        [
+            'tindak-lanjut.index',
+            'GAP Tindak Lanjut',
+            'fa-solid fa-rotate'
+        ],
 
-        ['analisis-temuan.index', 'Analisis Temuan'],
+        [
+            'analisis-temuan.index',
+            'Analisis Temuan',
+            'fa-solid fa-layer-group'
+        ],
 
-        ['library-laporan.index', 'Library Laporan'],
+        [
+            'library-laporan.index',
+            'Library Laporan',
+            'fa-solid fa-file-lines'
+        ],
 
-        ['perjalanan-dinas.index', 'Realisasi Anggaran Perjalanan Dinas'],
+        [
+            'perjalanan-dinas.index',
+            'Realisasi Anggaran Perjalanan Dinas',
+            'fa-solid fa-route'
+        ],
 
-        ['pelatihan.index', 'Pelatihan dan Sertifikasi'],
+        [
+            'pelatihan.index',
+            'Pelatihan dan Sertifikasi',
+            'fa-solid fa-graduation-cap'
+        ],
 
     ];
 
 
+    /* =========================================================
+       META
+    ========================================================== */
+
     $metaDefault =
+
         'Divisi Audit Internal · '
+
         . config('audit.label_periode')
+
         . ' · Posisi '
+
         . \Illuminate\Support\Carbon::parse(
             config('audit.periode_selesai')
         )
@@ -954,8 +1511,16 @@
         ->translatedFormat('j F');
 
 
+    /* =========================================================
+       USER
+    ========================================================== */
+
     $user = auth()->user();
 
+
+    /* =========================================================
+       FILTER MENU
+    ========================================================== */
 
     if (! $user->isPindiv()) {
 
@@ -975,9 +1540,9 @@
     }
 
 
-    $tampilanAktif =
-        session('tampilan', 'pemimpin');
-
+    /* =========================================================
+       JUDUL HALAMAN
+    ========================================================== */
 
     $judulHalaman =
 
@@ -1001,6 +1566,69 @@
 
             'Portal Kinerja dan Mutu Audit';
 
+
+    /* =========================================================
+       DESKRIPSI HALAMAN
+    ========================================================== */
+
+    $deskripsiHalaman = [
+
+        'Executive Summary' =>
+            'Ringkasan kinerja, mutu audit, tindak lanjut, dan pemantauan aktivitas audit secara terintegrasi.',
+
+        'Kompetensi Auditor' =>
+            'Pemantauan kompetensi, penilaian, dan perkembangan kinerja auditor secara terstruktur.',
+
+        'PKAT & Audit Rating' =>
+            'Pemantauan Program Kerja Audit Tahunan dan hasil penilaian audit secara terintegrasi.',
+
+        'GAP Tindak Lanjut' =>
+            'Pemantauan perkembangan tindak lanjut hasil audit dan identifikasi gap penyelesaiannya.',
+
+        'Analisis Temuan' =>
+            'Analisis temuan audit untuk membantu pemantauan pola, kategori, dan prioritas perbaikan.',
+
+        'Library Laporan' =>
+            'Pusat penyimpanan dan pengelolaan laporan audit serta dokumen pendukung secara terstruktur.',
+
+        'Realisasi Anggaran Perjalanan Dinas' =>
+            'Pemantauan realisasi anggaran perjalanan dinas dalam mendukung kegiatan audit internal.',
+
+        'Pelatihan dan Sertifikasi' =>
+            'Pemantauan kegiatan pelatihan, sertifikasi, dan pengembangan kompetensi auditor.',
+
+    ];
+
+
+    $deskripsiHalamanAktif =
+
+        $deskripsiHalaman[$judulHalaman]
+
+        ??
+
+        'Portal informasi dan pemantauan kegiatan Divisi Audit Internal.';
+
+
+    /* =========================================================
+       INITIAL USER
+    ========================================================== */
+
+    $initial =
+
+        strtoupper(
+
+            mb_substr(
+
+                $user->name ?? 'U',
+
+                0,
+
+                1
+
+            )
+
+        );
+
 @endphp
 
 
@@ -1016,13 +1644,6 @@
         ====================================================== --}}
 
         <header class="brand">
-
-
-            <span class="mark">
-
-                Bank <b>Sumut</b>
-
-            </span>
 
 
             <strong>
@@ -1047,14 +1668,10 @@
                 <form
                     method="POST"
                     action="{{ route('logout') }}"
-                    style="
-                        display:inline;
-                        margin-left:8px;
-                    "
+                    style="display:inline;"
                 >
 
                     @csrf
-
 
                     <button
                         type="submit"
@@ -1085,49 +1702,226 @@
                  SIDEBAR
             ================================================== --}}
 
-            <aside
-                aria-label="Menu audit"
-            >
+            <aside aria-label="Menu audit">
 
 
-                <div class="sidebar-top-line"></div>
+                {{-- =================================================
+                     LOGO BANK SUMUT
+                ================================================== --}}
+
+                <div class="sidebar-logo">
 
 
-                @foreach ($menu as [$rute, $label])
+                    <div class="bank-logo">
+
+                        <div class="bank-symbol"></div>
 
 
-                    @php
+                        <div class="bank-name">
 
-                        $aktif =
+                            <span class="bank-orange">
+                                Bank
+                            </span>
 
-                            request()->routeIs($rute)
+                            <span class="bank-blue">
+                                SUMUT
+                            </span>
 
-                            ||
+                        </div>
 
-                            request()->routeIs(
-                                explode('.', $rute)[0] . '.*'
-                            );
-
-                    @endphp
-
-
-                    <a
-                        href="{{ route($rute) }}"
-
-                        @if($aktif)
-                            aria-current="page"
-                        @endif
-                    >
-
-                        {{ $label }}
-
-                    </a>
+                    </div>
 
 
-                @endforeach
+                    <div class="division-name">
+
+                        DIVISI AUDIT INTERNAL
+
+                    </div>
 
 
-                <div class="sidebar-bottom-line"></div>
+                </div>
+
+
+
+                {{-- =================================================
+                     MENU
+                ================================================== --}}
+
+                <div class="sidebar-menu-area">
+
+
+                    {{-- MAIN MENU --}}
+
+                    <div class="menu-section-title">
+
+                        Main Menu
+
+                    </div>
+
+
+                    @foreach ($menu as $item)
+
+                        @php
+
+                            [$rute, $label, $icon] = $item;
+
+                            if ($rute !== 'dashboard') {
+                                continue;
+                            }
+
+                            $aktif =
+
+                                request()->routeIs($rute)
+
+                                ||
+
+                                request()->routeIs(
+                                    explode('.', $rute)[0] . '.*'
+                                );
+
+                        @endphp
+
+
+                        <a
+                            href="{{ route($rute) }}"
+
+                            @if($aktif)
+                                aria-current="page"
+                            @endif
+                        >
+
+
+                            <span class="menu-icon">
+
+                                <i class="{{ $icon }}"></i>
+
+                            </span>
+
+
+                            <span class="menu-label">
+
+                                {{ $label }}
+
+                            </span>
+
+
+                        </a>
+
+
+                    @endforeach
+
+
+
+                    {{-- MANAGEMENT --}}
+
+                    <div class="menu-section-title">
+
+                        Management
+
+                    </div>
+
+
+                    @foreach ($menu as $item)
+
+                        @php
+
+                            [$rute, $label, $icon] = $item;
+
+                            if ($rute === 'dashboard') {
+                                continue;
+                            }
+
+                            $aktif =
+
+                                request()->routeIs($rute)
+
+                                ||
+
+                                request()->routeIs(
+                                    explode('.', $rute)[0] . '.*'
+                                );
+
+                        @endphp
+
+
+                        <a
+                            href="{{ route($rute) }}"
+
+                            @if($aktif)
+                                aria-current="page"
+                            @endif
+                        >
+
+
+                            <span class="menu-icon">
+
+                                <i class="{{ $icon }}"></i>
+
+                            </span>
+
+
+                            <span class="menu-label">
+
+                                {{ $label }}
+
+                            </span>
+
+
+                        </a>
+
+
+                    @endforeach
+
+
+                </div>
+
+
+
+                {{-- =================================================
+                     USER
+                ================================================== --}}
+
+                <div class="sidebar-user">
+
+
+                    <div class="sidebar-user-avatar">
+
+                        {{ $initial }}
+
+                    </div>
+
+
+                    <div class="sidebar-user-info">
+
+
+                        <div class="sidebar-user-name">
+
+                            {{ $user->name }}
+
+                        </div>
+
+
+                        <div class="sidebar-user-role">
+
+                            {{ $user->isPindiv()
+                                ? 'Pemimpin Divisi'
+                                : 'Auditor'
+                            }}
+
+                        </div>
+
+
+                    </div>
+
+
+                    <div class="sidebar-power">
+
+                        <i class="fa-solid fa-power-off"></i>
+
+                    </div>
+
+
+                </div>
 
 
             </aside>
@@ -1135,13 +1929,62 @@
 
 
             {{-- =================================================
-                 MAIN CONTENT
+                 ISI APLIKASI
             ================================================== --}}
 
             <main>
 
 
-                {{-- STATUS --}}
+                {{-- =================================================
+                     HEADER HALAMAN
+                ================================================== --}}
+
+                @if (!request()->routeIs('dashboard'))
+
+                    <section class="page-hero">
+
+
+                        <div class="page-hero-content">
+
+
+                            <span class="page-hero-label">
+
+                                Divisi Audit Internal
+
+                            </span>
+
+
+                            <h1>
+
+                                {{ $judulHalaman }}
+
+                            </h1>
+
+
+                            <p>
+
+                                {{ $deskripsiHalamanAktif }}
+
+                            </p>
+
+
+                        </div>
+
+
+                        <div
+                            class="page-hero-accent"
+                        ></div>
+
+
+                    </section>
+
+                @endif
+
+
+
+                {{-- =================================================
+                     STATUS
+                ================================================== --}}
 
                 @if (session('status'))
 
@@ -1178,6 +2021,7 @@
 
                         </button>
 
+
                     </div>
 
 
@@ -1188,13 +2032,11 @@
                             var t =
                                 document.getElementById('toast');
 
-
                             if (t) {
 
                                 t.classList.add(
                                     'toast-out'
                                 );
-
 
                                 setTimeout(
                                     function () {
@@ -1215,7 +2057,9 @@
 
 
 
-                {{-- ERRORS --}}
+                {{-- =================================================
+                     ERROR
+                ================================================== --}}
 
                 @if ($errors->any())
 
@@ -1227,7 +2071,7 @@
                         <ul
                             style="
                                 margin:0;
-                                padding-left:18px
+                                padding-left:18px;
                             "
                         >
 
@@ -1250,7 +2094,7 @@
 
 
                 {{-- =================================================
-                     ISI HALAMAN
+                     CONTENT
                 ================================================== --}}
 
                 @yield('content')
@@ -1271,3 +2115,4 @@
 </body>
 
 </html>
+```
