@@ -60,9 +60,24 @@
         }
 
 
+        /* Kerangka setinggi layar: header dan sidebar selalu tetap,
+           hanya area konten (main) yang di-scroll. */
+        #qa-sumut-app:not(.login-wrap) {
+            height: 100vh;
+            height: 100dvh;
+            min-height: 0;
+            overflow: hidden;
+        }
+
         #qa-sumut-app .window {
             width: 100%;
-            min-height: 100vh;
+            height: 100%;
+            min-height: 0;
+            overflow: hidden;
+        }
+
+        #qa-sumut-app .window > .brand {
+            flex: 0 0 auto;
         }
 
 
@@ -72,579 +87,146 @@
 
             width: 100%;
 
-            min-height:
-                calc(100vh - 64px);
+            flex: 1 1 0;
+
+            min-height: 0;
 
             margin: 0;
 
             padding: 0;
 
-            overflow: visible;
+            overflow: hidden;
 
             align-items: stretch;
         }
 
 
         /* =========================================================
-           SIDEBAR
+           SIDEBAR · minimalis, navy Bank Sumut dengan aksen oranye
         ========================================================= */
 
         #qa-sumut-app .layout > aside {
+            --sb-bg: #0b2f5b;
+            --sb-text: #b9cde4;
+            --sb-accent: #f68932;
 
             position: relative;
-
-            flex:
-                0 0 210px;
-
-            width: 210px;
-
-            min-width: 210px;
-
-            max-width: 210px;
-
-            min-height:
-                calc(100vh - 64px);
-
-            padding:
-                18px 8px 28px;
-
+            align-self: stretch;
+            flex: 0 0 248px;
+            width: 248px;
+            min-width: 0;
+            max-width: none;
+            height: auto;
+            min-height: 0;
             margin: 0;
-
-            box-sizing: border-box;
-
+            padding: 22px 14px 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
             overflow: hidden;
-
             background:
-                radial-gradient(
-                    circle at 100% 0%,
-                    rgba(255, 121, 0, .20),
-                    transparent 27%
-                ),
-                radial-gradient(
-                    circle at 0% 42%,
-                    rgba(8, 121, 209, .20),
-                    transparent 31%
-                ),
-                linear-gradient(
-                    160deg,
-                    #031a35 0%,
-                    #062b59 46%,
-                    #073b70 100%
-                );
-
-            border-right:
-                1px solid rgba(255,255,255,.10);
-
-            box-shadow:
-                6px 0 20px rgba(3,26,53,.14);
-
+                radial-gradient(circle at 100% 0%, rgba(255, 121, 0, .24), transparent 30%),
+                radial-gradient(circle at 0% 45%, rgba(8, 121, 209, .22), transparent 34%),
+                radial-gradient(circle at 100% 100%, rgba(255, 121, 0, .12), transparent 28%),
+                linear-gradient(160deg, #031a35 0%, #062b59 46%, #073b70 100%);
+            border-right: 1px solid rgba(255, 255, 255, .10);
+            box-shadow: 6px 0 20px rgba(3, 26, 53, .14);
             z-index: 20;
         }
 
-
-        /* =========================================================
-           CORAK LINGKARAN ATAS SIDEBAR
-        ========================================================= */
-
+        /* Corak lingkaran halus di pojok atas sidebar */
         #qa-sumut-app .layout > aside::before {
-
             content: "";
-
             position: absolute;
-
-            width: 235px;
-            height: 235px;
-
-            top: -140px;
-            right: -125px;
-
+            top: -70px;
+            right: -70px;
+            width: 190px;
+            height: 190px;
             border-radius: 50%;
-
-            border:
-                30px solid rgba(255,121,0,.11);
-
-            box-shadow:
-                0 0 0 20px rgba(255,255,255,.025),
-                0 0 0 45px rgba(255,121,0,.018);
-
+            border: 1px solid rgba(255, 255, 255, .10);
+            box-shadow: 0 0 0 26px rgba(255, 255, 255, .03), 0 0 0 52px rgba(255, 255, 255, .02);
             pointer-events: none;
         }
 
-
-        /* =========================================================
-           CORAK LINGKARAN BAWAH SIDEBAR
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside::after {
-
-            content: "";
-
-            position: absolute;
-
-            width: 270px;
-            height: 270px;
-
-            left: -195px;
-            bottom: -165px;
-
-            border-radius: 50%;
-
-            border:
-                38px solid rgba(8,121,209,.12);
-
-            box-shadow:
-                0 0 0 22px rgba(255,121,0,.035),
-                0 0 0 48px rgba(255,255,255,.018);
-
-            pointer-events: none;
+        #qa-sumut-app .layout > aside > * {
+            position: relative;
+            z-index: 1;
         }
 
-
-        /* =========================================================
-           GARIS ORANGE ATAS SIDEBAR
-        ========================================================= */
-
-        #qa-sumut-app .sidebar-top-line {
-
-            position: absolute;
-
-            z-index: 5;
-
-            top: 7px;
-
-            left: 7px;
-            right: 7px;
-
-            height: 3px;
-
-            border-radius: 10px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    #ff7900 0%,
-                    #ff9d45 30%,
-                    rgba(255,255,255,.18) 65%,
-                    transparent 100%
-                );
-
-            box-shadow:
-                0 2px 8px rgba(255,121,0,.25);
+        #qa-sumut-app .sb-label {
+            margin: 0 10px 8px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+            color: rgba(185, 205, 228, .55);
         }
-
-
-        /* =========================================================
-           MENU SIDEBAR
-        ========================================================= */
 
         #qa-sumut-app .layout > aside a {
-
-            --menu-color: #ff7900;
-            --menu-soft: rgba(255,121,0,.17);
-            --menu-hover: rgba(255,121,0,.25);
-            --menu-ring: rgba(255,121,0,.22);
-
             position: relative;
-
-            z-index: 3;
-
             display: flex;
-
             align-items: center;
-
-            width: 100%;
-
+            gap: 12px;
             min-height: 44px;
-
-            margin:
-                0 0 7px;
-
-            padding:
-                9px 10px 9px 12px;
-
-            border-radius: 9px;
-
-            color:
-                rgba(255,255,255,.92);
-
+            margin: 0;
+            padding: 10px 12px;
+            border-radius: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            line-height: 1.3;
+            color: var(--sb-text);
             text-decoration: none;
-
-            font-size:
-                11.5px;
-
-            font-weight:
-                700;
-
-            line-height:
-                1.3;
-
-            letter-spacing:
-                .02px;
-
-            border:
-                1px solid rgba(255,255,255,.055);
-
-            border-left:
-                4px solid var(--menu-color);
-
-            background:
-                linear-gradient(
-                    90deg,
-                    var(--menu-soft),
-                    rgba(255,255,255,.035)
-                );
-
-            box-shadow:
-                inset 0 1px 0 rgba(255,255,255,.025);
-
-            transition:
-                all .22s ease;
-
-            overflow: hidden;
+            background: transparent;
+            box-shadow: none;
+            transition: background .15s ease, color .15s ease;
         }
 
-
-        /* =========================================================
-           WARNA MENU 1
-           EXECUTIVE SUMMARY
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(1) {
-
-            --menu-color:
-                #ff7900;
-
-            --menu-soft:
-                rgba(255,121,0,.18);
-
-            --menu-hover:
-                rgba(255,121,0,.26);
-
-            --menu-ring:
-                rgba(255,121,0,.23);
+        #qa-sumut-app .layout > aside a svg {
+            flex: 0 0 20px;
+            width: 20px;
+            height: 20px;
+            opacity: .85;
         }
-
-
-        /* =========================================================
-           WARNA MENU 2
-           KOMPETENSI
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(2) {
-
-            --menu-color:
-                #22b8e6;
-
-            --menu-soft:
-                rgba(34,184,230,.14);
-
-            --menu-hover:
-                rgba(34,184,230,.22);
-
-            --menu-ring:
-                rgba(34,184,230,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 3
-           PKAT
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(3) {
-
-            --menu-color:
-                #9b6cff;
-
-            --menu-soft:
-                rgba(155,108,255,.14);
-
-            --menu-hover:
-                rgba(155,108,255,.22);
-
-            --menu-ring:
-                rgba(155,108,255,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 4
-           GAP
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(4) {
-
-            --menu-color:
-                #ffb02e;
-
-            --menu-soft:
-                rgba(255,176,46,.15);
-
-            --menu-hover:
-                rgba(255,176,46,.22);
-
-            --menu-ring:
-                rgba(255,176,46,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 5
-           ANALISIS
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(5) {
-
-            --menu-color:
-                #20c997;
-
-            --menu-soft:
-                rgba(32,201,151,.14);
-
-            --menu-hover:
-                rgba(32,201,151,.22);
-
-            --menu-ring:
-                rgba(32,201,151,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 6
-           LIBRARY
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(6) {
-
-            --menu-color:
-                #35b7ff;
-
-            --menu-soft:
-                rgba(53,183,255,.14);
-
-            --menu-hover:
-                rgba(53,183,255,.22);
-
-            --menu-ring:
-                rgba(53,183,255,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 7
-           PERJALANAN DINAS
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(7) {
-
-            --menu-color:
-                #ff6b5f;
-
-            --menu-soft:
-                rgba(255,107,95,.14);
-
-            --menu-hover:
-                rgba(255,107,95,.22);
-
-            --menu-ring:
-                rgba(255,107,95,.20);
-        }
-
-
-        /* =========================================================
-           WARNA MENU 8
-           PELATIHAN
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a:nth-of-type(8) {
-
-            --menu-color:
-                #d28cff;
-
-            --menu-soft:
-                rgba(210,140,255,.14);
-
-            --menu-hover:
-                rgba(210,140,255,.22);
-
-            --menu-ring:
-                rgba(210,140,255,.20);
-        }
-
-
-        /* =========================================================
-           LINGKARAN PADA SETIAP MENU
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a::before {
-
-            content: "";
-
-            position: absolute;
-
-            width: 43px;
-            height: 43px;
-
-            right: -17px;
-
-            top: 50%;
-
-            transform:
-                translateY(-50%);
-
-            border-radius: 50%;
-
-            border:
-                7px solid var(--menu-ring);
-
-            box-shadow:
-                0 0 0 6px rgba(255,255,255,.015);
-
-            transition:
-                all .25s ease;
-
-            pointer-events: none;
-        }
-
-
-        /* =========================================================
-           GARIS WARNA KIRI MENU
-        ========================================================= */
-
-        #qa-sumut-app .layout > aside a::after {
-
-            content: "";
-
-            position: absolute;
-
-            left: 0;
-
-            top: 7px;
-            bottom: 7px;
-
-            width: 0;
-
-            border-radius:
-                0 5px 5px 0;
-
-            background:
-                var(--menu-color);
-
-            box-shadow:
-                0 0 9px var(--menu-color);
-
-            transition:
-                width .22s ease;
-
-            pointer-events: none;
-        }
-
-
-        /* =========================================================
-           HOVER MENU
-        ========================================================= */
 
         #qa-sumut-app .layout > aside a:hover {
-
-            color:
-                #ffffff;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    var(--menu-hover),
-                    rgba(255,255,255,.07)
-                );
-
-            border-color:
-                rgba(255,255,255,.14);
-
-            transform:
-                translateX(3px);
-
-            box-shadow:
-                0 6px 14px rgba(0,0,0,.13),
-                0 0 0 1px var(--menu-ring);
+            background: rgba(255, 255, 255, .07);
+            color: #fff;
         }
 
-
-        #qa-sumut-app .layout > aside a:hover::after {
-            width: 4px;
+        #qa-sumut-app .layout > aside a:hover svg {
+            opacity: 1;
         }
-
-
-        #qa-sumut-app .layout > aside a:hover::before {
-
-            transform:
-                translateY(-50%)
-                scale(1.10);
-        }
-
-
-        /* =========================================================
-           MENU AKTIF
-        ========================================================= */
 
         #qa-sumut-app .layout > aside a[aria-current="page"] {
-
-            color:
-                #062b59;
-
-            font-weight:
-                800;
-
-            background:
-                linear-gradient(
-                    135deg,
-                    #ffffff 0%,
-                    #f8fbfe 58%,
-                    var(--menu-soft) 100%
-                );
-
-            border:
-                1px solid rgba(255,255,255,.80);
-
-            border-left:
-                5px solid var(--menu-color);
-
-            transform:
-                translateX(2px);
-
-            box-shadow:
-                0 7px 17px rgba(0,0,0,.16);
+            background: linear-gradient(135deg, #ff9a45, #f26f0f);
+            color: #fff;
+            font-weight: 600;
+            box-shadow: 0 6px 16px rgba(242, 111, 15, .35);
         }
 
-
-        #qa-sumut-app .layout > aside a[aria-current="page"]::after {
-            width: 5px;
+        #qa-sumut-app .layout > aside a[aria-current="page"] svg {
+            color: #fff;
+            opacity: 1;
         }
 
+        #qa-sumut-app .layout > aside a:focus-visible {
+            outline: 2px solid var(--sb-accent);
+            outline-offset: 2px;
+        }
 
-        /* =========================================================
-           GARIS BAWAH SIDEBAR
-        ========================================================= */
+        #qa-sumut-app .sb-foot {
+            margin-top: auto;
+            padding: 14px 10px 0;
+            border-top: 1px solid rgba(255, 255, 255, .08);
+            font-size: 12px;
+            line-height: 1.5;
+            color: rgba(185, 205, 228, .65);
+        }
 
-        #qa-sumut-app .sidebar-bottom-line {
-
-            position: absolute;
-
-            z-index: 4;
-
-            left: 14px;
-            right: 14px;
-
-            bottom: 14px;
-
-            height: 1px;
-
-            background:
-                linear-gradient(
-                    90deg,
-                    transparent,
-                    rgba(255,121,0,.60),
-                    rgba(255,255,255,.18),
-                    transparent
-                );
+        #qa-sumut-app .sb-foot b {
+            display: block;
+            color: #fff;
+            font-weight: 600;
         }
 
 
@@ -690,11 +272,11 @@
             background:
                 #f4f8fc;
 
-            overflow-x:
-                auto !important;
+            align-self:
+                stretch !important;
 
-            overflow-y:
-                visible;
+            overflow:
+                auto !important;
 
             box-sizing:
                 border-box !important;
@@ -776,140 +358,55 @@
 
 
         /* =========================================================
-           RESPONSIVE 1100px
+           RESPONSIVE
         ========================================================= */
 
         @media (max-width: 1100px) {
+            #qa-sumut-app .layout > main {
+                padding: 20px 20px 35px 20px !important;
+            }
 
             #qa-sumut-app .layout > aside {
-
-                flex-basis:
-                    200px;
-
-                width:
-                    200px;
-
-                min-width:
-                    200px;
-
-                max-width:
-                    200px;
+                flex-basis: 224px;
+                width: 224px;
             }
-
-
-            #qa-sumut-app .layout > main {
-
-                padding:
-                    20px 20px 35px 20px !important;
-            }
-
-
-            #qa-sumut-app .layout > aside a {
-
-                font-size:
-                    11px;
-
-                padding-left:
-                    10px;
-
-                padding-right:
-                    9px;
-            }
-
         }
-
-
-        /* =========================================================
-           RESPONSIVE 800px
-        ========================================================= */
 
         @media (max-width: 800px) {
+            #qa-sumut-app .layout {
+                flex-direction: column;
+            }
 
+            /* Menu menjadi bilah horizontal yang bisa digeser */
             #qa-sumut-app .layout > aside {
-
-                flex-basis:
-                    190px;
-
-                width:
-                    190px;
-
-                min-width:
-                    190px;
-
-                max-width:
-                    190px;
+                position: relative;
+                flex: none;
+                width: 100%;
+                height: auto;
+                flex-direction: row;
+                align-items: center;
+                gap: 6px;
+                padding: 10px 12px;
+                overflow-x: auto;
+                overflow-y: hidden;
             }
 
-
-            #qa-sumut-app .layout > main {
-
-                padding:
-                    18px 18px 30px 18px !important;
+            #qa-sumut-app .sb-label,
+            #qa-sumut-app .sb-foot {
+                display: none;
             }
-
 
             #qa-sumut-app .layout > aside a {
-
-                min-height:
-                    43px;
-
-                font-size:
-                    10.5px;
+                flex: 0 0 auto;
+                min-height: 40px;
+                padding: 8px 12px;
+                font-size: 13px;
+                white-space: nowrap;
             }
-
-        }
-
-
-        /* =========================================================
-           RESPONSIVE 650px
-        ========================================================= */
-
-        @media (max-width: 650px) {
-
-            #qa-sumut-app .layout > aside {
-
-                flex-basis:
-                    175px;
-
-                width:
-                    175px;
-
-                min-width:
-                    175px;
-
-                max-width:
-                    175px;
-
-                padding-left:
-                    6px;
-
-                padding-right:
-                    6px;
-            }
-
 
             #qa-sumut-app .layout > main {
-
-                padding:
-                    14px 14px 25px 14px !important;
+                padding: 16px 14px 28px 14px !important;
             }
-
-
-            #qa-sumut-app .layout > aside a {
-
-                min-height:
-                    41px;
-
-                font-size:
-                    10px;
-
-                padding:
-                    8px 7px 8px 9px;
-
-                border-radius:
-                    8px;
-            }
-
         }
 
     </style>
@@ -977,6 +474,18 @@
 
     $tampilanAktif =
         session('tampilan', 'pemimpin');
+
+
+    $ikon = [
+        'dashboard' => '<rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/>',
+        'kompetensi-auditor.index' => '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>',
+        'pkat.index' => '<path d="M4 20V10"/><path d="M10 20V4"/><path d="M16 20v-7"/><path d="M22 20H2"/>',
+        'tindak-lanjut.index' => '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
+        'analisis-temuan.index' => '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
+        'library-laporan.index' => '<path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21h12"/>',
+        'perjalanan-dinas.index' => '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20"/><path d="M16 15h2"/>',
+        'pelatihan.index' => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/>',
+    ];
 
 
     $judulHalaman =
@@ -1090,7 +599,7 @@
             >
 
 
-                <div class="sidebar-top-line"></div>
+                <p class="sb-label">Menu</p>
 
 
                 @foreach ($menu as [$rute, $label])
@@ -1119,7 +628,9 @@
                         @endif
                     >
 
-                        {{ $label }}
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $ikon[$rute] ?? '' !!}</svg>
+
+                        <span>{{ $label }}</span>
 
                     </a>
 
@@ -1127,7 +638,10 @@
                 @endforeach
 
 
-                <div class="sidebar-bottom-line"></div>
+                <div class="sb-foot">
+                    <b>Divisi Audit Internal</b>
+                    {{ config('audit.label_periode') }}
+                </div>
 
 
             </aside>

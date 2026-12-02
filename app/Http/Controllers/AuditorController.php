@@ -14,7 +14,8 @@ class AuditorController extends Controller
             'nama' => ['required', 'string', 'max:100'],
             'jabatan' => ['required', 'string', 'max:100'],
             'jabatan_lain' => ['nullable', 'required_if:jabatan,__lain', 'string', 'max:100'],
-        ], [], ['nama' => 'Nama auditor', 'jabatan' => 'Jabatan', 'jabatan_lain' => 'Nama jabatan lain']);
+            'cabang' => ['required', 'string', 'max:100'],
+        ], [], ['nama' => 'Nama auditor', 'jabatan' => 'Jabatan', 'jabatan_lain' => 'Nama jabatan lain', 'cabang' => 'Cabang']);
 
         $data['jabatan'] = $data['jabatan'] === '__lain' ? ($data['jabatan_lain'] ?? '') : $data['jabatan'];
         unset($data['jabatan_lain']);

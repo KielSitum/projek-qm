@@ -34,6 +34,7 @@ Route::middleware('auth')->group(function () {
     // Khusus Pemimpin Divisi.
     Route::middleware('role:pindiv')->group(function () {
         Route::post('/kompetensi-auditor/auditor', [AuditorController::class, 'store'])->name('auditor.store');
+        Route::post('/pkat-audit-rating/unit', [PkatController::class, 'store'])->name('pkat.store');
         Route::put('/kompetensi-auditor/{auditor}/penilaian', [PenilaianManualController::class, 'update'])->name('penilaian.update');
         Route::resource('perjalanan-dinas', PerjalananDinasController::class)
             ->parameters(['perjalanan-dinas' => 'perjalananDina'])

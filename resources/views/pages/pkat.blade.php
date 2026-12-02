@@ -3,14 +3,151 @@
 @section('title', 'PKAT & Audit Rating · Portal Kinerja dan Mutu Audit')
 
 @section('content')
-<section class="panel">
-    <h3>Realisasi per jenis unit kantor</h3>
-    <table>
-        <thead><tr><th>Jenis unit kantor</th><th>Target PKAT</th><th>Laporan terbit</th><th>Dalam proses</th></tr></thead>
+<div class="pkat-page">
+<section class="panel pkat-panel">
+    <div class="pkat-head">
+        <div>
+            <h3>Realisasi per jenis unit kantor</h3>
+            <p class="pkat-sub">Klik jenis kantor untuk melihat daftarnya.</p>
+        </div>
+    @if (auth()->user()->isPindiv())
+        <button type="button" class="aud-add" onclick="document.getElementById('dlg-unit').showModal()">
+            <span aria-hidden="true">+</span> Tambah kantor
+        </button>
+    @endif
+    </div>
+    @if (auth()->user()->isPindiv())
+        <dialog class="modal modal-lg" id="dlg-unit">
+            <header>
+                <h3>Tambah kantor</h3>
+                <button type="button" aria-label="Tutup" onclick="this.closest('dialog').close()">&times;</button>
+            </header>
+            <form method="POST" action="{{ route('pkat.store') }}">
+                @csrf
+                <section class="frm-sec">
+                <h4>Kantor cabang</h4>
+                <div class="frm-grid">
+                    <label class="field">Kantor cabang
+                    <input name="cabang" maxlength="100" required list="daftar-kc" value="{{ old('cabang') }}" placeholder="Contoh: KC Medan">
+                    <datalist id="daftar-kc">
+                        @foreach ($daftarCabang as $c)
+                            <option value="{{ $c }}">
+                        @endforeach
+                    </datalist>
+                </label>
+                <label class="field">RHP kantor cabang
+                    <input name="rhp_cabang" type="number" min="0" required value="{{ old('rhp_cabang') }}" placeholder="Contoh: 2">
+                </label>
+                </div>
+                </section>
+                <section class="frm-sec">
+                <div id="kcp-list">
+                    @foreach (old('pembantu', [['nama' => '', 'rhp' => '']]) as $i => $kcp)
+                        <div class="kcp-row @if (($kcp['jenis'] ?? '') === 'Exit Meeting') tanpa-nama @endif">
+                            <label class="field">Jenis
+                                <select name="pembantu[{{ $i }}][jenis]" onchange="aturNama(this)">
+                                    @foreach (['Kantor Cabang Pembantu', 'Exit Meeting'] as $j)
+                                        <option @selected(($kcp['jenis'] ?? '') === $j)>{{ $j }}</option>
+                                    @endforeach
+                                </select>
+                            </label>
+                            <label class="field kcp-nama" @if (($kcp['jenis'] ?? '') === 'Exit Meeting') hidden @endif>Nama
+                                <input name="pembantu[{{ $i }}][nama]" maxlength="100" value="{{ $kcp['nama'] ?? '' }}" placeholder="Contoh: KCP Medan Kota">
+                            </label>
+                            <label class="field">RHP
+                                <input name="pembantu[{{ $i }}][rhp]" type="number" min="0" value="{{ $kcp['rhp'] ?? '' }}" placeholder="Contoh: 1">
+                            </label>
+                            <button type="button" class="kcp-hapus" aria-label="Hapus baris" title="Hapus baris" onclick="hapusKcp(this)">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                            </button>
+                        </div>
+                    @endforeach
+                </div>
+                <button type="button" class="aud-btn" onclick="tambahKcp()">+ Tambah baris di bawah kantor cabang</button>
+                </section>
+                <p class="aud-hint">Dilihat dari RHP kantor cabang: 1 tidak menambah target PKAT, lebih dari 1 menambah.</p>
+                <div class="form-actions">
+                    <button type="button" class="aud-btn" onclick="this.closest('dialog').close()">Batal</button>
+                    <button type="submit" class="aud-btn aud-btn-primary">Simpan</button>
+                </div>
+            </form>
+        </dialog>
+        <script>
+            // Exit meeting tidak punya nama sendiri (dibuat otomatis di server).
+            function aturNama(sel) {
+                const row = sel.closest('.kcp-row');
+                const nama = row.querySelector('.kcp-nama');
+                const exit = sel.value === 'Exit Meeting';
+                nama.hidden = exit;
+                if (exit) nama.querySelector('input').value = '';
+                row.classList.toggle('tanpa-nama', exit);
+            }
+            function hapusKcp(btn) {
+                const list = document.getElementById('kcp-list');
+                const row = btn.closest('.kcp-row');
+                row.remove();
+                // Nomori ulang agar indeks tetap berurutan.
+                [...list.children].forEach((r, i) => r.querySelectorAll('input,select').forEach(el => {
+                    el.name = el.name.replace(/\[\d+\]/, '[' + i + ']');
+                }));
+            }
+            function cariKantor(inp) {
+                const q = inp.value.trim().toLowerCase();
+                inp.closest('.kantor-body').querySelectorAll('li').forEach(li => {
+                    li.hidden = q !== '' && !li.textContent.toLowerCase().includes(q);
+                });
+            }
+            function tambahKcp() {
+                const list = document.getElementById('kcp-list');
+                const row = list.lastElementChild.cloneNode(true);
+                const i = list.children.length;
+                row.querySelectorAll('input,select').forEach(inp => {
+                    inp.name = inp.name.replace(/\[\d+\]/, '[' + i + ']');
+                    if (inp.tagName === 'INPUT') inp.value = '';
+                    else inp.selectedIndex = 0;
+                });
+                list.appendChild(row);
+                aturNama(row.querySelector('select'));
+            }
+            @if ($errors->any())
+                document.getElementById('dlg-unit').showModal();
+            @endif
+        </script>
+    @endif
+    <table class="pkat-table">
+        <thead><tr><th>Jenis unit kantor</th><th class="num">Target PKAT</th><th class="num">Laporan terbit</th><th class="num">Dalam proses</th></tr></thead>
         <tbody>
         @foreach ($realisasi->push($total) as $r)
-            <tr>
-                <td>{{ $r['jenis'] }}</td><td>{{ $r['target'] }}</td><td>{{ $r['terbit'] }}</td><td>{{ $r['proses'] }}</td>
+            <tr @class(['pkat-total' => $r['jenis'] === 'Total'])>
+                <td>
+                    @if (! empty($r['kantor']) && $r['kantor']->isNotEmpty())
+                        <button type="button" class="kantor-link" onclick="document.getElementById('dlg-kantor-{{ $loop->index }}').showModal()">
+                            {{ $r['jenis'] }} <small>({{ $r['kantor']->count() }})</small>
+                        </button>
+                        <dialog class="modal modal-lg" id="dlg-kantor-{{ $loop->index }}">
+                            <header>
+                                <h3>Daftar {{ $r['jenis'] }}</h3>
+                                <button type="button" aria-label="Tutup" onclick="this.closest('dialog').close()">&times;</button>
+                            </header>
+                            <div class="kantor-body">
+                                <input type="search" class="kantor-cari" placeholder="Cari nama kantor" aria-label="Cari nama kantor" oninput="cariKantor(this)">
+                                <ul class="kantor-ul">
+                                    @foreach ($r['kantor'] as $k)
+                                        <li @class(['tidak-dihitung' => $k->rhp_penentu === 1])>
+                                            <b>{{ $k->nama }}</b>
+                                            <span>
+                                                @if ($k->induk)di bawah {{ $k->induk->nama }} · @endif
+                                                RHP {{ $k->jumlah_rhp ?? '–' }}@if ($k->rhp_penentu === 1) · tidak dihitung @endif
+                                            </span>
+                                        </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </dialog>
+                    @else
+                        {{ $r['jenis'] }}
+                    @endif
+                </td><td class="num">{{ $r['target'] }}</td><td class="num">{{ $r['terbit'] }}</td><td class="num">{{ $r['proses'] }}</td>
             </tr>
         @endforeach
         </tbody>
@@ -69,4 +206,5 @@
         </tbody>
     </table>
 </section>
+</div>
 @endsection

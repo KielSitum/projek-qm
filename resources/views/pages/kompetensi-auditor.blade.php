@@ -47,13 +47,21 @@
             <label class="field" id="jabatan-lain" @if (old('jabatan') !== '__lain') hidden @endif>Nama jabatan lain
                 <input name="jabatan_lain" id="input-jabatan-lain" maxlength="100" value="{{ old('jabatan_lain') }}" placeholder="Tulis jabatan">
             </label>
+            <label class="field">Cabang
+                <input name="cabang" maxlength="100" required list="daftar-cabang" value="{{ old('cabang') }}" placeholder="Contoh: KC Medan">
+                <datalist id="daftar-cabang">
+                    @foreach ($daftarCabang as $c)
+                        <option value="{{ $c }}">
+                    @endforeach
+                </datalist>
+            </label>
             <div class="form-actions">
                 <button type="button" class="aud-btn" onclick="this.closest('dialog').close()">Batal</button>
                 <button type="submit" class="aud-btn aud-btn-primary">Simpan</button>
             </div>
         </form>
     </dialog>
-    @if ($errors->has('nama') || $errors->has('jabatan') || $errors->has('jabatan_lain'))
+    @if ($errors->has('nama') || $errors->has('jabatan') || $errors->has('jabatan_lain') || $errors->has('cabang'))
         <script>document.getElementById('dlg-auditor').showModal()</script>
     @endif
 @endif
@@ -69,10 +77,10 @@
         <h3>Penilaian QA</h3>
         <table>
             @if ($individual)
-                <thead><tr><th>Nama auditor</th><th>Jabatan</th><th>Skor individu</th></tr></thead>
+                <thead><tr><th>Nama auditor</th><th>Jabatan</th><th>Cabang</th><th>Skor individu</th></tr></thead>
                 <tbody>
                 @foreach ($entries as $e)
-                    <tr><td>{{ $e['auditor']->nama }}</td><td>{{ $e['auditor']->jabatan }}</td><td>{{ Fmt::angka($e['skor']) }}</td></tr>
+                    <tr><td>{{ $e['auditor']->nama }}</td><td>{{ $e['auditor']->jabatan }}</td><td>{{ $e['auditor']->cabang ?: '–' }}</td><td>{{ Fmt::angka($e['skor']) }}</td></tr>
                 @endforeach
                 </tbody>
             @else

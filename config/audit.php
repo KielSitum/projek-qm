@@ -23,7 +23,7 @@ return [
 
     'jenis_audit' => ['Audit Berkala', 'Audit Rutin', 'Surveillance Audit', 'Audit Tematik', 'Surprise Audit'],
 
-    'jenis_unit' => ['Kantor Cabang', 'Kantor Cabang Pembantu', 'Divisi', 'Unit Kerja Khusus'],
+    'jenis_unit' => ['Kantor Cabang', 'Kantor Cabang Pembantu', 'Exit Meeting', 'Divisi', 'Unit Kerja Khusus'],
 
     'status_rekomendasi' => ['Dalam proses', 'Terpenuhi sebagian', 'Selesai terverifikasi'],
 
