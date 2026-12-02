@@ -187,3 +187,53 @@ body{background:#f2f6fc}
 #qa-sumut-app .f-reset:hover{text-decoration:underline}
 @media (max-width:860px){#qa-sumut-app .filter-bar{grid-template-columns:1fr 1fr}#qa-sumut-app .f-search{grid-column:1/-1}}
 @media (max-width:520px){#qa-sumut-app .filter-bar{grid-template-columns:1fr}}
+
+/* Form tambah kantor (PKAT): kartu lebih lebar, dikelompokkan per bagian */
+#qa-sumut-app dialog.modal.modal-lg{width:min(760px,calc(100vw - 32px));max-height:calc(100vh - 48px);overflow:auto}
+#qa-sumut-app dialog.modal-lg header h3{font-size:18px}
+#qa-sumut-app dialog.modal-lg form{gap:18px;padding:22px}
+#qa-sumut-app .frm-sec{border:1px solid #d6e0ea;border-radius:10px;padding:16px;background:#f7fafd;display:grid;gap:12px}
+#qa-sumut-app .frm-sec>h4{margin:0;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#174975}
+#qa-sumut-app .frm-grid{display:grid;grid-template-columns:2fr 1fr;gap:12px}
+#qa-sumut-app .kcp-row{display:grid;grid-template-columns:1.1fr 1.6fr .7fr;gap:12px;padding:12px;border:1px solid #d6e0ea;border-radius:8px;background:#fff}
+#qa-sumut-app #kcp-list{display:grid;gap:10px}
+#qa-sumut-app dialog.modal-lg .field{font-size:13px;color:#2a4560}
+#qa-sumut-app dialog.modal-lg .field input,#qa-sumut-app dialog.modal-lg .field select{min-height:42px;width:100%;padding:0 10px;border:1px solid #9bb0c2;border-radius:6px;background:#fff;font-weight:400}
+#qa-sumut-app dialog.modal-lg .form-actions{padding-top:4px}
+@media (max-width:640px){#qa-sumut-app .frm-grid,#qa-sumut-app .kcp-row{grid-template-columns:1fr}}
+#qa-sumut-app .kcp-row.tanpa-nama{grid-template-columns:1.1fr .7fr}
+#qa-sumut-app .kcp-row [hidden]{display:none}
+@media (max-width:640px){#qa-sumut-app .kcp-row.tanpa-nama{grid-template-columns:1fr}}
+#qa-sumut-app .kcp-row{grid-template-columns:1.1fr 1.6fr .7fr 36px;align-items:end}
+#qa-sumut-app .kcp-row.tanpa-nama{grid-template-columns:1.1fr .7fr 36px}
+#qa-sumut-app .kcp-hapus{height:42px;width:36px;border:1px solid #e3b4b4;background:#fff;color:#b3261e;border-radius:6px;font-size:20px;line-height:1;cursor:pointer}
+#qa-sumut-app .kcp-hapus:hover{background:#fdecea}
+@media (max-width:640px){#qa-sumut-app .kcp-row,#qa-sumut-app .kcp-row.tanpa-nama{grid-template-columns:1fr}#qa-sumut-app .kcp-hapus{width:100%}}
+#qa-sumut-app details.kantor-list summary{cursor:pointer;color:#174975;font-weight:600}
+#qa-sumut-app details.kantor-list ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px;font-weight:400}
+#qa-sumut-app details.kantor-list small{color:#4a6174}
+#qa-sumut-app details.kantor-list li.tidak-dihitung{opacity:.6;text-decoration:line-through}
+#qa-sumut-app details.kantor-list li.tidak-dihitung small{text-decoration:none;display:inline-block}
+#qa-sumut-app .kcp-hapus{display:inline-flex;align-items:center;justify-content:center}
+#qa-sumut-app .kcp-row:first-child .kcp-hapus{visibility:hidden;pointer-events:none}
+#qa-sumut-app .kantor-link{background:none;border:0;padding:0;color:#174975;font:inherit;font-weight:600;cursor:pointer;text-decoration:underline dotted}
+#qa-sumut-app .kantor-link small{color:#4a6174;font-weight:400}
+#qa-sumut-app .kantor-body{padding:18px 22px 22px;display:grid;gap:12px}
+#qa-sumut-app .kantor-cari{width:100%;min-height:40px;padding:0 10px;border:1px solid #9bb0c2;border-radius:6px}
+#qa-sumut-app .kantor-ul{list-style:none;margin:0;padding:0;max-height:min(55vh,420px);overflow:auto;display:grid;gap:6px;align-content:start}
+#qa-sumut-app .kantor-ul li{display:grid;gap:2px;padding:8px 12px;border:1px solid #d6e0ea;border-radius:8px;background:#f7fafd}
+#qa-sumut-app .kantor-ul li[hidden]{display:none}
+#qa-sumut-app .kantor-ul li span{font-size:12px;color:#4a6174}
+#qa-sumut-app .kantor-ul li.tidak-dihitung{opacity:.6}
+
+/* ===== Halaman PKAT & Audit Rating ===== */
+#qa-sumut-app .pkat-page{display:grid;gap:18px}
+#qa-sumut-app .pkat-page .panel{margin:0;padding:18px 20px}
+#qa-sumut-app .pkat-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
+#qa-sumut-app .pkat-head h3{margin:0}
+#qa-sumut-app .pkat-sub{margin:4px 0 0;color:#4a6174;font-size:13px}
+#qa-sumut-app .pkat-table th.num,#qa-sumut-app .pkat-table td.num{text-align:right;font-variant-numeric:tabular-nums}
+#qa-sumut-app .pkat-table tr.pkat-total td{font-weight:700;background:#f2f6fa;border-top:2px solid #c9d6e2}
+#qa-sumut-app .pkat-page .panel>h3{margin:0 0 12px}
+#qa-sumut-app .pkat-page .panel>p{margin:0 0 12px;color:#2a4560}
+#qa-sumut-app .pkat-page .panel>small{display:block;margin-top:12px;color:#4a6174}

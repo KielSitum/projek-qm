@@ -3,11 +3,12 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class UnitKerja extends Model
 {
-    protected $fillable = ['nama', 'jenis', 'rating_pkat', 'rating_audit'];
+    protected $fillable = ['nama', 'jenis', 'induk_id', 'jumlah_rhp', 'rating_pkat', 'rating_audit'];
 
     public function getSingkatanAttribute(): string
     {
@@ -17,6 +18,17 @@ class UnitKerja extends Model
             'Unit Kerja Khusus' => 'UKK',
             default => $this->jenis,
         };
+    }
+
+    public function induk(): BelongsTo
+    {
+        return $this->belongsTo(self::class, 'induk_id');
+    }
+
+    /** RHP yang menentukan hitungan kantor cabang; KCP dan exit meeting selalu dihitung (null). */
+    public function getRhpPenentuAttribute(): ?int
+    {
+        return $this->induk_id ? null : $this->jumlah_rhp;
     }
 
     public function laporanAudits(): HasMany

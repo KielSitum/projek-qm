@@ -32,6 +32,7 @@ class KompetensiAuditorController extends Controller
             'jabatans' => Auditor::distinct()->orderBy('jabatan')->pluck('jabatan'),
             'daftarJabatan' => collect(config('audit.jabatan'))
                 ->merge(Auditor::distinct()->pluck('jabatan'))->unique()->sort()->values(),
+            'daftarCabang' => Auditor::whereNotNull('cabang')->distinct()->orderBy('cabang')->pluck('cabang'),
             'q' => $q,
             'jabatan' => $jabatan,
         ]);
