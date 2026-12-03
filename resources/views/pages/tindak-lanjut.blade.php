@@ -3,6 +3,7 @@
 @section('title', 'GAP Tindak Lanjut · Portal Kinerja dan Mutu Audit')
 
 @section('content')
+@include('partials.page-hero', ['label' => 'Tindak Lanjut', 'judul' => 'GAP Tindak Lanjut', 'deskripsi' => 'Pemantauan rekomendasi audit yang belum terpenuhi beserta unit dan tingkat risikonya.', 'ikon' => '✅'])
 <form method="GET" action="{{ route('tindak-lanjut.index') }}">
     <label>Status
         <select name="status" onchange="this.form.submit()">

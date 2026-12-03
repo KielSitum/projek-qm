@@ -3,6 +3,7 @@
 @section('title', 'Library Laporan · Portal Kinerja dan Mutu Audit')
 
 @section('content')
+@include('partials.page-hero', ['label' => 'Library', 'judul' => 'Library Laporan', 'deskripsi' => 'Kumpulan dokumen dan laporan audit berdasarkan kategori dan jenis dokumen.', 'ikon' => '📚'])
 @if ($aktif)
     <form class="filter-bar" method="GET" action="{{ route('library-laporan.index') }}">
         <label class="f-item">

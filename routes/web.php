@@ -35,6 +35,13 @@ Route::middleware('auth')->group(function () {
     Route::middleware('role:pindiv')->group(function () {
         Route::post('/kompetensi-auditor/auditor', [AuditorController::class, 'store'])->name('auditor.store');
         Route::post('/pkat-audit-rating/unit', [PkatController::class, 'store'])->name('pkat.store');
+        Route::post('/pkat-audit-rating/exit-meeting', [PkatController::class, 'storeExit'])->name('pkat.exit.store');
+        Route::put('/pkat-audit-rating/exit-meeting/{exitMeeting}', [PkatController::class, 'updateExit'])->name('pkat.exit.update');
+        Route::put('/pkat-audit-rating/rating', [PkatController::class, 'updateRating'])->name('pkat.rating.update');
+        Route::delete('/pkat-audit-rating/rating/{unitKerja}', [PkatController::class, 'destroyRating'])->name('pkat.rating.destroy');
+        Route::post('/pkat-audit-rating/sla', [PkatController::class, 'storeSla'])->name('pkat.sla.store');
+        Route::put('/pkat-audit-rating/sla/{laporan}', [PkatController::class, 'updateSla'])->name('pkat.sla.update');
+        Route::delete('/pkat-audit-rating/sla/{laporan}', [PkatController::class, 'destroySla'])->name('pkat.sla.destroy');
         Route::put('/kompetensi-auditor/{auditor}/penilaian', [PenilaianManualController::class, 'update'])->name('penilaian.update');
         Route::resource('perjalanan-dinas', PerjalananDinasController::class)
             ->parameters(['perjalanan-dinas' => 'perjalananDina'])

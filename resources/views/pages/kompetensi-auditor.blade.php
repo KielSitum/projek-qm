@@ -3,7 +3,23 @@
 @section('title', 'Kompetensi Auditor · Portal Kinerja dan Mutu Audit')
 
 @section('content')
+@include('partials.page-hero', ['label' => 'Penilaian Auditor', 'judul' => 'Kompetensi Auditor', 'deskripsi' => 'Penilaian kompetensi auditor berdasarkan pelaksanaan, pelaporan, tindak lanjut, dan pengaduan.', 'ikon' => '🎓'])
 <div class="aud-page">
+
+<div class="aud-stats">
+    <div class="aud-stat s-blue">
+        <span class="aud-stat-ico" aria-hidden="true">👥</span>
+        <div><small>{{ $individual ? 'Auditor ditampilkan' : 'Portofolio' }}</small><b>{{ $entries->count() }}@if ($individual)<i> / {{ $totalAuditor }}</i>@endif</b></div>
+    </div>
+    <div class="aud-stat s-orange">
+        <span class="aud-stat-ico" aria-hidden="true">⭐</span>
+        <div><small>Rerata skor individu</small><b>{{ Fmt::angka($rerata) }}</b></div>
+    </div>
+    <div class="aud-stat s-cyan">
+        <span class="aud-stat-ico" aria-hidden="true">🧩</span>
+        <div><small>Parameter penilaian</small><b>{{ count(config('audit.bobot')) }}</b></div>
+    </div>
+</div>
 
 @if ($individual && $bisaFilter)
     {{-- Bilah atas: pencarian, filter jabatan, dan tombol tambah dalam satu baris --}}
@@ -98,6 +114,7 @@
     @foreach ($entries as $e)
         <details class="aud-card" @if (session('buka') === ($e['auditor']->id ?? null)) open @endif>
             <summary>
+                <span class="aud-avatar" aria-hidden="true">{{ \Illuminate\Support\Str::of($e['nama'])->explode(' ')->filter()->take(2)->map(fn ($w) => mb_strtoupper(mb_substr($w, 0, 1)))->implode('') }}</span>
                 <span class="aud-name">
                     <b>{{ $e['nama'] }}</b>
                     <small>Rincian parameter</small>
@@ -112,7 +129,7 @@
                         <tr>
                             <td>{{ $p['nama'] }}</td>
                             <td class="num">{{ $p['bobot'] }}%</td>
-                            <td class="num">{{ Fmt::angka($p['skor'], $p['skor'] == floor($p['skor']) ? 0 : 2) }}</td>
+                            <td class="num">{{ Fmt::angka($p['skor'], $p['skor'] == floor($p['skor']) ? 0 : 2) }}<span class="aud-bar-skor" aria-hidden="true"><i style="width: {{ max(0, min(100, (float) $p['skor'])) }}%"></i></span></td>
                             <td>{{ $p['dasar'] }}</td>
                         </tr>
                     @endforeach
