@@ -25,10 +25,10 @@ class UnitKerja extends Model
         return $this->belongsTo(self::class, 'induk_id');
     }
 
-    /** RHP yang menentukan hitungan kantor cabang; KCP dan exit meeting selalu dihitung (null). */
+    /** RHP yang menentukan hitungan kantor cabang; jenis lain (KCP, UPT, payment point) selalu dihitung (null). */
     public function getRhpPenentuAttribute(): ?int
     {
-        return $this->induk_id ? null : $this->jumlah_rhp;
+        return $this->jenis === 'Kantor Cabang' ? $this->jumlah_rhp : null;
     }
 
     public function laporanAudits(): HasMany

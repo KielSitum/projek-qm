@@ -4,6 +4,7 @@
 @section('meta', 'Divisi Audit Internal · Rekap memorandum yang diinput')
 
 @section('content')
+@include('partials.page-hero', ['label' => 'Anggaran', 'judul' => 'Realisasi Anggaran Perjalanan Dinas', 'deskripsi' => 'Rekap memorandum dan realisasi anggaran perjalanan dinas Divisi Audit Internal.', 'ikon' => '💼'])
 <section class="panel">
     <h3>Input memorandum</h3>
     <form class="travel-form" method="POST"

@@ -3,6 +3,7 @@
 @section('title', 'Pelatihan dan Sertifikasi · Portal Kinerja dan Mutu Audit')
 
 @section('content')
+@include('partials.page-hero', ['label' => 'Pengembangan', 'judul' => 'Pelatihan dan Sertifikasi', 'deskripsi' => 'Riwayat pelatihan dan sertifikasi setiap auditor.', 'ikon' => '🏅'])
 <section class="panel">
     <h3>Riwayat per auditor</h3>
     <table>

@@ -3,6 +3,7 @@
 @section('title', 'Analisis Temuan · Portal Kinerja dan Mutu Audit')
 
 @section('content')
+@include('partials.page-hero', ['label' => 'Analisis Temuan', 'judul' => 'Analisis Temuan', 'deskripsi' => 'Tren kelemahan per aktivitas dan temuan berulang yang terverifikasi.', 'ikon' => '🔎'])
 <div class="tabs">
     <a href="{{ route('analisis-temuan.index') }}" @if($mode === 'tren') aria-current="page" @endif>Tren kelemahan per aktivitas</a>
     <a href="{{ route('analisis-temuan.index', ['mode' => 'berulang']) }}" @if($mode === 'berulang') aria-current="page" @endif>Temuan berulang terverifikasi</a>

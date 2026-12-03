@@ -237,3 +237,191 @@ body{background:#f2f6fc}
 #qa-sumut-app .pkat-page .panel>h3{margin:0 0 12px}
 #qa-sumut-app .pkat-page .panel>p{margin:0 0 12px;color:#2a4560}
 #qa-sumut-app .pkat-page .panel>small{display:block;margin-top:12px;color:#4a6174}
+
+#qa-sumut-app .frm-err{display:block;margin-top:4px;color:#b42318;font-size:12px}
+
+/* Kolom judul halaman (selain Executive Summary) */
+#qa-sumut-app .page-hero{position:relative;display:flex;align-items:center;justify-content:space-between;overflow:hidden;min-height:150px;margin-bottom:20px;padding:26px 34px;border-radius:22px;border:1px solid rgba(255,255,255,.10);box-shadow:0 18px 40px rgba(3,26,53,.18);background:radial-gradient(circle at 85% 10%,rgba(22,169,223,.30),transparent 25%),radial-gradient(circle at 10% 110%,rgba(255,121,0,.18),transparent 24%),linear-gradient(120deg,#031a35 0%,#062b59 45%,#0754a6 100%)}
+#qa-sumut-app .page-hero::before{content:"";position:absolute;width:300px;height:300px;right:70px;top:-210px;border-radius:50%;border:36px solid rgba(255,255,255,.055);box-shadow:0 0 0 24px rgba(255,255,255,.025),0 0 0 50px rgba(255,255,255,.015)}
+#qa-sumut-app .page-hero::after{content:"";position:absolute;width:200px;height:200px;left:-110px;bottom:-150px;border-radius:50%;border:24px solid rgba(255,121,0,.14)}
+#qa-sumut-app .page-hero-content{position:relative;z-index:5;max-width:760px}
+#qa-sumut-app .page-hero-label{display:inline-flex;align-items:center;gap:9px;margin-bottom:12px;padding:7px 14px;border-radius:30px;background:rgba(255,121,0,.13);border:1px solid rgba(255,153,61,.45);color:#ffb56f;font-size:11px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase}
+#qa-sumut-app .page-hero-label::before{content:"";width:8px;height:8px;border-radius:50%;background:#ff7900;box-shadow:0 0 12px rgba(255,121,0,.85)}
+#qa-sumut-app .page-hero h1{margin:0 0 8px;color:#fff;font-size:30px;line-height:1.15;font-weight:800;letter-spacing:-.6px}
+#qa-sumut-app .page-hero p{margin:0;max-width:690px;color:rgba(255,255,255,.82);font-size:14px;line-height:1.7}
+#qa-sumut-app .page-hero-icon{position:relative;z-index:5;width:150px;display:flex;justify-content:center;font-size:68px;filter:drop-shadow(0 18px 22px rgba(0,0,0,.30))}
+@media (max-width:900px){#qa-sumut-app .page-hero-icon{display:none}}
+@media (max-width:650px){#qa-sumut-app .page-hero{padding:22px 20px}#qa-sumut-app .page-hero h1{font-size:24px}#qa-sumut-app .page-hero p{font-size:13px}}
+
+/* Kompetensi Auditor · aksen biru dan oranye Bank Sumut */
+#qa-sumut-app .aud-page{position:relative;isolation:isolate}
+#qa-sumut-app .aud-page::before{content:"";position:absolute;inset:-8px -10px;z-index:-1;border-radius:18px;background:radial-gradient(circle,rgba(8,121,209,.13) 1.4px,transparent 1.6px) 0 0/18px 18px,radial-gradient(circle at 100% 0,rgba(246,137,50,.10),transparent 38%),radial-gradient(circle at 0 100%,rgba(8,121,209,.09),transparent 40%);pointer-events:none}
+#qa-sumut-app .aud-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}
+#qa-sumut-app .aud-stat{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #d6e3ef;box-shadow:0 6px 18px rgba(7,59,118,.07)}
+#qa-sumut-app .aud-stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ac)}
+#qa-sumut-app .aud-stat::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;border:14px solid var(--ac);opacity:.12}
+#qa-sumut-app .aud-stat.s-blue{--ac:#0879d1}
+#qa-sumut-app .aud-stat.s-orange{--ac:#f68932}
+#qa-sumut-app .aud-stat.s-cyan{--ac:#16a9df}
+#qa-sumut-app .aud-stat-ico{display:grid;place-items:center;width:46px;height:46px;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--ac) 16%,#fff)}
+#qa-sumut-app .aud-stat small{display:block;color:#4a6174;font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+#qa-sumut-app .aud-stat b{font-size:26px;color:#073b76;font-variant-numeric:tabular-nums}
+#qa-sumut-app .aud-stat b i{font-style:normal;font-size:15px;color:#7d93a6;font-weight:500}
+#qa-sumut-app .aud-page>.panel{position:relative;overflow:hidden;margin:0;padding:18px 20px;border-radius:14px;border:1px solid #d6e3ef;box-shadow:0 6px 18px rgba(7,59,118,.07)}
+#qa-sumut-app .aud-page>.panel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0754a6,#16a9df 60%,#f68932)}
+#qa-sumut-app .aud-page>.panel>h3{margin:2px 0 10px;color:#073b76}
+#qa-sumut-app .aud-page>.panel table th{background:linear-gradient(180deg,#eef5fc,#e4eef9);color:#073b76}
+#qa-sumut-app .aud-page>.panel table tbody tr:nth-child(even) td{background:#f7fafd}
+#qa-sumut-app .aud-page>.panel table tbody tr:hover td{background:#fff4e9}
+#qa-sumut-app .aud-card{position:relative;border-radius:14px;border:1px solid #d6e3ef;box-shadow:0 4px 14px rgba(7,59,118,.06);transition:box-shadow .15s,transform .15s}
+#qa-sumut-app .aud-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:#0879d1}
+#qa-sumut-app .aud-card:nth-child(3n+2)::before{background:#f68932}
+#qa-sumut-app .aud-card:nth-child(3n)::before{background:#16a9df}
+#qa-sumut-app .aud-card:hover{box-shadow:0 10px 24px rgba(7,59,118,.12);transform:translateY(-1px)}
+#qa-sumut-app .aud-card[open]{border-color:#9fc3e6}
+#qa-sumut-app .aud-card summary{padding:14px 18px 14px 22px;justify-content:flex-start;cursor:pointer}
+#qa-sumut-app .aud-card summary::after{margin-left:auto}
+#qa-sumut-app .aud-card[open] summary{background:linear-gradient(90deg,#eef5fc,#fff 70%)}
+#qa-sumut-app .aud-avatar{flex:0 0 auto;display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;font-weight:700;font-size:15px;background:linear-gradient(135deg,#0754a6,#16a9df);box-shadow:0 0 0 3px #fff,0 0 0 5px #cfe2f5}
+#qa-sumut-app .aud-card:nth-child(3n+2) .aud-avatar{background:linear-gradient(135deg,#f26f0f,#ffb56f);box-shadow:0 0 0 3px #fff,0 0 0 5px #fde0c4}
+#qa-sumut-app .aud-card:nth-child(3n) .aud-avatar{background:linear-gradient(135deg,#0879d1,#28c4ee)}
+#qa-sumut-app .aud-name b{color:#073b76;font-size:15px}
+#qa-sumut-app .aud-body{background:repeating-linear-gradient(135deg,rgba(8,121,209,.035) 0 10px,transparent 10px 20px)}
+#qa-sumut-app .aud-table th{color:#0754a6}
+#qa-sumut-app .aud-bar-skor{display:block;height:5px;margin-top:5px;border-radius:5px;background:#e3edf7;overflow:hidden}
+#qa-sumut-app .aud-bar-skor i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#0879d1,#f68932)}
+#qa-sumut-app .aud-box{position:relative;background:#fff;border:1px solid #dbe7f2;border-top:3px solid #f68932}
+#qa-sumut-app .aud-box:nth-child(even){border-top-color:#0879d1}
+#qa-sumut-app .aud-add{background:linear-gradient(135deg,#ff9a45,#f26f0f);border-color:#f26f0f;box-shadow:0 6px 14px rgba(242,111,15,.28)}
+#qa-sumut-app .aud-add:hover{background:linear-gradient(135deg,#f58a30,#d95f06);border-color:#d95f06}
+#qa-sumut-app .aud-btn-primary{background:linear-gradient(135deg,#0754a6,#0879d1);border-color:#0754a6}
+#qa-sumut-app .aud-btn-primary:hover{background:linear-gradient(135deg,#073b76,#0754a6);border-color:#073b76}
+#qa-sumut-app .aud-filter input:focus,#qa-sumut-app .aud-filter select:focus{outline:none;border-color:#0879d1;box-shadow:0 0 0 3px rgba(8,121,209,.18)}
+#qa-sumut-app .aud-count{display:inline-block;justify-self:start;padding:4px 12px;border-radius:20px;background:#fff4e9;border:1px solid #fcd7b3;color:#b45309;font-weight:600}
+
+/* PKAT & Audit Rating · tampilan profesional biru dan oranye */
+#qa-sumut-app .pkat-page{position:relative;isolation:isolate}
+#qa-sumut-app .pkat-page::before{content:"";position:absolute;inset:-8px -10px;z-index:-1;border-radius:18px;background:radial-gradient(circle,rgba(8,121,209,.12) 1.4px,transparent 1.6px) 0 0/20px 20px,radial-gradient(circle at 100% 0,rgba(246,137,50,.09),transparent 36%),radial-gradient(circle at 0 100%,rgba(8,121,209,.08),transparent 40%);pointer-events:none}
+#qa-sumut-app .pkat-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
+#qa-sumut-app .pkat-stat{position:relative;overflow:hidden;display:flex;align-items:center;gap:14px;padding:16px 18px;border-radius:14px;background:#fff;border:1px solid #d6e3ef;box-shadow:0 6px 18px rgba(7,59,118,.07)}
+#qa-sumut-app .pkat-stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--ac)}
+#qa-sumut-app .pkat-stat::after{content:"";position:absolute;right:-26px;top:-26px;width:90px;height:90px;border-radius:50%;border:14px solid var(--ac);opacity:.12}
+#qa-sumut-app .pkat-stat.s-blue{--ac:#0879d1}
+#qa-sumut-app .pkat-stat.s-green{--ac:#1a9d6a}
+#qa-sumut-app .pkat-stat.s-orange{--ac:#f68932}
+#qa-sumut-app .pkat-stat.s-cyan{--ac:#16a9df}
+#qa-sumut-app .pkat-stat-ico{display:grid;place-items:center;flex:0 0 auto;width:46px;height:46px;border-radius:12px;font-size:22px;background:color-mix(in srgb,var(--ac) 16%,#fff)}
+#qa-sumut-app .pkat-stat small{display:block;color:#4a6174;font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:600}
+#qa-sumut-app .pkat-stat b{font-size:26px;color:#073b76;font-variant-numeric:tabular-nums}
+#qa-sumut-app .pkat-meter{display:block;width:110px;height:5px;margin-top:4px;border-radius:5px;background:#e3edf7;overflow:hidden}
+#qa-sumut-app .pkat-meter i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,#0879d1,#f68932)}
+#qa-sumut-app .pkat-page .panel{position:relative;overflow:hidden;padding:20px 22px;border-radius:14px;border:1px solid #d6e3ef;box-shadow:0 6px 18px rgba(7,59,118,.07)}
+#qa-sumut-app .pkat-page .panel::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0754a6,#16a9df 60%,#f68932)}
+#qa-sumut-app .pkat-page .panel>h3,#qa-sumut-app .pkat-page .pkat-head h3{color:#073b76;font-size:17px}
+#qa-sumut-app .pkat-page .panel table th{background:linear-gradient(180deg,#eef5fc,#e4eef9);color:#073b76;font-size:12px;text-transform:uppercase;letter-spacing:.04em;padding:10px 8px;border-bottom:2px solid #c6dbef}
+#qa-sumut-app .pkat-page .panel table td{padding:10px 8px}
+#qa-sumut-app .pkat-page .panel table tbody tr:nth-child(even) td{background:#f7fafd}
+#qa-sumut-app .pkat-page .panel table tbody tr:hover td{background:#fff4e9}
+#qa-sumut-app .pkat-table tr.pkat-total td{background:linear-gradient(90deg,#e4eef9,#fff4e9);border-top:2px solid #0879d1;color:#073b76}
+#qa-sumut-app .kantor-link{color:#0754a6;text-decoration-color:#f68932}
+#qa-sumut-app .kantor-link small{display:inline-block;margin-left:4px;padding:1px 8px;border-radius:10px;background:#fff4e9;color:#b45309;font-weight:700}
+#qa-sumut-app .sla-scroll{border:1px solid #d6e3ef;border-radius:10px}
+#qa-sumut-app .sla-scroll table td small{color:#4a6174}
+#qa-sumut-app .pkat-tag{display:inline-block;padding:2px 9px;border-radius:6px;background:#e4eef9;color:#0754a6;font-size:12px;font-weight:700;letter-spacing:.04em}
+#qa-sumut-app .rt{display:inline-block;padding:3px 11px;border-radius:20px;font-size:12px;font-weight:700;border:1px solid transparent}
+#qa-sumut-app .rt-tinggi{background:#fde8e6;color:#b42318;border-color:#f6c4bf}
+#qa-sumut-app .rt-sedang{background:#fff4e9;color:#b45309;border-color:#fcd7b3}
+#qa-sumut-app .rt-rendah{background:#e3f6ee;color:#0f7a4f;border-color:#b7e4d0}
+#qa-sumut-app .rt-strong{background:#e3f6ee;color:#0f7a4f;border-color:#b7e4d0}
+#qa-sumut-app .rt-satisfactory{background:#e8f3fc;color:#1b6aa5;border-color:#bcdaf2}
+#qa-sumut-app .rt-need-improvement{background:#fff8e1;color:#9a6700;border-color:#f3dc9a}
+#qa-sumut-app .rt-need-significant-improvement{background:#fff4e9;color:#b45309;border-color:#fcd7b3}
+#qa-sumut-app .rt-unsatisfactory{background:#fde8e6;color:#b42318;border-color:#f6c4bf}
+#qa-sumut-app .rt-belum{background:#eef2f6;color:#4a6174;border-color:#d6e0ea;font-weight:600}
+
+/* Dialog "Tambah kantor" */
+#qa-sumut-app dialog.modal.dlg-form{border-radius:16px;overflow:auto;box-shadow:0 24px 60px rgba(3,26,53,.45)}
+#qa-sumut-app dialog.modal.dlg-form::backdrop{background:rgba(3,26,53,.55);backdrop-filter:blur(2px)}
+#qa-sumut-app dialog.modal.dlg-form header{position:sticky;top:0;z-index:2;overflow:hidden;padding:18px 22px;border-bottom:4px solid #f68932;background:radial-gradient(circle at 92% 0,rgba(246,137,50,.35),transparent 38%),linear-gradient(120deg,#031a35,#062b59 55%,#0754a6)}
+#qa-sumut-app dialog.modal.dlg-form header::after{content:"";position:absolute;right:46px;top:-60px;width:130px;height:130px;border-radius:50%;border:16px solid rgba(255,255,255,.06);pointer-events:none}
+#qa-sumut-app dialog.modal.dlg-form header>div{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+#qa-sumut-app dialog.modal.dlg-form .dlg-ico{display:grid;place-items:center;width:42px;height:42px;border-radius:12px;font-size:20px;background:linear-gradient(135deg,#ff9a45,#f26f0f);box-shadow:0 6px 14px rgba(242,111,15,.4)}
+#qa-sumut-app dialog.modal.dlg-form header h3{margin:0;color:#fff;font-size:19px;letter-spacing:-.2px}
+#qa-sumut-app dialog.modal.dlg-form header small{display:block;margin-top:2px;color:rgba(255,255,255,.75);font-size:12.5px;font-weight:400}
+#qa-sumut-app dialog.modal.dlg-form header>button{position:relative;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.12);transition:background .15s}
+#qa-sumut-app dialog.modal.dlg-form header>button:hover{background:#f68932}
+#qa-sumut-app dialog.modal.dlg-form form{background:linear-gradient(#fff,#f7fafd)}
+#qa-sumut-app dialog.modal.dlg-form .frm-sec{border:0;padding:0;background:transparent}
+#qa-sumut-app dialog.modal.dlg-form #kcp-list{counter-reset:baris}
+#qa-sumut-app dialog.modal.dlg-form .kcp-row{padding:16px;border:1px solid #d6e3ef;border-left:4px solid #f68932;border-radius:12px;background:#fff;box-shadow:0 4px 12px rgba(7,59,118,.06);gap:14px;grid-template-columns:minmax(150px,1fr) minmax(0,2fr) 90px 40px}
+#qa-sumut-app dialog.modal.dlg-form .kcp-row.tanpa-nama{grid-template-columns:minmax(150px,1fr) 90px 40px}
+#qa-sumut-app dialog.modal.dlg-form .combo{position:relative}
+#qa-sumut-app dialog.modal.dlg-form .combo input,#qa-sumut-app dialog.modal.dlg-form select{padding-right:34px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23f68932' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right 11px center}
+#qa-sumut-app dialog.modal.dlg-form select{appearance:none;cursor:pointer}
+#qa-sumut-app dialog.modal.dlg-form .combo-list{position:fixed;z-index:30;margin:0;padding:6px;list-style:none;max-height:240px;overflow:auto;background:#fff;border:1px solid #f1c79f;border-radius:10px;box-shadow:0 16px 34px rgba(3,26,53,.22);text-transform:none;letter-spacing:0;font-weight:400}
+#qa-sumut-app dialog.modal.dlg-form .combo-list[hidden]{display:none}
+#qa-sumut-app dialog.modal.dlg-form .combo-list li{padding:8px 10px;border-radius:7px;font-size:13.5px;color:#172f49;cursor:pointer}
+#qa-sumut-app dialog.modal.dlg-form .combo-list li:hover,#qa-sumut-app dialog.modal.dlg-form .combo-list li.aktif{background:#fff1e3;color:#9a4a05}
+#qa-sumut-app dialog.modal.dlg-form .combo-list li.kosong{cursor:default;color:#6b8296;font-size:12.5px}
+#qa-sumut-app dialog.modal.dlg-form .combo-list li.kosong:hover{background:transparent;color:#6b8296}
+#qa-sumut-app dialog.modal.dlg-form .field{color:#073b76;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.04em}
+#qa-sumut-app dialog.modal.dlg-form .field input,#qa-sumut-app dialog.modal.dlg-form .field select{text-transform:none;letter-spacing:0;color:#172f49;font-size:14px;border:1px solid #c3d3e2;border-radius:8px;transition:border-color .15s,box-shadow .15s}
+#qa-sumut-app dialog.modal.dlg-form .field input:focus,#qa-sumut-app dialog.modal.dlg-form .field select:focus{outline:none;border-color:#f68932;box-shadow:0 0 0 3px rgba(246,137,50,.22)}
+#qa-sumut-app dialog.modal.dlg-form .field input::placeholder{color:#8aa0b4}
+#qa-sumut-app dialog.modal.dlg-form .frm-err{text-transform:none;letter-spacing:0;font-weight:600}
+#qa-sumut-app dialog.modal.dlg-form .kcp-hapus{border-radius:8px;border-color:#f3c9c4}
+#qa-sumut-app dialog.modal.dlg-form .aud-btn{height:42px;border-radius:10px}
+#qa-sumut-app dialog.modal.dlg-form #kcp-list+.aud-btn{width:100%;margin-top:12px;border:2px dashed #f6b27a;background:#fff9f3;color:#c25a07}
+#qa-sumut-app dialog.modal.dlg-form #kcp-list+.aud-btn:hover{background:#fff0e0;border-color:#f68932}
+#qa-sumut-app dialog.modal.dlg-form .aud-hint{margin:0;padding:10px 14px;border-radius:10px;border-left:4px solid #f68932;background:#fff4e9;color:#8a4b0b;font-size:12.5px}
+#qa-sumut-app dialog.modal.dlg-form .form-actions{padding-top:6px;border-top:1px solid #e3ecf4;margin-top:2px}
+#qa-sumut-app dialog.modal.dlg-form .form-actions .aud-btn-primary{padding:0 24px;border:0;background:linear-gradient(135deg,#ff9a45,#f26f0f);box-shadow:0 8px 18px rgba(242,111,15,.35)}
+#qa-sumut-app dialog.modal.dlg-form .form-actions .aud-btn-primary:hover{background:linear-gradient(135deg,#f58a30,#d95f06)}
+@media (max-width:640px){#qa-sumut-app dialog.modal.dlg-form .kcp-row,#qa-sumut-app dialog.modal.dlg-form .kcp-row.tanpa-nama{grid-template-columns:1fr}}
+
+/* Kolom wajib kosong: pesan di dalam kolom, tata letak tidak bergeser */
+#qa-sumut-app dialog.modal.dlg-form .field{position:relative}
+#qa-sumut-app dialog.modal.dlg-form .field input.invalid{border-color:#d92d20;background-color:#fff6f5;box-shadow:0 0 0 3px rgba(217,45,32,.12)}
+#qa-sumut-app dialog.modal.dlg-form .field input.invalid::placeholder{color:#d92d20;opacity:1;font-weight:600}
+#qa-sumut-app dialog.modal.dlg-form .frm-err{position:absolute;left:2px;top:100%;margin:2px 0 0;line-height:1.2;white-space:nowrap;pointer-events:none}
+
+#qa-sumut-app .exit-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+#qa-sumut-app .exit-grid .exit-unit{grid-column:1/-1}
+@media (max-width:640px){#qa-sumut-app .exit-grid{grid-template-columns:1fr}}
+
+/* Tombol ubah exit meeting */
+#qa-sumut-app .pkat-table th.aksi,#qa-sumut-app .pkat-table td.aksi{width:1%;white-space:nowrap;text-align:right}
+#qa-sumut-app .exit-ubah{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:1px solid #f6b27a;border-radius:8px;background:#fff9f3;color:#c25a07;font-weight:600;font-size:13px;cursor:pointer;transition:background .15s,border-color .15s}
+#qa-sumut-app .exit-ubah:hover{background:#fff0e0;border-color:#f68932}
+
+/* Pencarian dan paginasi rating unit kantor */
+#qa-sumut-app .rating-cari{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#qa-sumut-app .rating-cari input[type=search]{padding:8px 12px;border:1px solid #d6e0ea;border-radius:8px;font:inherit;min-width:220px}
+#qa-sumut-app .rating-cari input[type=search]{height:38px;box-sizing:border-box}
+#qa-sumut-app .rating-cari .aud-btn{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;text-decoration:none;line-height:1}
+#qa-sumut-app .rating-cari a.aud-btn{color:#4a6174;background:#f6f8fa}
+#qa-sumut-app .rating-cari a.aud-btn:hover{background:#eef2f6;border-color:#b6cde2;color:#174975}
+#qa-sumut-app .pkat-paging{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;padding-top:12px;border-top:1px solid #e3eaf1}
+#qa-sumut-app .pkat-paging-info{font-size:13px;color:#4a6174}
+#qa-sumut-app .pkat-paging-btns{display:flex;gap:6px;align-items:center}
+#qa-sumut-app .pg{display:inline-flex;align-items:center;padding:7px 14px;border:1px solid #d6e0ea;border-radius:8px;background:#fff;color:#1b4f82;font-size:13px;font-weight:600;text-decoration:none}
+#qa-sumut-app a.pg:hover{background:#eef5fb;border-color:#b6cde2}
+#qa-sumut-app .pg-now{background:#1b4f82;border-color:#1b4f82;color:#fff}
+#qa-sumut-app .pg-off{color:#9aaab8;background:#f6f8fa;cursor:not-allowed}
+
+/* Tombol aksi berikon (ubah dan hapus) */
+#qa-sumut-app .aksi-ikon{display:inline-flex;gap:6px;align-items:center;justify-content:flex-end}
+#qa-sumut-app .aksi-ikon form{margin:0}
+#qa-sumut-app .ikon-btn{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid #f6b27a;border-radius:8px;background:#fff9f3;color:#c25a07;cursor:pointer;transition:background .15s,border-color .15s}
+#qa-sumut-app .ikon-btn:hover{background:#fff0e0;border-color:#f68932}
+#qa-sumut-app .ikon-hapus{border-color:#f6c4bf;background:#fff5f4;color:#b42318}
+#qa-sumut-app .ikon-hapus:hover{background:#fde8e6;border-color:#e8847b}
+
+/* Modal rating dan konfirmasi hapus */
+#qa-sumut-app dialog.modal.dlg-form .frm-umum{margin:0 0 12px;padding:10px 14px;border-radius:10px;border-left:4px solid #d92d20;background:#fff1f0;color:#b42318;font-size:13px;font-weight:600}
+#qa-sumut-app dialog.modal.dlg-form .field input[readonly]{background:#f1f6fb;border-color:#d6e3ef;color:#073b76;font-weight:700;cursor:default}
+#qa-sumut-app dialog.modal.dlg-form .dlg-ico-bahaya{background:linear-gradient(135deg,#ef6a5f,#b42318);box-shadow:0 6px 14px rgba(180,35,24,.4)}
+#qa-sumut-app dialog.dlg-konfirmasi{width:min(440px,92vw)}
+#qa-sumut-app dialog.dlg-konfirmasi form{display:grid;gap:16px;padding:20px 22px 22px}
+#qa-sumut-app dialog.modal.dlg-form .form-actions .aud-btn-bahaya{padding:0 22px;border:0;background:linear-gradient(135deg,#ef6a5f,#b42318);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.3)}
+#qa-sumut-app dialog.modal.dlg-form .form-actions .aud-btn-bahaya:hover{background:linear-gradient(135deg,#dc5a4f,#912018)}
