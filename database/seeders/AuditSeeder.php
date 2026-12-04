@@ -18,6 +18,14 @@ class AuditSeeder extends Seeder
 {
     public function run(): void
     {
+        // Data contoh dibuat dengan create(), jadi hanya boleh berjalan sekali. Jika sudah pernah di-seed
+        // (tanggal libur contoh sudah ada), lewati supaya db:seed tidak gagal dan data contoh tidak muncul lagi.
+        if (HariLibur::where('tanggal', '2026-08-17')->exists()) {
+            $this->command?->warn('AuditSeeder dilewati: data contoh sudah ada.');
+
+            return;
+        }
+
         foreach ([['2026-08-17', 'Hari Kemerdekaan RI'], ['2026-08-25', 'Libur nasional']] as [$tgl, $ket]) {
             HariLibur::create(['tanggal' => $tgl, 'keterangan' => $ket]);
         }
