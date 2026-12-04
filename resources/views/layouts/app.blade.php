@@ -153,6 +153,76 @@
             z-index: 1;
         }
 
+        /* Logo di puncak sidebar: pelat putih rapi, logo di tengah, keterangan sejajar */
+        #qa-sumut-app .sb-brand {
+            flex: 0 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: stretch;
+            gap: 12px;
+            margin: 0 0 18px;
+            padding-bottom: 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, .12);
+        }
+
+        #qa-sumut-app .sb-brand-logo {
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 66px;
+            padding: 10px 16px 6px;
+            border-radius: 14px;
+            background: #fff;
+            box-shadow:
+                0 10px 22px rgba(2, 16, 36, .28),
+                0 0 0 1px rgba(255, 255, 255, .55);
+        }
+
+        #qa-sumut-app .sb-brand-logo img {
+            display: block;
+            width: auto;
+            height: 100%;
+            max-width: 100%;
+            object-fit: contain;
+        }
+
+        #qa-sumut-app .sb-brand-teks {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            text-align: center;
+            line-height: 1.3;
+        }
+
+        #qa-sumut-app .sb-brand-teks b {
+            color: #fff;
+            font-size: 12.5px;
+            font-weight: 700;
+            letter-spacing: .01em;
+        }
+
+        #qa-sumut-app .sb-brand-teks small {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #ffb070;
+            font-size: 10.5px;
+            font-weight: 700;
+            letter-spacing: .12em;
+            text-transform: uppercase;
+        }
+
+        #qa-sumut-app .sb-brand-teks small::before,
+        #qa-sumut-app .sb-brand-teks small::after {
+            content: "";
+            width: 14px;
+            height: 1px;
+            background: rgba(255, 176, 112, .6);
+        }
+
         #qa-sumut-app .sb-label {
             margin: 0 10px 8px;
             font-size: 11px;
@@ -227,6 +297,78 @@
             display: block;
             color: #fff;
             font-weight: 600;
+        }
+
+        #qa-sumut-app .sb-user {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: auto;
+            padding: 10px;
+            border-radius: 12px;
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .10);
+        }
+
+        #qa-sumut-app .sb-avatar {
+            flex: 0 0 36px;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #ff9a45, #f26f0f);
+            color: #fff;
+            font-weight: 700;
+        }
+
+        #qa-sumut-app .sb-user-info {
+            flex: 1;
+            min-width: 0;
+            line-height: 1.3;
+        }
+
+        #qa-sumut-app .sb-user-info b {
+            display: block;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: #fff;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        #qa-sumut-app .sb-user-info small {
+            color: rgba(185, 205, 228, .75);
+            font-size: 12px;
+        }
+
+        #qa-sumut-app .sb-user form {
+            margin: 0;
+        }
+
+        #qa-sumut-app .sb-keluar {
+            display: grid;
+            place-items: center;
+            width: 36px;
+            height: 36px;
+            padding: 0;
+            border: 0;
+            border-radius: 9px;
+            background: transparent;
+            color: #ffb070;
+            cursor: pointer;
+            transition: background .15s ease, color .15s ease;
+        }
+
+        #qa-sumut-app .sb-keluar:hover {
+            background: #f26f0f;
+            color: #fff;
+        }
+
+        #qa-sumut-app .sb-keluar:focus-visible {
+            outline: 2px solid var(--sb-accent);
+            outline-offset: 2px;
         }
 
 
@@ -396,6 +538,33 @@
                 display: none;
             }
 
+            #qa-sumut-app .sb-brand {
+                flex: 0 0 auto;
+                margin: 0 6px 0 0;
+                padding: 0;
+                border: 0;
+            }
+
+            #qa-sumut-app .sb-brand-teks {
+                display: none;
+            }
+
+            #qa-sumut-app .sb-brand-logo {
+                height: 40px;
+                padding: 6px 12px 4px;
+                border-radius: 10px;
+            }
+
+            #qa-sumut-app .sb-user {
+                flex: 0 0 auto;
+                margin: 0 0 0 auto;
+                padding: 4px 6px;
+            }
+
+            #qa-sumut-app .sb-user-info {
+                display: none;
+            }
+
             #qa-sumut-app .layout > aside a {
                 flex: 0 0 auto;
                 min-height: 40px;
@@ -521,69 +690,6 @@
 
 
         {{-- =====================================================
-             HEADER
-        ====================================================== --}}
-
-        <header class="brand">
-
-
-            <span class="mark">
-
-                Bank <b>Sumut</b>
-
-            </span>
-
-
-            <strong>
-
-                Portal Kinerja dan Mutu Audit
-
-            </strong>
-
-
-            <span class="demo">
-
-                {{ $user->name }}
-
-                ·
-
-                {{ $user->isPindiv()
-                    ? 'Pemimpin Divisi'
-                    : 'Auditor'
-                }}
-
-
-                <form
-                    method="POST"
-                    action="{{ route('logout') }}"
-                    style="
-                        display:inline;
-                        margin-left:8px;
-                    "
-                >
-
-                    @csrf
-
-
-                    <button
-                        type="submit"
-                        class="btn"
-                    >
-
-                        Keluar
-
-                    </button>
-
-                </form>
-
-            </span>
-
-
-        </header>
-
-
-
-        {{-- =====================================================
              LAYOUT
         ====================================================== --}}
 
@@ -597,6 +703,17 @@
             <aside
                 aria-label="Menu audit"
             >
+
+
+                <div class="sb-brand">
+                    <span class="sb-brand-logo">
+                        <img src="{{ asset('images/logo.png') }}" alt="Bank Sumut">
+                    </span>
+                    <span class="sb-brand-teks">
+                        <b>Portal Kinerja &amp; Mutu Audit</b>
+                        <small>Divisi Audit Internal</small>
+                    </span>
+                </div>
 
 
                 <p class="sb-label">Menu</p>
@@ -638,9 +755,18 @@
                 @endforeach
 
 
-                <div class="sb-foot">
-                    <b>Divisi Audit Internal</b>
-                    {{ config('audit.label_periode') }}
+                <div class="sb-user">
+                    <span class="sb-avatar" aria-hidden="true">{{ mb_strtoupper(mb_substr($user->name, 0, 1)) }}</span>
+                    <div class="sb-user-info">
+                        <b>{{ $user->name }}</b>
+                        <small>{{ $user->isPindiv() ? 'Pemimpin Divisi' : 'Auditor' }}</small>
+                    </div>
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="sb-keluar" title="Keluar" aria-label="Keluar">
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></svg>
+                        </button>
+                    </form>
                 </div>
 
 

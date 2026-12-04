@@ -30,8 +30,13 @@ $kcp = [
     'Cemara', 'Kampung Durian', 'Tomok', 'Onan Baru', 'Kapten Muslim', 'Tiga Panah', 'Sayur Matinggi', 'Namo Rambe',
     'Simpang Kongsi', 'Air Batu', 'Ajamu', 'Pasar Glugur', 'Pagurawan', 'Sei Langgei', 'Tandem', 'Kuala Begumit',
     'Binanga', 'Lahusa', 'Parsoburan', 'Sarulla', 'Lolowau', 'Tanjung Medan', 'Talun Kenas', 'Laguboti', 'Kolang',
-    'Pinang Sori', 'Hutaraja Tinggi', 'Kerasaan', 'Sibolangit', 'Pasar Sidikalang', 'Kwala Bekala', 'Mandala',
-    'Tigarunggu', 'Parongil', 'Saipar Dolok Hole', 'Alasa', 'Kualuh Leidong', 'Bahorok',
+    'Pinang Sori', 'Hutaraja Tinggi', 'Sibolangit', 'Pasar Sidikalang', 'Kwala Bekala', 'Mandala',
+    'Tigarunggu', 'Parongil', 'Saipar Dolok Hole', 'Kualuh Leidong', 'Bahorok',
+    // Tambahan dari data rating PKAT.
+    'UPT Wilayah I', 'UPT Wilayah II', 'UPT Wilayah IV', 'UPT Wilayah V', 'UPT Wilayah VI', 'UPT Wilayah VII',
+    'Letda Sujono', 'Pasar Diponegoro', 'Mal Pelayanan Publik Kota Medan', 'Mal Pelayanan Publik Tebing Tinggi',
+    'Mal Pelayanan Kab Asahan', 'Mal Pelayanan Publik Pematang Siantar', 'Mal Pelayanan Publik Humbahas',
+    'MPP Kabupaten Labuhan Batu Utara', 'MPP Kabupaten Simalungun',
 ];
 $kcpSyariah = [
     'Karya', 'HM Joni', 'Kota Baru Marelan', 'H.M. Yamin', 'Marelan Raya', 'Panyabungan', 'Lubuk Pakam', 'Kisaran',
@@ -48,6 +53,7 @@ return [
         ['PP Pemerintah Kabupaten Serdang Bedagai', 'PP Dispenda Kab. Deli Serdang', 'PP Kantor Bupati Tapanuli Selatan'],
         array_map(fn ($n) => 'PP UPT Pemko Wilayah '.$n, ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII']),
     ),
+    'kantor_kas' => ['KK Simpang Bah Jambi'],
     'kantor_cabang_pembantu' => array_merge(
         array_map(fn ($n) => 'KCP '.$n, $kcp),
         array_map(fn ($n) => 'KCP Syariah '.$n, $kcpSyariah),

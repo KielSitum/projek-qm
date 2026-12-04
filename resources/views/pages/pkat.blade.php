@@ -476,10 +476,10 @@
                 @endif
                 <div class="exit-grid" id="sla-baru">
                     <label class="field exit-unit">Unit kerja
-                        <select name="unit_kerja">
-                            <option value="">Pilih unit kerja</option>
-                            @foreach ($daftarUnit as $nm)<option @selected(old('unit_kerja') === $nm)>{{ $nm }}</option>@endforeach
-                        </select>
+                        <div class="combo">
+                            <input name="unit_kerja" maxlength="100" autocomplete="off" data-saran="Kantor Cabang" value="{{ old('unit_kerja') }}" placeholder="Ketik untuk mencari nama KC">
+                            <ul class="combo-list" role="listbox" hidden></ul>
+                        </div>
                     </label>
                     <label class="field">Nomor LHA<input name="nomor_lha" maxlength="30" value="{{ old('nomor_lha') }}"></label>
                 </div>
@@ -526,6 +526,7 @@
             }
         </script>
         <script>
+            pasangCombo(document.getElementById('form-sla'));
             // Tanpa argumen = tambah data SLA baru; dengan tombol baris = ubah tanggal baris itu.
             function bukaSla(btn) {
                 const f = document.getElementById('form-sla');
@@ -554,12 +555,93 @@
 
 <section class="panel" id="rating-unit">
     <div class="pkat-head">
-        <h3>Rating unit kantor · hasil terakhir</h3>
+        <h3>Rating unit kantor · {{ $tahunRating }}</h3>
         <form method="GET" action="{{ route('pkat.index') }}#rating-unit" class="rating-cari" role="search">
+            <div class="tahun-dd" id="tahun-dd">
+                <button type="button" class="tahun-btn" aria-haspopup="listbox" aria-expanded="false" onclick="bukaTahun(this)">Tahun {{ $tahunRating }} <span aria-hidden="true">▾</span></button>
+                <ul class="tahun-list" role="listbox" hidden>
+                    @foreach ($opsiTahun as $th)
+                        <li class="{{ $th === $tahunRating ? 'aktif' : '' }}">
+                            <a href="{{ route('pkat.index', array_filter(['tahun' => $th, 'cari' => $cari])) }}#rating-unit" role="option" @if ($th === $tahunRating) aria-selected="true" @endif>Tahun {{ $th }}</a>
+                            @if (auth()->user()->isPindiv() && in_array($th, $tahunBisaDihapus, true))
+                                <button type="button" class="tahun-hapus" title="Hapus tahun {{ $th }}" aria-label="Hapus tahun {{ $th }}" onclick="hapusTahun({{ $th }})">
+                                    <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/><path d="M10 11v6M14 11v6"/></svg>
+                                </button>
+                            @endif
+                        </li>
+                    @endforeach
+                    @if (auth()->user()->isPindiv())
+                        <li class="tahun-tambah"><button type="button" onclick="tambahTahun()">+ Tambah tahun…</button></li>
+                    @endif
+                </ul>
+            </div>
+            <script>
+                const dd = document.getElementById('tahun-dd');
+                function bukaTahun(btn) {
+                    const ul = dd.querySelector('.tahun-list');
+                    ul.hidden = !ul.hidden;
+                    btn.setAttribute('aria-expanded', String(!ul.hidden));
+                }
+                document.addEventListener('click', e => {
+                    if (dd.isConnected && !dd.contains(e.target)) {
+                        dd.querySelector('.tahun-list').hidden = true;
+                        dd.querySelector('.tahun-btn').setAttribute('aria-expanded', 'false');
+                    }
+                });
+                document.addEventListener('keydown', e => {
+                    if (e.key === 'Escape' && dd.isConnected) dd.querySelector('.tahun-list').hidden = true;
+                });
+                // "Tambah tahun" mengganti dropdown dengan kolom angka; Enter atau tombol Cari membuka tahun itu.
+                function tambahTahun() {
+                    const inp = document.createElement('input');
+                    inp.type = 'number'; inp.name = 'tahun'; inp.min = 2000; inp.max = 2100;
+                    inp.placeholder = 'Contoh: {{ $tahunRating + 1 }}'; inp.required = true;
+                    inp.setAttribute('aria-label', 'Tahun baru');
+                    inp.style.cssText = 'height:38px;width:130px;padding:0 10px;border:1px solid #d6e0ea;border-radius:8px;font:inherit';
+                    const tambah = document.createElement('input');
+                    tambah.type = 'hidden'; tambah.name = 'tambah'; tambah.value = '1';
+                    dd.replaceWith(inp, tambah);
+                    inp.focus();
+                }
+                @if (auth()->user()->isPindiv())
+                    function hapusTahun(th) {
+                        const f = document.getElementById('form-hapus-tahun');
+                        f.action = @json(route('pkat.tahun.destroy', ['tahun' => '__T__'])).replace('__T__', th);
+                        f.dari.value = {{ $tahunRating }};
+                        document.getElementById('hapus-tahun-label').textContent = 'Tahun ' + th;
+                        dd.querySelector('.tahun-list').hidden = true;
+                        document.getElementById('dlg-hapus-tahun').showModal();
+                    }
+                @endif
+            </script>
             <input type="search" name="cari" value="{{ $cari }}" placeholder="Cari unit kantor" aria-label="Cari unit kantor" autocomplete="off">
             <button type="submit" class="aud-btn aud-btn-primary">Cari</button>
-            @if ($cari !== '')<a class="aud-btn" href="{{ route('pkat.index') }}#rating-unit">Reset</a>@endif
+            @if ($cari !== '')<a class="aud-btn" href="{{ route('pkat.index', ['tahun' => $tahunRating]) }}#rating-unit">Reset</a>@endif
         </form>
+        @if (auth()->user()->isPindiv())
+            <dialog class="modal dlg-form dlg-konfirmasi" id="dlg-hapus-tahun">
+                <header>
+                    <div>
+                        <span class="dlg-ico dlg-ico-bahaya" aria-hidden="true">🗑️</span>
+                        <div>
+                            <h3>Hapus tahun?</h3>
+                            <small id="hapus-tahun-label"></small>
+                        </div>
+                    </div>
+                    <button type="button" aria-label="Tutup" onclick="this.closest('dialog').close()">&times;</button>
+                </header>
+                <form method="POST" id="form-hapus-tahun">
+                    @csrf
+                    @method('DELETE')
+                    <input type="hidden" name="dari">
+                    <p class="aud-hint">Tahun ini akan dihapus dari pilihan filter. Belum ada rating yang tersimpan di tahun ini, jadi tidak ada data rating yang hilang.</p>
+                    <div class="form-actions">
+                        <button type="button" class="aud-btn" onclick="this.closest('dialog').close()">Batal</button>
+                        <button type="submit" class="aud-btn aud-btn-bahaya">Hapus tahun</button>
+                    </div>
+                </form>
+            </dialog>
+        @endif
     </div>
     @if (auth()->user()->isPindiv())
         <dialog class="modal modal-lg dlg-form" id="dlg-rating">
@@ -568,7 +650,7 @@
                     <span class="dlg-ico" aria-hidden="true">⭐</span>
                     <div>
                         <h3>Ubah rating unit kantor</h3>
-                        <small>Rating audit akan terhubung ke E-Audit, jadi belum bisa diisi di sini.</small>
+                        <small>Rating PKAT tahun {{ $tahunRating }}. Rating audit akan terhubung ke E-Audit, jadi belum bisa diisi di sini.</small>
                     </div>
                 </div>
                 <button type="button" aria-label="Tutup" onclick="this.closest('dialog').close()">&times;</button>
@@ -579,6 +661,7 @@
                 @if ($errors->hasAny(['unit_kantor', 'rating_pkat']))
                     <p class="frm-umum">{{ $errors->first() }}</p>
                 @endif
+                <input type="hidden" name="tahun" value="{{ old('tahun', $tahunRating) }}">
                 <div class="exit-grid">
                     <div class="field exit-unit">Unit
                         <input type="text" id="rating-unit-nama" value="{{ old('unit_kantor') }}" readonly>
@@ -611,7 +694,8 @@
             <form method="POST" id="form-hapus-rating">
                 @csrf
                 @method('DELETE')
-                <p class="aud-hint">Rating PKAT unit ini akan dikosongkan dan kembali menjadi "Belum dinilai". Unit kantornya tidak dihapus.</p>
+                <input type="hidden" name="tahun" value="{{ $tahunRating }}">
+                <p class="aud-hint">Rating PKAT unit ini untuk tahun {{ $tahunRating }} akan dikosongkan dan kembali menjadi "Belum dinilai". Unit kantornya tidak dihapus.</p>
                 <div class="form-actions">
                     <button type="button" class="aud-btn" onclick="this.closest('dialog').close()">Batal</button>
                     <button type="submit" class="aud-btn aud-btn-bahaya">Hapus rating</button>
