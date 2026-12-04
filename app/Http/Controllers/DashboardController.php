@@ -3,15 +3,17 @@
 namespace App\Http\Controllers;
 
 use App\Models\LaporanAudit;
+use App\Models\RatingPkat;
 use App\Models\Rekomendasi;
 use App\Models\Temuan;
 use App\Services\PenilaianAuditorService;
 use App\Services\SlaService;
 use App\Support\Fmt;
+use Illuminate\Http\Request;
 
 class DashboardController extends Controller
 {
-    public function index(SlaService $sla, PenilaianAuditorService $penilaian)
+    public function index(Request $request, SlaService $sla, PenilaianAuditorService $penilaian)
     {
         $tampilan = $this->tampilan();
         $posisi = $sla->periodeSelesai();
@@ -71,7 +73,22 @@ class DashboardController extends Controller
             'label' => 'Lihat QA',
         ];
 
+        // Audit Rating mengikuti rating PKAT yang diinput di halaman PKAT & Audit Rating, per tahun.
+        $tahunSekarang = (int) config('audit.tahun_pkat');
+        $opsiTahunRating = RatingPkat::distinct()->pluck('tahun')->map(fn ($t) => (int) $t)
+            ->push($tahunSekarang)->unique()->sortDesc()->values();
+        $ratingTahun = (int) $request->query('rating_tahun', $tahunSekarang);
+        if (! $opsiTahunRating->contains($ratingTahun)) {
+            $ratingTahun = $tahunSekarang;
+        }
+        $hitung = RatingPkat::where('tahun', $ratingTahun)->selectRaw('rating, count(*) as n')->groupBy('rating')->pluck('n', 'rating');
+        $ratingHitung = collect(config('audit.rating_unit'))->mapWithKeys(fn ($r) => [$r => (int) ($hitung[$r] ?? 0)]);
+
         return view('pages.dashboard', [
+            'ratingTahun' => $ratingTahun,
+            'opsiTahunRating' => $opsiTahunRating,
+            'ratingHitung' => $ratingHitung,
+            'ratingTotal' => $ratingHitung->sum(),
             'pkatTotal' => $pkatTotal,
             'pkatTerbit' => $pkatTerbit,
             'pkatPct' => $pkatTotal ? round(100 * $pkatTerbit / $pkatTotal) : 0,

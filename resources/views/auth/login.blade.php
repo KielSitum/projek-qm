@@ -1041,6 +1041,204 @@
 
         }
 
+
+        /* =========================================================
+           LATAR FOTO · blur kebiruan + kaca (glassmorphism)
+        ========================================================= */
+
+        body {
+            background: #08213f;
+        }
+
+        .login-page {
+            background: #08213f;
+            isolation: isolate;
+        }
+
+        /* Foto latar, diburamkan */
+        .login-page::before {
+            content: "";
+            position: absolute;
+            inset: -40px;
+            z-index: 0;
+            background: url('{{ asset('images/bg-login.jpg') }}') center / cover no-repeat;
+            filter: blur(2px) saturate(1.2);
+            transform: scale(1.02);
+        }
+
+        /* Lapisan biru + semburat oranye di atas foto */
+        .login-page::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            background:
+                radial-gradient(900px 520px at 8% 6%, rgba(8, 121, 209, .40), transparent 62%),
+                radial-gradient(760px 460px at 96% 96%, rgba(255, 121, 0, .24), transparent 62%),
+                linear-gradient(135deg, rgba(3, 26, 53, .52) 0%, rgba(7, 84, 166, .34) 52%, rgba(3, 26, 53, .50) 100%);
+            pointer-events: none;
+        }
+
+        /* Hiasan lama dimatikan; diganti dua cahaya yang melayang pelan */
+        .shape-three,
+        .shape-four,
+        .curve-one,
+        .curve-two,
+        .dot {
+            display: none;
+        }
+
+        .shape-one,
+        .shape-two {
+            z-index: 2;
+            border: 0;
+            filter: blur(14px);
+            animation: login-melayang 14s ease-in-out infinite alternate;
+        }
+
+        .shape-one {
+            width: 420px;
+            height: 420px;
+            top: -140px;
+            left: -120px;
+            background: radial-gradient(circle, rgba(255, 121, 0, .50), transparent 68%);
+        }
+
+        .shape-two {
+            width: 520px;
+            height: 520px;
+            right: -180px;
+            bottom: -200px;
+            background: radial-gradient(circle, rgba(40, 196, 238, .45), transparent 68%);
+            animation-delay: -6s;
+        }
+
+        @keyframes login-melayang {
+            from { transform: translate(0, 0) scale(1); }
+            to   { transform: translate(34px, 26px) scale(1.12); }
+        }
+
+        /* Kartu login berbahan kaca */
+        .login-container {
+            background: rgba(255, 255, 255, .10);
+            -webkit-backdrop-filter: blur(20px) saturate(1.3);
+                    backdrop-filter: blur(20px) saturate(1.3);
+            border: 1px solid rgba(255, 255, 255, .30);
+            box-shadow:
+                0 40px 90px rgba(2, 16, 36, .55),
+                0 10px 30px rgba(2, 16, 36, .30),
+                inset 0 1px 0 rgba(255, 255, 255, .35);
+            animation: login-masuk .8s cubic-bezier(.2, .8, .2, 1) both;
+        }
+
+        @keyframes login-masuk {
+            from { opacity: 0; transform: translateY(26px) scale(.985); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        /* Panel kiri: biru tembus pandang dengan cahaya oranye di sudut */
+        .login-brand {
+            background:
+                radial-gradient(520px 320px at 0% 100%, rgba(255, 121, 0, .28), transparent 65%),
+                radial-gradient(circle at 18% 12%, rgba(8, 121, 209, .55), transparent 40%),
+                linear-gradient(145deg, rgba(4, 27, 54, .84) 0%, rgba(6, 63, 131, .74) 57%, rgba(7, 84, 166, .64) 100%);
+        }
+
+        /* Panel kanan: putih kaca agar formulir tetap mudah dibaca */
+        .login-form-panel {
+            background: linear-gradient(145deg, rgba(255, 255, 255, .92) 0%, rgba(246, 250, 255, .88) 100%);
+            -webkit-backdrop-filter: blur(14px);
+                    backdrop-filter: blur(14px);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .shape-one,
+            .shape-two,
+            .login-container { animation: none; }
+        }
+
+
+        /* =========================================================
+           KARTU LEBIH KECIL + LOGO GAMBAR
+        ========================================================= */
+
+        .login-page {
+            padding: 32px;
+        }
+
+        .login-container {
+            max-width: 880px;
+            min-height: 500px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .login-brand {
+            padding: 40px 42px;
+            background:
+                radial-gradient(520px 320px at 0% 100%, rgba(255, 121, 0, .26), transparent 65%),
+                radial-gradient(circle at 18% 12%, rgba(8, 121, 209, .48), transparent 40%),
+                linear-gradient(145deg, rgba(4, 27, 54, .76) 0%, rgba(6, 63, 131, .64) 57%, rgba(7, 84, 166, .52) 100%);
+        }
+
+        .login-form-panel {
+            padding: 40px 44px;
+            background: linear-gradient(145deg, rgba(255, 255, 255, .93) 0%, rgba(246, 250, 255, .90) 100%);
+        }
+
+        .brand-title {
+            font-size: 31px;
+        }
+
+        /* Logo Bank Sumut di atas pelat putih, dengan kilau yang menyapu pelan */
+        .brand-logo {
+            position: relative;
+            overflow: hidden;
+            min-width: 0;
+            min-height: 0;
+            padding: 12px 22px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, .97);
+            border-bottom: 3px solid #ff7900;
+            box-shadow:
+                0 14px 30px rgba(2, 16, 36, .35),
+                0 0 0 1px rgba(255, 255, 255, .5);
+        }
+
+        .brand-logo img {
+            display: block;
+            width: auto;
+            height: 52px;
+        }
+
+        .brand-logo::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -60%;
+            width: 40%;
+            height: 100%;
+            background: linear-gradient(100deg, transparent, rgba(255, 255, 255, .85), transparent);
+            transform: skewX(-18deg);
+            animation: login-kilau 5.5s ease-in-out 1.2s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes login-kilau {
+            0%, 55% { left: -60%; }
+            100%    { left: 130%; }
+        }
+
+        @media (max-width: 850px) {
+            .login-page { padding: 18px; }
+            .login-brand { padding: 30px 28px; }
+            .login-form-panel { padding: 32px 28px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .brand-logo::after { animation: none; display: none; }
+        }
+
     </style>
 </head>
 
@@ -1087,7 +1285,7 @@
 
                 <div class="brand-logo">
 
-                    Bank <span>Sumut</span>
+                    <img src="{{ asset('images/logo.png') }}" alt="Bank Sumut">
 
                 </div>
 

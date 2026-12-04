@@ -425,3 +425,29 @@ body{background:#f2f6fc}
 #qa-sumut-app dialog.dlg-konfirmasi form{display:grid;gap:16px;padding:20px 22px 22px}
 #qa-sumut-app dialog.modal.dlg-form .form-actions .aud-btn-bahaya{padding:0 22px;border:0;background:linear-gradient(135deg,#ef6a5f,#b42318);color:#fff;box-shadow:0 8px 18px rgba(180,35,24,.3)}
 #qa-sumut-app dialog.modal.dlg-form .form-actions .aud-btn-bahaya:hover{background:linear-gradient(135deg,#dc5a4f,#912018)}
+#qa-sumut-app .rating-cari select{height:38px;box-sizing:border-box;padding:0 10px;border:1px solid #d6e0ea;border-radius:8px;font:inherit;background:#fff;color:#16324d;cursor:pointer}
+#qa-sumut-app .tahun-dd{position:relative}
+#qa-sumut-app .tahun-btn{height:38px;box-sizing:border-box;display:inline-flex;align-items:center;gap:8px;padding:0 12px;border:1px solid #d6e0ea;border-radius:8px;background:#fff;color:#16324d;font:inherit;font-weight:600;cursor:pointer}
+#qa-sumut-app .tahun-btn:hover{border-color:#b6cde2;background:#f6f9fc}
+#qa-sumut-app .tahun-list{position:absolute;left:0;top:calc(100% + 6px);z-index:30;min-width:200px;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #d6e0ea;border-radius:10px;box-shadow:0 12px 28px rgba(8,43,84,.18)}
+#qa-sumut-app .tahun-list[hidden]{display:none}
+#qa-sumut-app .tahun-list li{display:flex;align-items:center;border-radius:7px}
+#qa-sumut-app .tahun-list li:hover{background:#eef4fa}
+#qa-sumut-app .tahun-list li.aktif{background:#e8f3fc}
+#qa-sumut-app .tahun-list li.aktif a{color:#0754a6;font-weight:700}
+#qa-sumut-app .tahun-list a{flex:1;padding:8px 10px;color:#16324d;text-decoration:none}
+#qa-sumut-app .tahun-hapus{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;margin-right:2px;border:0;border-radius:6px;background:transparent;color:#b42318;cursor:pointer}
+#qa-sumut-app .tahun-hapus:hover{background:#fde8e6}
+#qa-sumut-app .tahun-tambah{margin-top:4px;padding-top:4px;border-top:1px solid #e3eaf1;border-radius:0}
+#qa-sumut-app .tahun-tambah button{flex:1;padding:8px 10px;border:0;background:transparent;color:#d96a0b;font:inherit;font-weight:600;text-align:left;cursor:pointer}
+#qa-sumut-app #rating-unit .pkat-head{align-items:center}
+#qa-sumut-app #rating-unit .rating-cari{margin-left:auto;justify-content:flex-end}
+/* Tabel SLA Pelaporan: judul kolom rapi, lurus dengan isi kolomnya */
+#qa-sumut-app .sla-scroll table{min-width:1280px;table-layout:fixed}
+#qa-sumut-app .sla-scroll th{min-width:0;padding:12px 10px;vertical-align:middle;font-size:12px;font-weight:700;line-height:1.4;color:#234a6e;background:#eaf2fa;border-bottom:2px solid #cddcec;overflow-wrap:normal;word-break:normal;hyphens:none;text-align:center}
+#qa-sumut-app .sla-scroll td{padding:11px 10px;vertical-align:middle;text-align:center;font-size:13px;overflow-wrap:break-word}
+#qa-sumut-app .sla-scroll th:first-child,#qa-sumut-app .sla-scroll td:first-child{width:170px;text-align:left;padding-left:14px}
+#qa-sumut-app .sla-scroll th:nth-child(n+2):nth-child(-n+8){width:135px}
+#qa-sumut-app .sla-scroll th:nth-child(9){width:120px}
+#qa-sumut-app .sla-scroll th.aksi,#qa-sumut-app .sla-scroll td.aksi{width:96px;text-align:center}
+#qa-sumut-app .sla-scroll td small{display:block;margin-top:2px}

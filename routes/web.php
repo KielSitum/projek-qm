@@ -39,6 +39,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/pkat-audit-rating/exit-meeting/{exitMeeting}', [PkatController::class, 'updateExit'])->name('pkat.exit.update');
         Route::put('/pkat-audit-rating/rating', [PkatController::class, 'updateRating'])->name('pkat.rating.update');
         Route::delete('/pkat-audit-rating/rating/{unitKerja}', [PkatController::class, 'destroyRating'])->name('pkat.rating.destroy');
+        Route::delete('/pkat-audit-rating/tahun/{tahun}', [PkatController::class, 'destroyTahun'])->whereNumber('tahun')->name('pkat.tahun.destroy');
         Route::post('/pkat-audit-rating/sla', [PkatController::class, 'storeSla'])->name('pkat.sla.store');
         Route::put('/pkat-audit-rating/sla/{laporan}', [PkatController::class, 'updateSla'])->name('pkat.sla.update');
         Route::delete('/pkat-audit-rating/sla/{laporan}', [PkatController::class, 'destroySla'])->name('pkat.sla.destroy');

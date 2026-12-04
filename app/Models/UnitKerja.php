@@ -31,6 +31,11 @@ class UnitKerja extends Model
         return $this->jenis === 'Kantor Cabang' ? $this->jumlah_rhp : null;
     }
 
+    public function ratingPkats(): HasMany
+    {
+        return $this->hasMany(RatingPkat::class);
+    }
+
     public function laporanAudits(): HasMany
     {
         return $this->hasMany(LaporanAudit::class);
