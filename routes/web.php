@@ -29,14 +29,19 @@ Route::middleware('auth')->group(function () {
     Route::get('/gap-tindak-lanjut', [TindakLanjutController::class, 'index'])->name('tindak-lanjut.index');
     Route::get('/analisis-temuan', [AnalisisTemuanController::class, 'index'])->name('analisis-temuan.index');
     Route::get('/library-laporan', [LibraryLaporanController::class, 'index'])->name('library-laporan.index');
+    Route::get('/laporan-wajib', [LibraryLaporanController::class, 'laporanWajib'])->name('laporan-wajib.index');
+    Route::get('/dokumen/{dokumen}/unduh', [LibraryLaporanController::class, 'unduh'])->name('dokumen.unduh');
     Route::resource('pelatihan', PelatihanController::class)->only(['index', 'store', 'destroy']);
 
     // Khusus Pemimpin Divisi.
     Route::middleware('role:pindiv')->group(function () {
+        Route::post('/dokumen', [LibraryLaporanController::class, 'store'])->name('dokumen.store');
+        Route::post('/catatan-eksternal/import', [LibraryLaporanController::class, 'importCatatan'])->name('catatan-eksternal.import');
         Route::post('/kompetensi-auditor/auditor', [AuditorController::class, 'store'])->name('auditor.store');
         Route::post('/pkat-audit-rating/unit', [PkatController::class, 'store'])->name('pkat.store');
         Route::post('/pkat-audit-rating/exit-meeting', [PkatController::class, 'storeExit'])->name('pkat.exit.store');
         Route::put('/pkat-audit-rating/exit-meeting/{exitMeeting}', [PkatController::class, 'updateExit'])->name('pkat.exit.update');
+        Route::put('/pkat-audit-rating/jadwal', [PkatController::class, 'updateJadwal'])->name('pkat.jadwal.update');
         Route::put('/pkat-audit-rating/rating', [PkatController::class, 'updateRating'])->name('pkat.rating.update');
         Route::delete('/pkat-audit-rating/rating/{unitKerja}', [PkatController::class, 'destroyRating'])->name('pkat.rating.destroy');
         Route::delete('/pkat-audit-rating/tahun/{tahun}', [PkatController::class, 'destroyTahun'])->whereNumber('tahun')->name('pkat.tahun.destroy');

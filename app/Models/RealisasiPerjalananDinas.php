@@ -8,10 +8,10 @@ class RealisasiPerjalananDinas extends Model
 {
     protected $table = 'realisasi_perjalanan_dinas';
 
-    protected $fillable = ['nomor_memo', 'jenis_audit', 'nominal'];
+    protected $fillable = ['judul_audit', 'jenis_audit', 'tahun', 'nominal', 'realisasi'];
 
     protected function casts(): array
     {
-        return ['nominal' => 'integer'];
+        return ['nominal' => 'integer', 'realisasi' => 'integer', 'tahun' => 'integer'];
     }
 }

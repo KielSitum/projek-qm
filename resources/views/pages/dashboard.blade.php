@@ -675,6 +675,17 @@
    CHART GRID
    ========================================================= */
 
+.temuan-eksternal { grid-column: 1 / -1; }
+.temuan-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 32px;
+}
+.temuan-grid .temuan-note { grid-column: 1 / -1; }
+@media (max-width: 720px) {
+    .temuan-grid { grid-template-columns: 1fr; }
+}
+
 .dashboard-grid {
 
     display: grid;
@@ -3250,12 +3261,13 @@
                     </h3>
 
                     <span class="dashboard-card-subtitle">
-                        Dari rating PKAT · {{ $ratingTotal }} unit dinilai
+                        Dari rating audit · {{ $ratingTotal }} unit dinilai
                     </span>
 
                 </div>
 
                 <form method="GET" action="{{ route('dashboard') }}" class="rating-tahun">
+                    <input type="hidden" name="temuan_tahun" value="{{ $temuanTahun }}">
                     <span class="tahun-pilih">
                         <select name="rating_tahun" aria-label="Tahun audit rating" onchange="this.form.submit()">
                             @foreach ($opsiTahunRating as $th)
@@ -3293,12 +3305,57 @@
                 @endforeach
 
                 <div class="rating-note">
-                    Jumlah unit per tingkatan mengikuti rating PKAT tahun {{ $ratingTahun }}
+                    Jumlah unit per tingkatan mengikuti rating audit tahun {{ $ratingTahun }}
                     yang diinput di halaman PKAT &amp; Audit Rating.
                 </div>
 
             </div>
 
+        </section>
+
+        {{-- TEMUAN PIHAK EKSTERNAL --}}
+        <section class="dashboard-card temuan-eksternal">
+            @php $temuanTotal = $temuanSelesai + $temuanProses; @endphp
+            <div class="dashboard-card-header rating-head">
+                <div class="rating-head-teks">
+                    <h3 class="dashboard-card-title">Temuan Pihak Eksternal</h3>
+                    <span class="dashboard-card-subtitle">
+                        Tahun {{ $temuanTahun }} · {{ $temuanTotal }} temuan dari Laporan Wajib
+                    </span>
+                </div>
+                <form method="GET" action="{{ route('dashboard') }}" class="rating-tahun">
+                    <input type="hidden" name="rating_tahun" value="{{ $ratingTahun }}">
+                    <span class="tahun-pilih">
+                        <select name="temuan_tahun" aria-label="Tahun temuan" onchange="this.form.submit()">
+                            @foreach ($opsiTahunTemuan as $th)
+                                <option value="{{ $th }}" @selected($th === $temuanTahun)>Tahun {{ $th }}</option>
+                            @endforeach
+                        </select>
+                        <svg class="tahun-ikon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M8 9.5l4-4 4 4"/>
+                            <path d="M8 14.5l4 4 4-4"/>
+                        </svg>
+                    </span>
+                </form>
+            </div>
+            <div class="audit-rating temuan-grid">
+                @foreach (['Selesai' => [$temuanSelesai, 'rating-strong'], 'Dalam proses' => [$temuanProses, 'rating-improvement']] as $nama => [$jumlah, $kelas])
+                    <div class="rating-item">
+                        <span class="rating-dot {{ $kelas }}"></span>
+                        <span class="rating-name">{{ $nama }}</span>
+                        <span class="rating-status">
+                            <b>{{ $jumlah }}</b> temuan
+                            @if ($temuanTotal > 0)· {{ round(100 * $jumlah / $temuanTotal) }}%@endif
+                        </span>
+                        <span class="rating-bar" aria-hidden="true">
+                            <i class="{{ $kelas }}" style="width: {{ $temuanTotal > 0 ? round(100 * $jumlah / $temuanTotal) : 0 }}%"></i>
+                        </span>
+                    </div>
+                @endforeach
+                <div class="rating-note temuan-note">
+                    Status temuan mengikuti catatan penilaian pihak eksternal (Penilaian Kantor dan ISO SMM 9001) di Laporan Wajib.
+                </div>
+            </div>
         </section>
 
     </div>

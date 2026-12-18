@@ -1,0 +1,255 @@
+001|Kantor Pusat|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001t|Divisi Kepatuhan|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001s|Divisi Manajemen Resiko|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001d|Divisi Akuntansi dan Pajak|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001e|Divisi Operasional|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001a|Divisi Teknologi Informasi|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001f|Divisi Umum|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001g|Sekretaris Perusahaan|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001h|Divisi Perencanaan|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001c|Divisi Sumber Daya Manusia|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001i|Divisi Dana dan Jasa|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001j|Divisi Ritel|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001k|Divisi Tresuri|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001l|Divisi Kredit|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001m|Divisi Penyelamatan Kredit|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001n|Divisi Risiko Kredit|1|1|001n|001|Jl. Imam Bonjol No. 18 Medan
+001o|Unit Usaha Syariah|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+001p|Unit Kerja Khusus APU PPT|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+100|Cabang Kordinator Medan|2|2|100|100|Jl. Imam Bonjol No. 18 Medan
+101|Cabang Medan Iskandar Muda|3|2|101|100|Jl. Iskandar Muda No. 49 Medan
+102|Capem Kampung Baru|4|3|111|100|Jl. Brigjen Katamso No. 156 H
+103|Capem Kota Matsum|4|4|100|100|Jl. Sisimangaraja No. 64 Kec. Medan Kota, Medan
+104|Capem RSU Pirngadi|4|4|100|100|Jl. HM Yamin No. 30 Medan
+105|Capem  Kantor Gubsu|4|3|100|100|Jl. Diponegoro No. 30 Medan
+106|Cabang Lubuk Pakam|3|3|106|100|Jl. Kartini No. 2 B Lubuk Pakam, Deli Serdang
+107|Capem Tanjung Morawa|4|3|106|100|Jl. Pahlawan No. 31
+108|Capem Sei Kambing|4|3|110|100|Jl. Jend Gatot Subroto No. 119
+109|Cabang Tembung|3|3|109|100|Jl. Besar Medan-Tembung No. 18 A
+110|Cabang Kampung Lalang|3|3|110|100|Jl. Jend. Gatot Subroto No. 556 B
+111|Cabang Medan Sukaramai|3|3|111|100|Jl. Denai No. 43 Medan
+112|Capem Deli Tua|4|3|111|100|Jl. Besar Medan - Deli Tua No. 36
+113|Capem  Marelan|4|4|101|100|Jl. Marelan Raya No. 62
+114|Capem Setia Budi|4|3|101|100|Jl. Setia Budi No. 122
+115|Capem Pulo Brayan|4|3|100|100|Jl. KL. Yos Sudarso Blok A No.7-J Medan
+116|Capem Aksara|4|4|111|100|Jl. Williem Iskandar No. 105
+117|Cabang Ngumban Surbakti|3|3|117|100|Jl. Jamin Ginting Komp. Buena Vista No. 1 & 2 d/h 187 Kec. Medan johor
+118|Capem Galang|4|4|106|100|Jl. Perintis Kemerdekaan No. 26
+119|Capem USU|4|3|101|100|Jl. Dr. Mansyur No. 9 Kampus USU
+120|Capem Petisah|4|3|100|100|Jl. Nibung Utama No. 23 Medan
+121|Capem Belawan|4|3|100|100|Jl. Sumatera No. 35 Medan
+122|Capem Pusat Pasar|4|4|100|100|Jl. Pusat Pasar No 5 P, Medan
+123|Capem Asia|4|4|111|100|Jl. Asia No. 99 G Kel Sei Renggas II
+124|Capem Pancur Batu|4|4|117|100|Jl. Jamin Ginting No. 03 Desa Lama
+125|Capem Marendal|4|4|111|100|Jl. SM Raja Km 5.5 No. 20-20 A Kel. Harjosari I Kec. Medan Amplas
+126|Kantor Kas KP. PBB Deli Serdang|6|4|106|100|Jl. Diponegoro No. 46 Lubuk Pakam
+127|Capem Krakatau|4|4|111|100|Jl. Gunung Krakatau No. 153 Medan
+128|Capem Melati|4|4|117|100|Jl. Bunga Sakura No. 3B Medan Tuntungan
+129|Kantor Kas Cemara|6|4|111|100|Jl. Cemara No. 99
+130|Capem Beringin|4|4|106|100|Jl. Pantai Labu No. 51
+131|Kantor Kas SMA Negeri 1 Medan|6|4|100|100|Jl. T. Cik Ditiro No. 1 Medan
+132|Capem Kwala bekala|6|4|101|100|Jl. Ring Road Setia Budi No. 47
+133|Capem Pasar Helvetia|4|4|110|100|Jl. Nusa Indah Raya No. 55 Kel Helvetia Kec. Medan Helvetia
+134|Capem Pasar Martubung|4|4|100|100|Jl. Rawe Raya No. 22 - C Griya Martubung, Kel Besar Kec. Medan Labuhan, Medan
+135|Capem Pasar Halat|4|4|111|100|Jl. Halat No. 109 Kec. Medan Area
+136|Kantor Kas Maimun|6|4|100|100|Jl. B. Katamso No. 219 Kec Medan Maimun
+137|Capem Jamin Ginting|6|4|101|100|Jl. Jend. A.H. Nasution No.92 G Kec. Medan Johor
+138|Capem Batang Kuis|4|4|109|100|Jl. Niaga No. 8 A Kec. Batang Kuis
+139|Capem Pasar Sambas|4|4|100|100|Jl. Banjarmasin No. 2 Kec. Medan Kota, Medan
+140|Kantor Kas Medan Fair Plaza|6|4|100|100|Gedung KK Medan Fair Plaza Jl. Gatot Subroto No. 30
+141|Kantor Kas Dispenda Medan|6|4|100|100|Jl. Abdul Haris Nasution No. 32 Kec. Medan Johor
+142|Capem Simalingkar|4|4|117|100|Jl. Tembakau Raya No. 9 Perumnas Simalingkar Kec. Medan Tuntungan
+143|Capem Sunggal|4|4|110|100|Jl. Pinang Baris No. 186 C Kel Sunggal, Kec. Medan Sunggal
+144|Capem Kelambir Lima|4|4|110|100|Jl. Besar Kelambir Lima No. 53 A Dusun IV Gg. Sidomulyo Desa Kelambir Lima Kebun Kec. Hamparan Perak
+145|Kantor Kas RSU Sari Mutiara|6|4|110|100|Jl. RSU Sari Mutiara No. 24 Kel. Pandau Hulu Kec. Medan Kota
+146|Capem Mandala|4|4|109|100|Jl. Mandala By Pass No. 106 B Kel Tegal Sari Mandala I Kec. Medan Denai
+147|Capem Tanjung Anom|4|4|117|100|Jl. Sei Glugur No. 338 D
+148|Capem Menteng|4|4|111|100|Jl. Menteng VII No. 79 D Kel. Medan Tenggara Kec. Medan Denai
+149|Kantor Kas Asia Mega Mas|6|4|111|100|Kompleks Asia Mega Mas Blok B No. 23 Kel. Sukamaju II Kec. Medan Area
+150|Kantor Kas Tritura|6|4|111|100|Jl. Tritura No. 24 Kel. Suka Maju Kec. Medan Johor
+151|Kantor Kas Veteran|6|4|100|100|Jl. Veteran No. 36 Kel. Gang Buntu Kec. Medan Timur
+152|Kantor Kas Sumatera|6|4|111|100|Jl. Sumatera No. 24 Kel. Pandau Hulu Kec. Medan Kota
+153|Kantor Kas Namo Rambe|6|4|117|100|Jl. Namo Rambe No. 28 Kel. Pandau Hulu Kec. Medan Kota
+154|Kantor Kas Bangun Purba|6|4|106|100|Jl. Sutomo No. 18 Dsn I Desa Bangun Purba Kec. Bangun Purba
+155|Kantor Kas Mabar|6|4|100|100|Jl. Rumah Potong Hewan No. 172 Lingk. X Kel. Mabar Kec. Medan Deli
+156|Kantor Kas Simpang Kongsi|6|4|117|100|Jl. Simpang Kongsi No. 24 Kel. Suka Maju Kec. Medan Johor
+157|Kantor Kas Letda Sujono|6|4|109|100|Jl. Letda Sujono No. 28 Kel. Pandau Hulu Kec. Medan Kota
+158|Kantor Kas Kampung Durian|6|4|111|100|Jl. Kampung Durian No. 28 Kel. Pandau Hulu Kec. Medan Kota
+201|Capem Sidamanik|4|4|360|220|Jl. Besar Sidamanik No. 166 Kel. Sarimatondang Kec. Sidamanik
+202|Kantor Kas Pagurawan|6|4|262|220|Jl. Jend. Ahmad Yani Lingk II, Kel. Pangkalan Dodek Kec. Medan Deras
+203|Kantor Kas Sei Langge|6|4|262|220|Jl. Masjid Raya Pekan Sei Langge, Desa Pekan Sei Langge Kec. Teluk Mengkudu
+204|Kantor Kas Simpang Bah Jambi|6|4|220|220|Jl. Asahan No. 412 Desa Bangun
+210|Cabang Rantau Prapat|2|3|210|210|Jl. Jend. Gatot Subroto No. 1A, Labuhan Batu
+211|Cabang Aek Kanopan|3|3|211|210|Jl. Aek Kanopan No. 26 Kel. Pandau Hulu Kt-. Medan Kota
+212|Cabang Kota Pinang|3|3|212|210|Jl. Bukit No. 84 D, Kotapinang
+213|Capem Aek Nabara|4|4|210|210|Jl. Ahmad Yani No. 60 Labuhan Batu
+214|Capem Negeri Lama|4|4|210|210|Jl. Protokol No. 41 Labuhan Batu
+215|Capem Kampung Pajak|4|4|211|210|Jl. Lintas Sumatera No. 28 Kampung Pajak
+216|Capem Cikampak|4|4|212|210|Jl. Lintas Sumut-Riau No. 10
+217|Capem Langgapayung|4|4|212|210|Jl. Ahmad Yani No. 38
+218|Capem Sigambal|4|4|210|210|Jl. HM Said No. 310 Kel. Pardamean Kec. Rantau Selatan, Labuhan Batu
+219|Kantor Kas Ajamu|6|4|210|210|Jl. Pendidikan Dusun I  Desa Sei Sentosa Kec. Panai Hulu
+220|Cabang Kordinator Pematang Siantar|2|2|220|220|Jl. Merdeka No. 10 Pematang Siantar
+221|Capem Perdagangan|4|4|360|220|Jl. SM Raja No. 545 Perdagangan, Simalungun
+222|Capem Sangnawaluh|4|4|220|220|Jl. Asahan Km 4, Pematang Siantar
+223|Capem Parapat|4|4|360|220|Jl. Haranggaol No. 50, Simalungun
+224|Capem Saribudolok|4|4|360|220|Jl. Sutomo No. 34
+225|Capem Pematang Raya|4|4|360|220|Jl. Jend. Sudirman No. 140
+226|Capem Serbelawan|4|4|220|220|Jl. Perintis Kemerdekaan No. 15 B, Simalungun
+227|Capem Tanah Jawa|4|4|220|220|Jl. Sisimangaraja No. 54 Desa Pematang Tanah Jawa, Simalungun
+228|Capem Pasar Dwikora Parluasan|4|4|220|220|Jl. Patuan Nagari No. 61 Kel. Siantar Utara, Pematang Siantar
+229|Capem Sinaksak|4|4|220|220|Jl. Besar Siantar Medan, Desa Sinaksak, Kec Tapian Dolok, Simalungun
+230|Cabang Kordinator Padang Sidempuan|2|2|230|230|Jl. Merdeka No. 1 A, Padang Sidempuan
+231|Cabang Gunung Tua|3|3|231|230|Jl. Merdeka No. 67
+232|Capem Batang Toru|4|4|233|230|Jl. Merdeka No. 58, Tapsel
+233|Cabang Sipirok|3|3|233|230|Jl. Merdeka Sipirok - P Sidimpuan No. 5 Desa Simaninggir Kec. Sipirok, Tapsel
+234|Cabang Sibuhuan|3|3|234|230|Jl. Sibuhuan No. 26 Kel. Pandau Hulu
+235|Capem Sosa|4|4|234|230|Jl. Lintas Riau, Psr Ujung Batu No.999
+236|Capem Sadabuan|4|4|230|230|Jl. Jend. Sudirman No. 448A, P. Sidimpuan
+237|Capem Pasar Sangkumpal Bonang|4|4|230|230|Jl. Patrice Lumumba No. 24B Kel. Wek III, Kec. P. Sidempuan Utara
+238|Capem Pijor Koling|4|4|230|230|Jl. Raya Padangsidimpuan -Pijor Koling Kel. Paal IV Kec. P. Sidempuan Tenggara, P. Sidimpuan
+239|Kantor Kas Sayur Matinggi|6|4|233|230|Jl. Lintas Padang Sidempuan-Panyabungan KM 36 Desa Sayur Matinggi II
+240|Cabang Balige|3|3|240|321|Jl. Sisimangaraja  No. 42, Toba Samosir
+241|Cabang Pangururan|3|3|241|280|Jl. Kejaksaaan No 40 Kec. Pangururan
+242|Capem Porsea|4|4|240|321|Jl. Sisimangaraja No. 60 Porsea, Tobasa
+243|Kantor Kas Tomok|6|4|241|280|Jl. Tomok No. 28 Kel. Pandau Hulu Kt-. Medan Kota
+244|Kantor Kas Onan Baru|6|4|241|280|Jl. Onan Baru No. 28 Kel. Pandau Hulu Kt-. Medan Kota
+245|Capem Silimbat|4|4|240|321|Jl. Utama Balige-Porsea No. 51 Desa Sigumpar, Tobasa
+246|Kantor Kas Binanga|6|4|234|230|Jl. S.M. Raja No. 25 Pasar Binanga, Padang lawas
+250|Cabang Kabanjahe|3|3|250|280|Jl. Kapt. Pala Bangun No. 3 Karo
+251|Capem Berastagi|4|4|250|280|Jl. Veteran No. 135
+252|Capem Tiga Binanga|4|4|250|280|Jl. Kapt. Pala No. 118 Tiga Binanga
+253|Capem Merek|4|4|250|280|Jl. Kabanjahe - Siantar No. 92 Simpang 3 Merek Desa Merek Kec. Merek
+254|Capem Pasar Kabanjahe|4|4|250|280|Jl. Kapt. Bangsi Sembiring No. 68 A Kel, Lau Cimba Kec. Kabanjahe
+255|Kantor Kas Tiga Panah|6|4|250|280|Jl. Raya Tiga Panah Merek Desa Tiga Panah Kec. Tiga Panah
+260|Cabang Kisaran|3|3|260|220|Jl. Cokroaminoto No. 25
+261|Capem Indrapura|4|4|262|220|Jl. Jend. Sudirman No. 54
+262|Cabang Lima Puluh|3|3|262|220|Jl. Masjid Raya Pekan Lima Puluh, Desa Pekan Lima Puluh Kec. Teluk Mengkudu
+263|Capem Bandar Pasir Mandoge|4|4|260|220|Jl. Besar Bandar Pasir Mandoge
+264|Capem Pasar Diponegoro|4|4|260|220|Jl. Pangeran Diponegoro No. 100 Kec. Kisaran Barat
+265|Capem Air Joman|4|4|260|220|Jl. Besar Air Joman No. 5-7 Lingk. IV Kel. Binjai Serbangan Kec. Air Joman
+266|Capem Cokroaminoto|4|4|260|220|Jl. Cokroaminoto No. 243 Desa Kisaran baru Kec. Kisaran
+267|Capem Ujung Padang|4|4|260|220|Jl. Perjuangan No. 41 Desa Ujung Padang Kec. Ujung Padang
+268|Capem Tanjung Tiram|4|4|262|220|Jl. Merdeka No.156 kec. Tanjung tiram
+269|Kantor Kas Bupati Asahan|6|4|260|220|Jl. Jend. Sudirman No. 5 Kelurahan Mekar Baru Kec. Kota Kisaran Barat
+270|Cabang Gunung Sitoli|2|3|270|270|Jl. Moh.Hatta No. 1-A
+271|Cabang Teluk Dalam|3|3|271|270|Jl. Diponegoro No 79 Teluk Dalam
+272|Capem Lotu|4|4|270|270|Jl. Gunung Sitoli-Lahewa No. 89 KM 42 Desa Hilidundra Kec. Lotu
+273|Capem Lahomi|4|4|270|270|Jl. Onolimbu-Lahomi No. 01 Desa Onolimbu Kec. Lahomi
+280|Cabang Sidikalang|2|3|280|280|Jl. Sisimangaraja No. 172
+281|Capem Salak|4|4|280|280|Jl. Lae Ordi No. 3 Desa Salak Kec. Salak
+282|Capem Tiga Lingga|4|4|280|280|Jl. Sisimangaraja No. 144 Tigalingga
+283|Capem Sumbul|4|4|280|280|Jl. Sisimangaraja No. 150 Sumbul
+284|Capem Pasar Sidikalang|4|4|280|280|Jl. Nilam No. 1 A Kec. Sidikalang
+290|Cabang Sibolga|3|3|290|230|Jl. K.H Zainul Arifin No. 15
+291|Cabang Pandan|3|3|291|230|Jl. Sudirman No. 18 Kel. Pandan Kec. Pandan
+292|Capem Barus|4|4|291|230|Jl. K.H Zainul Arifin No. 127
+300|Cabang Tebing Tinggi|2|3|300|220|Jl. Sutomo No. 26
+301|Capem Perbaungan|4|4|106|100|Jl. Serdang No. 28
+302|Cabang Sei Rampah|3|3|302|300|Jl. Raya Medan - Tebing Tinggi Km 60 Komp. Asia Bisnis Center No. 88 BW
+303|Capem Dolok Masihul|4|4|300|220|Jl. Sudirman - Dolok Masihul No. 31
+304|Capem Bengkel|4|4|302|300|Jl. Protokol No. 543 Dusun I Pasar Bengkel Kec Perbaungan
+305|Capem Sipispis|4|4|302|300|Jl. Sudirman No. 156 Desa Sipispis Kec. Sipispis
+306|Capem Kebun Kopi|4|4|262|220|Jl. Besar Medan Kisaran Simpang Inalum No. 57 Dusun III Desa Tanjung Gading Kec. Sei Suka
+307|Capem Pasar Bunga|4|4|300|220|Jl. Haryono MT No. 25 Lingkungan VI Kel. Pasar Gambir Kec. Tebing Tinggi Kota
+308|Kantor Kas Sialang Buah|6|4|302|300|Jl. Masjid Raya Pekan Sialang Buah, Desa Pekan Sialang Buah Kec. Teluk Mengkudu
+310|Cabang Binjai|2|3|310|310|Jl. Sudirman No. 16
+311|Cabang Stabat|3|3|311|310|Jl. Zainul Arifin  No. 58 Langkat
+312|Capem Pangkalan Brandan|4|4|311|310|Jl. Mesjid No. 96
+313|Capem Tanjung Pura|4|4|311|310|Jl. Jend Sudirman No. 90
+314|Capem Kuala|4|4|310|310|Jl. Gajah Mada No. 28 Pekan Kuala
+315|Capem Diski|4|4|310|310|Jl. Binjai KM 15 No. 4 B
+316|Capem Linchun|4|4|310|310|Jl. Gatot Subroto No. 510 Kel. Suka Maju Kec. Binjai Barat
+317|Capem Pasar Tavip|4|4|310|310|Jl. K.H. Wahid Hasyim No. 57 Kel. Pekan Binjai Kec. Binjai Kota
+318|Capem Pangkalan susu|4|4|311|310|Jl. Tambang Minyak No. 111/ 113 Desa Bukit Jengkol Kec. Pangkalan Susu
+319|Kantor Kas Kuala Begumit|6|4|311|310|Jl. T. Amir Hamzah Desa Kuala Begumit
+320|Cabang Tarutung|3|3|320|321|Jl. Balige No. 9
+321|Cabang Dolok Sanggul|2|3|321|321|Jl. Sentosa No. 55 A
+322|Capem Siborong-borong|4|4|320|321|Jl. Sisimangaraja No. 104
+323|Capem Tarutung|4|4|320|321|Jl. DI Panjaitan No. 3 Kel. Hutatoruan X Kec. Tarutung
+324|Kantor Kas Tandem|6|4|310|310|Jl. T.  Amir Hamzah Dusun V A Desa Tandem Hulu
+330|Cabang Tanjung Balai|2|3|330|330|Jl. Jend Sudirman No. 39 A
+331|Capem Tanjung Balai|4|4|330|330|Jl. Sisimangaraja No. 96
+332|Capem Pulau Rakyat|4|4|330|330|Jl. Perintis Kemerdekaan No. 5-C
+333|Capem Simpang Empat|4|4|330|330|Jl. Perintis No. 09 Desa Simpang Empat Kec. Simpang Empat
+334|Kantor Kas Air Batu|6|4|330|330|Jl. Lintas Sumatera Air Batu No. 5 Desa Sei Alim Hulu Kec. Air Batu
+340|Cabang Panyabungan|3|3|340|230|Jl. William Iskandar No. 154-A
+341|Capem Kotanopan|4|4|340|230|Jl. Perintis Kemerdekaan No. 42
+342|Capem Natal|4|4|340|230|Jl. Sutan Sahrir No. 107 Natal
+343|Kantor Kas Bupati Madina|6|4|340|230|Komplek Perkantoran Paya Loting
+344|Capem Pasar Panyabungan|4|4|340|230|Jl. William Iskandar, Pusat Pasar Baru Panyabungan Lt. 1 No. 1 Kec. Panyabungan
+345|Capem Simpang Gambir|4|4|340|230|Jl. Lintas Panyabungan - Natal No. 10 RT III/RW III
+351|Cabang Melawai|3|3|351|100|Jl. Melawai Raya No. 27 A-B Kel. Melawai Kec. Kebayoran Baru
+352|Capem Cideng|4|4|350|100|Jl. Cideng Timur No. 67 B Kel, Petojo Selatan, Kec Gambir
+360|Cabang Pematang Raya|3|3|360|220|Jl. Sutomo Blok A No. 2 & 3 Nagori Sondiraya Kec. Raya
+610|Cabang Syariah Medan|3|3|610|100|Jl. Syariah Medan No. 24 Kel. Pandau Hulu Kec. Medan Kota
+611|Capem Syariah Multatuli|4|4|614|100|Jl. Multatuli No. 24 Kel. Pandau Hulu Kec. Medan Kota
+612|Capem Syariah Karya|4|4|610|100|Jl. Karya No. 24 Kel. Pandau Hulu Kec. Medan Kota
+613|Capem Syariah HM Joni|4|4|610|100|Jl. H.M Joni No. 24 Kel. Pandau Hulu Kec. Medan Kota
+614|Cabang Syariah Medan Ringroad|3|4|601|100|Jl. Gagak Hitam/Ringroad  No. 1-2 Kel. Asam Kumbang Kec. Medan Selayang
+615|Capem Syariah Binjai|4|4|614|100|Jl. Binjai No. 24 Kel. Pandau Hulu Kec. Medan Kota
+616|Capem Syariah Kota Baru Marelan|4|4|610|100|Jl. Kota Baru Marelan No. 24 Kel. Pandau Hulu Kec. Medan Kota
+617|Capem Syariah HM Yamin|4|4|610|100|Jl. H.M Yamin No. 24 Kel. Pandau Hulu Kec. Medan Kota
+618|Capem Syariah Marelan Raya|4|4|610|100|Jl. Marelan Raya No. 24 Kel. Pandau Hulu Kec. Medan Kota
+619|Capem Syariah Hamparan Perak|4|4|614|100|Jl. Hamparan Perak No. 24 Kel. Pandau Hulu Kec. Medan Kota
+620|Cabang Syariah Padang Sidimpuan|3|3|620|230|Jl. Syariah Padang Sidimpuan No. 27 Kel. Pandau Hulu K V. Medan Kota
+621|Capem Syariah Panyabungan|4|4|620|230|Jl. Panyabungan No. 27 Kel. Pandau Hulu K V. Medan Kota
+630|Cabang Syariah Tebing Tinggi|3|3|630|220|Jl. Syariah Tebing Tinggi No. 27 Kel. Pandau Hulu K V. Medan Kota
+631|Capem Syariah Lubuk Pakam|4|4|630|300|Jl. Lubuk Pakam No. 24 Kel. Pandau Hulu Kec. Medan Kota
+632|Capem Syariah Kisaran|4|4|630|300|Jl. Kisaran No. 27 Kel. Pandau Hulu K V. Medan Kota
+633|Capem Syariah Kampung PON|4|4|630|300|Jl. Kampung PON No. 27 Kel. Pandau Hulu K V. Medan Kota
+640|Capem Syariah Stabat|4|4|614|100|Jl. Stabat No. 27 Kel. Pandau Hulu K V. Medan Kota
+641|Capem Syariah Simp. Kayu Besar|4|4|614|100|Jl. Kayu Besar No. 24 Kel. Pandau Hulu Kec. Medan Kota
+650|Cabang Syariah Sibolga|3|3|650|230|Jl. Syariah Sibolga No. 28 Kel. Pandau Hulu K V. Medan Kota
+660|Cabang Syariah Pematang Siantar|3|3|660|220|Jl. Syariah Pematang Siantar No. 27 Kel. Pandau Hulu K V. Medan Kota
+661|Capem Syariah Perdagangan|4|4|660|220|Jl. Perdagangan No. 27 Kel. Pandau Hulu K V. Medan Kota
+662|Capem Syariah Rantau Prapat|4|4|660|220|Jl. Rantau Prapat No. 27 Kel. Pandau Hulu K V. Medan Kota
+274|Capem Telo|4|4|271|270|Jalan Raya Sitipu Kelurahan Pasar Pulau Tello Kec. Pulau-pulau Batu
+371|Kantor Kas Glugur|6|4|210|210|Jl. Glugur No 12 A Sirandorung Rantauprapat
+275|Kantor Kas Lahusa|6|4|271|270|Jl. Diponegoro No 79 Teluk Dalam
+247|Kantor Kas Parsoburan|6|4|240|321|Jl. Sisimangaraja  No. 42, Toba Samosir
+370|Cabang Batam|3|4|370|100|Jl. Tengku Umar Kompleks Sulaiman Blok A No. 4 Batam
+325|Kantor Kas Sarulla|6|4|320|321|tarutung
+001z|Pemeriksaan Khusus|7|1|001|001|Jl. Imam Bonjol No.18 Madras Hulu Medan Polonia
+001r|KAP (Divisi Pengawasan)|1|1|001|001|
+001b|OJK (Divisi Pengawasan)|1|1|001|001|
+001q|BPK (Divisi Pengawasan)|1|1|001|001|
+001u|Divisi Pengawasan|1|1|001|001|Jl. Imam Bonjol No. 18 Medan
+161|Cabang Pembantu UPT Pemko Medan Wilayah II|4|4|100|100|
+162|Cabang Pembantu UPT Pemko Medan Wilayah IV|4|4|100|100|
+163|Cabang Pembantu UPT Pemko Medan Wilayah VI|4|4|100|100|
+169|Cabang Pembantu Mal Pelayanan Publik Kota Medan|4|4|101|100|
+159|Cabang Pembantu Pantai Labu|4|4|106|100|
+372|Cabang Pembantu Talun Kenas|4|4|106|100|
+160|Cabang Pembantu Percut|4|4|109|100|
+164|Cabang Pembantu Johor|4|4|117|100|
+279|Cabang Pembantu Tanjung Medan|4|4|212|210|
+249|Cabang Pembantu Hutaraja Tinggi|4|4|234|230|
+248|Cabang Pembantu Nainggolan|4|4|241|280|
+256|Cabang Pembantu Lau Baleng|4|4|250|280|
+257|Cabang Pembantu Sibolangit|4|4|250|280|
+276|Cabang Pembantu Gido|4|4|270|270|
+277|Cabang Pembantu Lahewa|4|4|270|270|
+278|Cabang Pembantu Lolowau|4|4|271|270|
+293|Cabang Pembantu Simpang Lima|4|4|290|230|
+294|Cabang Pembantu Manduamas|4|4|291|230|
+295|Cabang Pembantu Pinangsori|4|4|291|230|
+296|Cabang Pembantu Kolang|4|4|291|230|
+309|Cabang Pembantu Mal Pelayanan Publik Tebing Tinggi|4|4|300|220|
+328|Cabang Pembantu Batang Serangan|4|4|311|310|
+329|Cabang Pembantu Bahorok|4|4|311|310|
+326|Cabang Pembantu Pangaribuan|4|4|320||
+327|Cabang Pembantu Pakkat|4|4|321|321|
+373|Cabang Pembantu Mal Pelayanan Publik Kabupaten Humbang Hasundutan|4|4|321|321|
+346|Cabang Pembantu Sinunukan|4|4|340|230|
+380|Cabang Pekanbaru|3|3|380|210|
+259|Capem Saipar Dolok Hole|4|4|233|230|Dolok Hole
+001v|Divisi Strategi & Transformasi|1|1|001|001|Jl Imam Bonjol No. 18 Madras Hulu Medan Petisah
+258|Kantor Mal Pelayanan Publik Pematangsiantar|4|2|220|220|
+001w|Divisi Digital Banking|1|1|001|001|Jl Imam Bonjol No. 18 Madras Hulu Medan Petisah
+374|MPP Kabupaten Labuhan Batu Utara|6|2|211|210|Jl Lintas Sumatera Utara
+001x|Unit Anti Fraud|1|1|001|001|
+001y|Project Team Corporate Culture & Service|1|1|001|001|
+361|Capem Tigarunggu|4|4|360|220|
+362|MPP Kabupaten Simalungun|6|4|360|220|
+288|Capem Alasa|4|4|270|270|

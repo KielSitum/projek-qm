@@ -11,11 +11,26 @@
             <h3>Realisasi per jenis unit kantor</h3>
             <p class="pkat-sub">Klik jenis kantor untuk melihat daftarnya.</p>
         </div>
-    @if (auth()->user()->isPindiv())
-        <button type="button" class="aud-add" onclick="document.getElementById('dlg-unit').showModal()">
-            <span aria-hidden="true">+</span> Tambah kantor
-        </button>
-    @endif
+        <div class="pkat-tools">
+            <form method="GET" action="{{ route('pkat.index') }}" class="pkat-tahun">
+                @foreach (array_filter(['cari' => $cari, 'tahun' => request('tahun')]) as $k => $v)
+                    <input type="hidden" name="{{ $k }}" value="{{ $v }}">
+                @endforeach
+                <label class="f-item">
+                    <span class="f-label">Tahun</span>
+                    <select name="th" onchange="this.form.submit()">
+                        @foreach ($opsiTahunPkat as $t)
+                            <option value="{{ $t }}" @selected($t === $tahunPkat)>{{ $t }}</option>
+                        @endforeach
+                    </select>
+                </label>
+            </form>
+            @if (auth()->user()->isPindiv())
+                <button type="button" class="aud-add" onclick="document.getElementById('dlg-unit').showModal()">
+                    <span aria-hidden="true">+</span> Tambah kantor
+                </button>
+            @endif
+        </div>
     </div>
     @if (auth()->user()->isPindiv())
         <dialog class="modal modal-lg dlg-form" id="dlg-unit">
@@ -38,14 +53,14 @@
                         <div class="kcp-row">
                             <label class="field">Jenis
                                 <select name="unit[{{ $i }}][jenis]" onchange="aturNama(this)">
-                                    @foreach (['Kantor Cabang', 'Kantor Cabang Pembantu', 'UPT', 'Payment Point'] as $j)
+                                    @foreach (['Kantor Cabang', 'Kantor Cabang Pembantu', 'UPT', 'Payment Point', 'Kantor Kas'] as $j)
                                         <option @selected(($kcp['jenis'] ?? '') === $j)>{{ $j }}</option>
                                     @endforeach
                                 </select>
                             </label>
                             <label class="field kcp-nama">Nama
                                 <div class="combo">
-                                    <input name="unit[{{ $i }}][nama]" maxlength="100" autocomplete="off" @if ($eN === 'Wajib diisi.') data-salah @endif value="{{ $kcp['nama'] ?? '' }}" placeholder="{{ ['Kantor Cabang' => 'Cari atau ketik nama KC', 'Kantor Cabang Pembantu' => 'Cari atau ketik nama KCP', 'UPT' => 'Cari atau ketik nama UPT', 'Payment Point' => 'Cari atau ketik nama Payment Point'][$kcp['jenis'] ?? 'Kantor Cabang'] ?? 'Nama kantor' }}">
+                                    <input name="unit[{{ $i }}][nama]" maxlength="100" autocomplete="off" @if ($eN === 'Wajib diisi.') data-salah @endif value="{{ $kcp['nama'] ?? '' }}" placeholder="{{ ['Kantor Cabang' => 'Cari atau ketik nama KC', 'Kantor Cabang Pembantu' => 'Cari atau ketik nama KCP', 'UPT' => 'Cari atau ketik nama UPT', 'Payment Point' => 'Cari atau ketik nama Payment Point', 'Kantor Kas' => 'Cari atau ketik nama Kantor Kas'][$kcp['jenis'] ?? 'Kantor Cabang'] ?? 'Nama kantor' }}">
                                     <ul class="combo-list" role="listbox" hidden></ul>
                                 </div>
                                 @if ($eN && $eN !== 'Wajib diisi.')<small class="frm-err">{{ $eN }}</small>@endif
@@ -69,13 +84,13 @@
                 </div>
             </form>
         </dialog>
-        @php $saranKantor = ['Unit' => $daftarUnit, 'Kantor Cabang' => $daftarCabang, 'Kantor Cabang Pembantu' => $daftarKcp, 'UPT' => $daftarUpt, 'Payment Point' => $daftarPp]; @endphp
+        @php $saranKantor = ['Unit' => $daftarUnit, 'Kantor Cabang' => $daftarCabang, 'Kantor Cabang Pembantu' => $daftarKcp, 'UPT' => $daftarUpt, 'Payment Point' => $daftarPp, 'Kantor Kas' => $daftarKas]; @endphp
         <script>
             // Placeholder kolom nama mengikuti jenis yang dipilih.
             function aturNama(sel) {
                 const row = sel.closest('.kcp-row');
                 const inp = row.querySelector('.kcp-nama input');
-                const ph = {'Kantor Cabang': 'Cari atau ketik nama KC', 'Kantor Cabang Pembantu': 'Cari atau ketik nama KCP', 'UPT': 'Cari atau ketik nama UPT', 'Payment Point': 'Cari atau ketik nama Payment Point'}[sel.value] ?? 'Nama kantor';
+                const ph = {'Kantor Cabang': 'Cari atau ketik nama KC', 'Kantor Cabang Pembantu': 'Cari atau ketik nama KCP', 'UPT': 'Cari atau ketik nama UPT', 'Payment Point': 'Cari atau ketik nama Payment Point', 'Kantor Kas': 'Cari atau ketik nama Kantor Kas'}[sel.value] ?? 'Nama kantor';
                 if (inp.classList.contains('invalid')) inp.dataset.ph = ph; else inp.placeholder = ph;
                 row.querySelector('.combo-list').hidden = true;
             }
@@ -214,8 +229,40 @@
             @endif
         </script>
     @endif
+    @if (auth()->user()->isPindiv())
+        <dialog class="modal dlg-form" id="dlg-jadwal">
+            <header>
+                <div>
+                    <span class="dlg-ico" aria-hidden="true">📅</span>
+                    <div><h3>Jadwal PKAT</h3><small id="jadwal-judul"></small></div>
+                </div>
+                <button type="button" aria-label="Tutup" onclick="this.closest('dialog').close()">&times;</button>
+            </header>
+            <form method="POST" action="{{ route('pkat.jadwal.update') }}">
+                @csrf @method('PUT')
+                <input type="hidden" name="tahun" value="{{ $tahunPkat }}">
+                <input type="hidden" name="jenis" id="jadwal-jenis">
+                <label class="field">Tanggal rencana pelaksanaan<input type="date" name="tanggal_rencana" id="jadwal-rencana"></label>
+                <label class="field">Due date<input type="date" name="due_date" id="jadwal-due">@error('due_date')<small class="frm-err">{{ $message }}</small>@enderror</label>
+                <div class="form-actions">
+                    <button type="button" class="aud-btn" onclick="this.closest('dialog').close()">Batal</button>
+                    <button type="submit" class="aud-btn aud-btn-primary">Simpan</button>
+                </div>
+            </form>
+        </dialog>
+        <script>
+            function bukaJadwal(jenis, rencana, due) {
+                document.getElementById('jadwal-jenis').value = jenis;
+                document.getElementById('jadwal-judul').textContent = jenis + ' · {{ $tahunPkat }}';
+                document.getElementById('jadwal-rencana').value = rencana || '';
+                document.getElementById('jadwal-due').value = due || '';
+                document.getElementById('dlg-jadwal').showModal();
+            }
+            @error('due_date') bukaJadwal({{ Js::from(old('jenis')) }}, {{ Js::from(old('tanggal_rencana')) }}, {{ Js::from(old('due_date')) }}); @enderror
+        </script>
+    @endif
     <table class="pkat-table">
-        <thead><tr><th>Jenis unit kantor</th><th class="num">Target PKAT</th><th class="num">Laporan terbit</th><th class="num">Dalam proses</th></tr></thead>
+        <thead><tr><th>Jenis unit kantor</th><th class="num">Target PKAT</th><th>Tanggal rencana pelaksanaan</th><th>Tanggal pelaksanaan</th><th>Due date</th>@if (auth()->user()->isPindiv())<th class="aksi">Aksi</th>@endif</tr></thead>
         <tbody>
         @foreach ($realisasi->push($total) as $r)
             <tr @class(['pkat-total' => $r['jenis'] === 'Total'])>
@@ -234,7 +281,7 @@
                                 <ul class="kantor-ul">
                                     @foreach ($r['kantor'] as $k)
                                         <li @class(['tidak-dihitung' => $k->rhp_penentu === 1])>
-                                            <b>{{ $k->nama }}</b>
+                                            <b>{{ $k->nama }}</b> @if ($k->kode_kantor)<small>· {{ $k->kode_kantor }}</small>@endif
                                             <span>
                                                 @if ($k->induk)di bawah {{ $k->induk->nama }} · @endif
                                                 RHP {{ $k->jumlah_rhp ?? '–' }}@if ($k->rhp_penentu === 1) · tidak dihitung @endif
@@ -247,7 +294,23 @@
                     @else
                         {{ $r['jenis'] }}
                     @endif
-                </td><td class="num">{{ $r['target'] }}</td><td class="num">{{ $r['terbit'] }}</td><td class="num">{{ $r['proses'] }}</td>
+                </td><td class="num">{{ $r['target'] }}</td>
+                @if ($r['jenis'] === 'Total')
+                    <td></td><td></td><td></td>@if (auth()->user()->isPindiv())<td></td>@endif
+                @else
+                    <td>{{ $r['rencana']?->translatedFormat('d M Y') ?? '–' }}</td>
+                    <td>
+                        @if ($r['mulai'])
+                            {{ $r['mulai']->translatedFormat('d M Y') }}@if (! $r['mulai']->eq($r['selesai'])) – {{ $r['selesai']->translatedFormat('d M Y') }}@endif
+                        @else
+                            –
+                        @endif
+                    </td>
+                    <td>{{ $r['due']?->translatedFormat('d M Y') ?? '–' }}</td>
+                    @if (auth()->user()->isPindiv())
+                        <td class="aksi"><button type="button" class="aud-btn" onclick="bukaJadwal({{ Js::from($r['jenis']) }}, {{ Js::from($r['rencana']?->toDateString()) }}, {{ Js::from($r['due']?->toDateString()) }})">Atur</button></td>
+                    @endif
+                @endif
             </tr>
         @endforeach
         </tbody>
@@ -728,7 +791,7 @@
         @foreach ($ratings as $u)
             <tr>
                 <td><span class="pkat-tag">{{ $u->singkatan }}</span></td>
-                <td>{{ $u->nama }}</td>
+                <td>{{ $u->nama }} @if ($u->kode)<small class="kode-kantor">{{ $u->kode }}</small>@endif</td>
                 <td>@if ($u->rating_pkat)<span class="rt rt-{{ \Illuminate\Support\Str::slug($u->rating_pkat) }}">{{ $u->rating_pkat }}</span>@else<span class="rt rt-belum">Belum dinilai</span>@endif</td>
                 <td>@if ($u->rating_audit)<span class="rt rt-{{ \Illuminate\Support\Str::slug($u->rating_audit) }}">{{ $u->rating_audit }}</span>@else<span class="rt rt-belum">Menunggu E-Audit</span>@endif</td>
                 @if (auth()->user()->isPindiv())

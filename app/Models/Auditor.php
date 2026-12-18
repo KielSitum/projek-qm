@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Auditor extends Model
 {
-    protected $fillable = ['kode', 'nama', 'jabatan', 'cabang'];
+    protected $fillable = ['kode', 'nama', 'email', 'jabatan', 'cabang', 'id_kantor'];
 
     public function laporanAudits(): HasMany
     {

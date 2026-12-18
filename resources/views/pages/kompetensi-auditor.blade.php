@@ -9,7 +9,7 @@
 <div class="aud-stats">
     <div class="aud-stat s-blue">
         <span class="aud-stat-ico" aria-hidden="true">👥</span>
-        <div><small>{{ $individual ? 'Auditor ditampilkan' : 'Portofolio' }}</small><b>{{ $entries->count() }}@if ($individual)<i> / {{ $totalAuditor }}</i>@endif</b></div>
+        <div><small>{{ $individual ? 'Total auditor' : 'Portofolio' }}</small><b>{{ $individual ? $totalAuditor : $entries->count() }}</b></div>
     </div>
     <div class="aud-stat s-orange">
         <span class="aud-stat-ico" aria-hidden="true">⭐</span>
@@ -48,8 +48,16 @@
         </header>
         <form method="POST" action="{{ route('auditor.store') }}">
             @csrf
+            <label class="field">NPP / Kode
+                <input name="kode" inputmode="numeric" pattern="[0-9]*" maxlength="20" required value="{{ old('kode') }}" placeholder="Angka saja, mis. 3564" oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+                @error('kode')<small class="field-error">{{ $message }}</small>@enderror
+            </label>
             <label class="field">Nama
                 <input name="nama" maxlength="100" required value="{{ old('nama') }}" placeholder="Nama lengkap auditor">
+            </label>
+            <label class="field">Email
+                <input type="email" name="email" maxlength="150" required value="{{ old('email') }}" placeholder="nama@banksumut.co.id">
+                @error('email')<small class="field-error">{{ $message }}</small>@enderror
             </label>
             <label class="field">Jabatan
                 <select name="jabatan" id="pilih-jabatan" required onchange="document.getElementById('jabatan-lain').hidden = this.value !== '__lain'; document.getElementById('input-jabatan-lain').required = this.value === '__lain'">
@@ -63,13 +71,14 @@
             <label class="field" id="jabatan-lain" @if (old('jabatan') !== '__lain') hidden @endif>Nama jabatan lain
                 <input name="jabatan_lain" id="input-jabatan-lain" maxlength="100" value="{{ old('jabatan_lain') }}" placeholder="Tulis jabatan">
             </label>
-            <label class="field">Cabang
-                <input name="cabang" maxlength="100" required list="daftar-cabang" value="{{ old('cabang') }}" placeholder="Contoh: KC Medan">
-                <datalist id="daftar-cabang">
-                    @foreach ($daftarCabang as $c)
-                        <option value="{{ $c }}">
+            <label class="field">Unit kerja
+                <select name="unit_kerja" required>
+                    <option value="">Pilih unit kerja</option>
+                    @foreach ($daftarUnit as $kodeUnit => $namaUnit)
+                        <option value="{{ $kodeUnit }}" @selected(old('unit_kerja') === (string) $kodeUnit)>{{ $namaUnit }}</option>
                     @endforeach
-                </datalist>
+                </select>
+                @error('unit_kerja')<small class="field-error">{{ $message }}</small>@enderror
             </label>
             <div class="form-actions">
                 <button type="button" class="aud-btn" onclick="this.closest('dialog').close()">Batal</button>
@@ -77,13 +86,13 @@
             </div>
         </form>
     </dialog>
-    @if ($errors->has('nama') || $errors->has('jabatan') || $errors->has('jabatan_lain') || $errors->has('cabang'))
+    @if ($errors->hasAny(['kode', 'nama', 'email', 'jabatan', 'jabatan_lain', 'unit_kerja']))
         <script>document.getElementById('dlg-auditor').showModal()</script>
     @endif
 @endif
 
 @if ($individual)
-    <p class="aud-count">{{ $entries->count() }} dari {{ $totalAuditor }} auditor</p>
+    <p class="aud-count">{{ $halaman->total() }} auditor{{ $q !== '' || $jabatan !== '' ? ' ditemukan' : '' }}</p>
 @endif
 
 @if ($entries->isEmpty())
@@ -93,7 +102,7 @@
         <h3>Penilaian QA</h3>
         <table>
             @if ($individual)
-                <thead><tr><th>Nama auditor</th><th>Jabatan</th><th>Cabang</th><th>Skor individu</th></tr></thead>
+                <thead><tr><th>Nama auditor</th><th>Jabatan</th><th>Unit Kerja</th><th>Skor individu</th></tr></thead>
                 <tbody>
                 @foreach ($entries as $e)
                     <tr><td>{{ $e['auditor']->nama }}</td><td>{{ $e['auditor']->jabatan }}</td><td>{{ $e['auditor']->cabang ?: '–' }}</td><td>{{ Fmt::angka($e['skor']) }}</td></tr>
@@ -123,7 +132,7 @@
 
             <div class="aud-body">
                 <table class="aud-table">
-                    <thead><tr><th>Parameter</th><th class="num">Bobot</th><th class="num">Skor</th><th>Dasar</th></tr></thead>
+                    <thead><tr><th>Parameter</th><th class="num">Bobot</th><th class="num">Skor</th><th>Dasar</th><th>Rumus</th></tr></thead>
                     <tbody>
                     @foreach ($e['parameter'] as $p)
                         <tr>
@@ -131,6 +140,7 @@
                             <td class="num">{{ $p['bobot'] }}%</td>
                             <td class="num">{{ Fmt::angka($p['skor'], $p['skor'] == floor($p['skor']) ? 0 : 2) }}<span class="aud-bar-skor" aria-hidden="true"><i style="width: {{ max(0, min(100, (float) $p['skor'])) }}%"></i></span></td>
                             <td>{{ $p['dasar'] }}</td>
+                            <td>{{ $p['rumus'] }}</td>
                         </tr>
                     @endforeach
                     </tbody>
@@ -181,6 +191,9 @@
         </details>
     @endforeach
     </div>
+    @if ($halaman)
+        @include('partials.paging', ['halaman' => $halaman, 'satuan' => 'auditor'])
+    @endif
 @endif
 </div>
 @if ($individual && $bisaFilter)

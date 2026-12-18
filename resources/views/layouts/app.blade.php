@@ -602,6 +602,8 @@
 
         ['library-laporan.index', 'Library Laporan'],
 
+        ['laporan-wajib.index', 'Laporan Wajib'],
+
         ['perjalanan-dinas.index', 'Realisasi Anggaran Perjalanan Dinas'],
 
         ['pelatihan.index', 'Pelatihan dan Sertifikasi'],
@@ -652,6 +654,7 @@
         'tindak-lanjut.index' => '<path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/>',
         'analisis-temuan.index' => '<circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/>',
         'library-laporan.index' => '<path d="M4 19.5V5a2 2 0 0 1 2-2h12v16H6a2 2 0 0 0-2 2z"/><path d="M4 19.5A2 2 0 0 0 6 21h12"/>',
+        'laporan-wajib.index' => '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h6"/>',
         'perjalanan-dinas.index' => '<rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 11h20"/><path d="M16 15h2"/>',
         'pelatihan.index' => '<path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5"/>',
     ];

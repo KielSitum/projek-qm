@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Auditor;
+use App\Models\LaporanAudit;
 use App\Models\PenilaianAuditor;
 use App\Services\EAudit\SumberDataEAudit;
 
@@ -37,10 +38,17 @@ class PenilaianAuditorService
             $pengaduan = $baris?->skor_pengaduan;
             $pengembangan = collect([['nama' => $auditor->nama, 'teks' => $baris?->pengembangan]]);
         } else {
-            $semua = Auditor::orderBy('id')->get()->map(fn ($a) => [$a, $this->baris($a)]);
-            $diisi = $semua->map(fn ($p) => $p[1]?->skor_pengaduan)->filter(fn ($v) => $v !== null);
+            // Satu query untuk seluruh auditor (ribuan); hanya yang punya penilaian periode ini yang dirinci.
+            $baris = PenilaianAuditor::whereDate('periode_mulai', $this->sla->periodeMulai())
+                ->whereDate('periode_selesai', $this->sla->periodeSelesai())->get();
+            $diisi = $baris->map(fn ($b) => $b->skor_pengaduan)->filter(fn ($v) => $v !== null);
             $pengaduan = $diisi->isEmpty() ? null : $diisi->avg();
-            $pengembangan = $semua->map(fn ($p) => ['nama' => $p[0]->nama, 'teks' => $p[1]?->pengembangan]);
+            $nama = Auditor::whereIn('id', $baris->pluck('auditor_id'))->pluck('nama', 'id');
+            $pengembangan = $baris->filter(fn ($b) => filled($b->pengembangan))
+                ->map(fn ($b) => ['nama' => $nama[$b->auditor_id] ?? '-', 'teks' => $b->pengembangan])->values();
+            if ($pengembangan->isEmpty()) {
+                $pengembangan = collect([['nama' => 'Semua auditor', 'teks' => null]]);
+            }
         }
 
         $skor = [
@@ -54,6 +62,13 @@ class PenilaianAuditorService
             'pelaporan' => $otomatis['pelaporan']['dasar'],
             'tindak_lanjut' => $otomatis['tindak_lanjut']['dasar'],
             'pengaduan' => $pengaduan === null ? 'Belum diinput' : 'Input manual Pemimpin Divisi',
+        ];
+        // Rumus ditampilkan di samping skor; datanya nanti diambil dari API E-Audit.
+        $rumus = [
+            'pelaksanaan' => 'Jumlah audit terlaksana ÷ jumlah audit di PKAT × 100',
+            'pelaporan' => 'LHA terbit tepat waktu (sesuai jatuh tempo) ÷ LHA yang sudah selesai × 100',
+            'tindak_lanjut' => 'Temuan jatuh tempo yang sudah ditindaklanjuti ÷ temuan jatuh tempo × 100',
+            'pengaduan' => 'Input manual Pemimpin Divisi (0–100)',
         ];
         $nama = [
             'pelaksanaan' => 'Pelaksanaan audit',
@@ -71,6 +86,7 @@ class PenilaianAuditorService
                 'bobot' => $bobot[$k],
                 'skor' => round($skor[$k], 2),
                 'dasar' => $dasar[$k],
+                'rumus' => $rumus[$k],
             ];
         }
 
@@ -85,8 +101,18 @@ class PenilaianAuditorService
 
     public function rerata(): float
     {
-        $auditors = Auditor::all();
+        $total = Auditor::count();
+        if ($total === 0) {
+            return 0;
+        }
 
-        return $auditors->isEmpty() ? 0 : $auditors->avg(fn ($a) => $this->hitung($a)['skor']);
+        // Auditor tanpa penilaian maupun laporan punya skor yang sama, jadi dihitung sekali (id -1 = tidak ada data).
+        $ber = Auditor::whereIn('id', PenilaianAuditor::select('auditor_id'))
+            ->orWhereIn('id', LaporanAudit::whereNotNull('auditor_id')->select('auditor_id'))
+            ->get();
+        $kosong = $this->hitung((new Auditor)->forceFill(['id' => -1]))['skor'];
+        $jumlah = $ber->sum(fn ($a) => $this->hitung($a)['skor']) + ($total - $ber->count()) * $kosong;
+
+        return $jumlah / $total;
     }
 }

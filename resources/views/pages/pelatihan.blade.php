@@ -25,6 +25,7 @@
         @endforeach
         </tbody>
     </table>
+    @include('partials.paging', ['halaman' => $halaman, 'satuan' => 'auditor'])
 </section>
 
 <section class="panel">
@@ -35,7 +36,7 @@
         <label>Auditor
             <select name="auditor_id" required>
                 <option value="">Pilih auditor</option>
-                @foreach ($auditors as $a)
+                @foreach ($pilihan as $a)
                     <option value="{{ $a->id }}" @selected(old('auditor_id') == $a->id)>{{ $a->nama }}</option>
                 @endforeach
             </select>
@@ -54,13 +55,13 @@
     </form>
 </section>
 
-@if ($auditors->flatMap->pelatihans->isNotEmpty())
+@if ($riwayat->flatMap->pelatihans->isNotEmpty())
     <section class="panel">
         <h3>Kelola riwayat</h3>
         <table>
             <thead><tr><th>Auditor</th><th>Jenis</th><th>Nama</th><th>Penyelenggara</th><th></th></tr></thead>
             <tbody>
-            @foreach ($auditors as $a)
+            @foreach ($riwayat as $a)
                 @foreach ($a->pelatihans as $p)
                     <tr>
                         <td>{{ $a->nama }}</td><td>{{ $p->jenis }}</td><td>{{ $p->nama }}</td><td>{{ $p->penyelenggara }}</td>

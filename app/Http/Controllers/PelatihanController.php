@@ -12,10 +12,15 @@ class PelatihanController extends Controller
 {
     public function index(Request $request)
     {
+        $milik = fn ($q) => $q->when(! $request->user()->isPindiv(), fn ($q) => $q->where('id', $request->user()->auditor_id));
+
         return view('pages.pelatihan', [
-            'auditors' => Auditor::with(['pelatihans' => fn ($q) => $q->orderBy('tanggal')])
-                ->when(! $request->user()->isPindiv(), fn ($q) => $q->where('id', $request->user()->auditor_id))
-                ->orderBy('id')->get(),
+            // Riwayat dibagi per halaman; daftar pilihan auditor di form hanya memuat id dan nama.
+            'halaman' => $halaman = $milik(Auditor::with(['pelatihans' => fn ($q) => $q->orderBy('tanggal')]))
+                ->orderBy('id')->paginate(25)->withQueryString(),
+            'auditors' => collect($halaman->items()),
+            'pilihan' => $milik(Auditor::query())->orderBy('nama')->get(['id', 'nama']),
+            'riwayat' => $milik(Auditor::query())->has('pelatihans')->with(['pelatihans' => fn ($q) => $q->orderBy('tanggal')])->orderBy('id')->get(),
             'jenisList' => PelatihanAuditor::JENIS,
         ]);
     }
