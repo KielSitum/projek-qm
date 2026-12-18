@@ -3,7 +3,9 @@
 namespace App\Http\Controllers;
 
 use App\Models\ExitMeeting;
+use App\Models\JadwalPkat;
 use App\Models\LaporanAudit;
+use App\Models\RatingAudit;
 use App\Models\RatingPkat;
 use App\Models\TahunRating;
 use App\Models\UnitKerja;
@@ -21,16 +23,19 @@ class PkatController extends Controller
     {
         // RHP kantor cabang menentukan: tepat 1 tidak dihitung, lebih dari 1 menambah target PKAT
         // (untuk kantor cabang itu dan kantor cabang pembantunya). Kosong = belum diinput, tetap dihitung.
+        $tahunPkat = $this->tahunPkat($request->query('th'));
         $laporans = LaporanAudit::with('unitKerja.induk')
-            ->where('tahun_pkat', config('audit.tahun_pkat'))
+            ->where('tahun_pkat', $tahunPkat)
             ->get()
             ->filter(fn ($l) => $l->unitKerja->rhp_penentu !== 1)
             ->values();
 
         $units = UnitKerja::with('induk')->orderBy('nama')->get();
-        $anak = ['Kantor Cabang Pembantu', 'UPT', 'Payment Point'];
+        $anak = ['Kantor Cabang Pembantu', 'UPT', 'Payment Point', 'Kantor Kas'];
 
-        $realisasi = collect(config('audit.jenis_unit'))->map(function ($jenis) use ($laporans, $units, $anak) {
+        $jadwal = JadwalPkat::where('tahun', $tahunPkat)->get()->keyBy('jenis');
+
+        $realisasi = collect(config('audit.jenis_unit'))->map(function ($jenis) use ($laporans, $units, $anak, $jadwal) {
             $set = $laporans->filter(fn ($l) => $l->unitKerja->jenis === $jenis);
             $terbit = $set->where('status', LaporanAudit::TERBIT)->count();
             $daftar = $units->where('jenis', $jenis);
@@ -42,12 +47,19 @@ class PkatController extends Controller
                 : $set->filter(fn ($l) => $l->unitKerja->rhp_penentu === null)->count()
                     + $daftar->filter(fn ($u) => $u->rhp_penentu > 1)->count();
 
+            // Tanggal pelaksanaan diambil dari tanggal audit laporan jenis ini (rentang bila lebih dari satu).
+            $tglAudit = $set->pluck('tanggal_audit')->filter()->sort()->values();
+
             return [
                 'jenis' => $jenis,
+                'rencana' => $jadwal[$jenis]->tanggal_rencana ?? null,
+                'due' => $jadwal[$jenis]->due_date ?? null,
+                'mulai' => $tglAudit->first(),
+                'selesai' => $tglAudit->last(),
                 'target' => $target,
                 'terbit' => $terbit,
                 'proses' => max($target - $terbit, 0),
-                'kantor' => $daftar->whereIn('jenis', array_merge(['Kantor Cabang'], $anak))->values(),
+                'kantor' => $daftar->whereIn('jenis', array_merge(['Kantor Cabang'], $anak))->sortBy('kode_kantor')->values(),
             ];
         });
         $total = [
@@ -77,18 +89,19 @@ class PkatController extends Controller
         });
 
         return view('pages.pkat', [
+            'tahunPkat' => $tahunPkat,
+            'opsiTahunPkat' => LaporanAudit::distinct()->pluck('tahun_pkat')->map(fn ($t) => (int) $t)
+                ->push((int) config('audit.tahun_pkat'), $tahunPkat)->unique()->sortDesc()->values()->all(),
             'realisasi' => $realisasi,
             'total' => $total,
             'sladata' => $sladata,
-            'daftarCabang' => collect(config('jaringan_kantor.kantor_cabang'))->unique()->sort()->values(),
-            'daftarKcp' => collect(config('jaringan_kantor.kantor_cabang_pembantu')),
+            'daftarCabang' => $units->where('jenis', 'Kantor Cabang')->pluck('nama')->sort()->values(),
+            'daftarKcp' => $units->where('jenis', 'Kantor Cabang Pembantu')->pluck('nama')->sort()->values(),
+            'daftarKas' => $units->where('jenis', 'Kantor Kas')->pluck('nama')->sort()->values(),
             'exitMeetings' => ExitMeeting::orderByRaw('tanggal_pelaksanaan is null')->orderByDesc('tanggal_pelaksanaan')->orderBy('id')->get(),
-            'daftarUnit' => UnitKerja::pluck('nama')
-                ->merge(config('jaringan_kantor.kantor_cabang'))->merge(config('jaringan_kantor.kantor_cabang_pembantu'))
-                ->merge(config('jaringan_kantor.upt'))->merge(config('jaringan_kantor.payment_point'))
-                ->unique()->sort()->values(),
-            'daftarUpt' => collect(config('jaringan_kantor.upt')),
-            'daftarPp' => collect(config('jaringan_kantor.payment_point')),
+            'daftarUnit' => $units->pluck('nama')->sort()->values(),
+            'daftarUpt' => $units->where('jenis', 'UPT')->pluck('nama')->sort()->values(),
+            'daftarPp' => $units->where('jenis', 'Payment Point')->pluck('nama')->sort()->values(),
             'cari' => $cari = trim((string) $request->query('cari')),
             'tahunRating' => $tahunRating = $this->tahunRating($request->query('tahun'), $request->boolean('tambah')),
             'opsiTahun' => $this->opsiTahun($tahunRating),
@@ -106,22 +119,48 @@ class PkatController extends Controller
         ]);
     }
 
-    /** Semua kantor cabang dan KCP (sudah dinilai atau belum), ditambah unit lain yang sudah punya rating. */
+    /** Tahun realisasi dari filter; di luar rentang 2000–2100 dipakai tahun PKAT berjalan. */
+    private function tahunPkat(mixed $tahun): int
+    {
+        $tahun = (int) $tahun;
+
+        return $tahun >= 2000 && $tahun <= 2100 ? $tahun : (int) config('audit.tahun_pkat');
+    }
+
+    public function updateJadwal(Request $request): RedirectResponse
+    {
+        $data = $request->validate([
+            'tahun' => ['required', 'integer', 'between:2000,2100'],
+            'jenis' => ['required', Rule::in(config('audit.jenis_unit'))],
+            'tanggal_rencana' => ['nullable', 'date'],
+            'due_date' => ['nullable', 'date', 'after_or_equal:tanggal_rencana'],
+        ], ['date' => 'Tanggal tidak valid.', 'after_or_equal' => 'Due date tidak boleh sebelum tanggal rencana.']);
+        JadwalPkat::updateOrCreate(
+            ['tahun' => $data['tahun'], 'jenis' => $data['jenis']],
+            ['tanggal_rencana' => $data['tanggal_rencana'] ?? null, 'due_date' => $data['due_date'] ?? null],
+        );
+
+        return redirect()->route('pkat.index', ['th' => $data['tahun']])
+            ->with('status', 'Jadwal '.$data['jenis'].' tahun '.$data['tahun'].' berhasil disimpan.');
+    }
+
+    /** Semua kantor cabang, KCP, UPT, dan kantor kas (sudah dinilai atau belum). */
     private function daftarRating(int $tahun)
     {
-        $db = UnitKerja::all()->keyBy('nama');
         $ratingTahun = RatingPkat::where('tahun', $tahun)->pluck('rating', 'unit_kerja_id');
-        $baris = collect(['Kantor Cabang' => 'kantor_cabang', 'Kantor Cabang Pembantu' => 'kantor_cabang_pembantu', 'Kantor Kas' => 'kantor_kas'])
-            ->flatMap(fn ($kunci, $jenis) => collect(config("jaringan_kantor.$kunci"))->map(fn ($nama) => [$jenis, $nama]));
+        $ratingAudit = RatingAudit::where('tahun', $tahun)->pluck('rating', 'unit_kerja_id');
+        $urutan = ['Kantor Cabang' => 1, 'Kantor Cabang Pembantu' => 2, 'UPT' => 3, 'Kantor Kas' => 4];
 
-        return $baris->map(fn ($b) => (object) [
-            'id' => $db[$b[1]]->id ?? null,
-            'jenis' => $b[0],
-            'singkatan' => ['Kantor Cabang' => 'KC', 'Kantor Cabang Pembantu' => 'KCP', 'Kantor Kas' => 'KK'][$b[0]] ?? $b[0],
-            'nama' => $b[1],
-            'rating_pkat' => $ratingTahun[$db[$b[1]]->id ?? 0] ?? null,
-            'rating_audit' => $db[$b[1]]->rating_audit ?? null,
-        ])->sortBy([['jenis', 'asc'], ['nama', 'asc']])->values();
+        return UnitKerja::whereIn('jenis', array_keys($urutan))->get()
+            ->map(fn ($u) => (object) [
+                'id' => $u->id,
+                'jenis' => $u->jenis,
+                'singkatan' => $u->singkatan,
+                'nama' => $u->nama,
+                'kode' => $u->kode_kantor,
+                'rating_pkat' => $ratingTahun[$u->id] ?? null,
+                'rating_audit' => $ratingAudit[$u->id] ?? null,
+            ])->sortBy([[fn ($u) => $urutan[$u->jenis], 'asc'], ['nama', 'asc']])->values();
     }
 
     /** Tahun dari filter; di luar rentang 2000–2100 dipakai tahun PKAT berjalan. */
@@ -188,22 +227,17 @@ class PkatController extends Controller
             ->with('status', 'Rating '.$unitKerja->nama.' tahun '.$tahun.' berhasil dihapus.');
     }
 
-    /** Jenis unit dari daftar jaringan kantor; selain itu dianggap Unit Kerja Khusus. */
+    /** Jenis unit dari data kantor; nama yang belum terdaftar dianggap Unit Kerja Khusus. */
     private function jenisUnit(string $nama): string
     {
-        $jenis = collect([
-            'Kantor Cabang' => 'kantor_cabang', 'Kantor Cabang Pembantu' => 'kantor_cabang_pembantu',
-            'UPT' => 'upt', 'Payment Point' => 'payment_point', 'Kantor Kas' => 'kantor_kas',
-        ])->search(fn ($kunci) => in_array($nama, config("jaringan_kantor.$kunci"), true));
-
-        return $jenis ?: 'Unit Kerja Khusus';
+        return UnitKerja::where('nama', $nama)->value('jenis') ?? 'Unit Kerja Khusus';
     }
 
     public function store(Request $request): RedirectResponse
     {
         $rules = [
             'unit' => ['required', 'array', 'min:1', 'max:50'],
-            'unit.*.jenis' => ['required', Rule::in(['Kantor Cabang', 'Kantor Cabang Pembantu', 'UPT', 'Payment Point'])],
+            'unit.*.jenis' => ['required', Rule::in(['Kantor Cabang', 'Kantor Cabang Pembantu', 'UPT', 'Payment Point', 'Kantor Kas'])],
             'unit.*.rhp' => ['required', 'integer', 'min:0', 'max:65535'],
         ];
         foreach (array_keys((array) $request->input('unit')) as $i) {
@@ -255,14 +289,14 @@ class PkatController extends Controller
     public function storeSla(Request $request): RedirectResponse
     {
         $data = $request->validate([
-            'unit_kerja' => ['required', 'string', 'max:100', Rule::in(config('jaringan_kantor.kantor_cabang'))],
+            'unit_kerja' => ['required', 'string', 'max:100', Rule::exists('unit_kerjas', 'nama')->where('jenis', 'Kantor Cabang')],
             'nomor_lha' => ['nullable', 'string', 'max:30', 'unique:laporan_audits,nomor_lha'],
             'tanggal_pra_exit' => ['required', 'date'],
             'tanggal_approval' => ['nullable', 'date'],
             'tanggal_dirut' => ['nullable', 'date'],
             'tanggal_dewan_komisaris' => ['nullable', 'date'],
             'tanggal_direktur' => ['nullable', 'date'],
-        ], ['required' => 'Wajib diisi.', 'date' => 'Tanggal tidak valid.', 'unique' => 'Nomor LHA sudah ada.', 'in' => 'Pilih nama KC dari daftar.']);
+        ], ['required' => 'Wajib diisi.', 'date' => 'Tanggal tidak valid.', 'unique' => 'Nomor LHA sudah ada.', 'exists' => 'Pilih nama KC dari daftar.']);
 
         // Unit yang hanya ada di daftar jaringan kantor didaftarkan otomatis dengan jenis dari daftar itu.
         $nama = trim($data['unit_kerja']);

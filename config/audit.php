@@ -21,9 +21,9 @@ return [
     // Pilihan jabatan pada form tambah auditor (jabatan yang sudah ada di data ikut ditampilkan).
     'jabatan' => ['Pemimpin Auditor Wilayah', 'Auditor Wilayah'],
 
-    'jenis_audit' => ['Audit Berkala', 'Audit Rutin', 'Surveillance Audit', 'Audit Tematik', 'Surprise Audit'],
+    'jenis_audit' => ['Audit Berkala', 'Audit Rutin', 'Surveillance Audit', 'Audit Tematik', 'Surprise Audit', 'Exit Meeting'],
 
-    'jenis_unit' => ['Kantor Cabang', 'Kantor Cabang Pembantu', 'UPT', 'Payment Point', 'Divisi', 'Unit Kerja Khusus'],
+    'jenis_unit' => ['Kantor Cabang', 'Kantor Cabang Pembantu', 'UPT', 'Payment Point', 'Kantor Kas', 'Divisi', 'Unit Kerja Khusus'],
 
     // Rating unit kantor, dari terbaik ke terburuk.
     'rating_unit' => ['Strong', 'Satisfactory', 'Need Improvement', 'Need Significant Improvement', 'Unsatisfactory'],

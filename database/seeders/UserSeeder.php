@@ -8,7 +8,7 @@ use Illuminate\Database\Seeder;
 
 /**
  * Akun awal untuk percobaan: ID dan kata sandi sama.
- * Jalankan setelah AuditSeeder agar akun auditor tertaut ke data auditor.
+ * Jalankan setelah AuditorSeeder agar akun auditor tertaut ke data auditor.
  * Ganti kata sandi sebelum dipakai di lingkungan nyata.
  */
 class UserSeeder extends Seeder
@@ -24,7 +24,7 @@ class UserSeeder extends Seeder
         ]);
 
         // username => kode auditor di tabel auditors
-        foreach (['auditor1' => 'Auditor A', 'auditor2' => 'Auditor B'] as $username => $kode) {
+        foreach (['auditor1' => 'u1542', 'auditor2' => 'u3564'] as $username => $kode) {
             $auditor = Auditor::where('kode', $kode)->first();
 
             User::updateOrCreate(['username' => $username], [

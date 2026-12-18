@@ -1,0 +1,81 @@
+No	NPP	NAMA	GRADE	JABATAN	UNIT KERJA	PENEMPATAN	Jumlah
+1	1256.12091981.01082005	Abdilla Fansuri	G12	Pemimpin Divisi Audit Internal	Divisi Audit Internal	Divisi Audit Internal	
+2	1358.05071980.01082005	Rusdi Saleh Siregar	G9	Pemimpin Departemen Quality, Monitoring &  Dev	Divisi Audit Internal	Divisi Audit Internal	
+3	1160.04091979.11082004	Angki Prabowo	G8	Pemimpin Departemen General Audit I	Divisi Audit Internal	Divisi Audit Internal	
+4	1891.13021983.15032008	Joko Wicaksono	G8	Pemimpin Departemen Audit TI dan Digitalisasi	Divisi Audit Internal	Divisi Audit Internal	
+5	1540.01101979.01072006	Rialdi Mahbub	G8	Pemimpin Departemen General Audit II	Divisi Audit Internal	Divisi Audit Internal	
+6	1338.10121978.01082005	Muhammad Iskandar	G7	Pemimpin Departemen Audit Investigasi	Divisi Audit Internal	Divisi Audit Internal	
+7	1119.07081978.11082004	Leonard Franky Siregar	G10	Senior Auditor General Audit II	Divisi Audit Internal	Divisi Audit Internal	
+8	1355.07091976.01082005	Ronny S	G9	Audit Quality Assurance & Development Specialist	Divisi Audit Internal	Divisi Audit Internal	
+9	1730.11071984.15032008	Aja Muhammad Harri Alfani	G8	Auditor General Audit I	Divisi Audit Internal	Divisi Audit Internal	
+10	1176.10061979.11082004	Junita Dumasari Lubis	G7	Auditor General Audit II	Divisi Audit Internal	Divisi Audit Internal	
+11	1325.17091976.01082005	Khaeruddin Yusup	G7	Auditor General Audit II	Divisi Audit Internal	Divisi Audit Internal	
+12	1392.26061976.01082005	Zul Arianto	G7	Specialist Tindak lanjut Audit	Divisi Audit Internal	Divisi Audit Internal	
+13	2995.30081987.01072013	Alfan Hamonangan Harahap	G6	Auditor TI & Digitalisasi	Divisi Audit Internal	Divisi Audit Internal	
+14	1417.12031981.01082005	Hesti Cahyani	G6	Auditor General Audit I	Divisi Audit Internal	Divisi Audit Internal	
+15	1401.05071981.01082005	Dahliana Lubis	G5	Auditor General Audit II	Divisi Audit Internal	Divisi Audit Internal	
+16	3564.09121992.01022017	Muhammad Arif Azhar	G5	Auditor Investigasi	Divisi Audit Internal	Divisi Audit Internal	
+17	2587.24121986.01102011	Muhammad Harsono	G5	Auditor General Audit I	Divisi Audit Internal	Divisi Audit Internal	
+18	3413.11111990.01112016	Muhammad Zaen Nawawi	G5	Auditor TI & Digitalisasi	Divisi Audit Internal	Divisi Audit Internal	
+19	3418.10011992.01112016	Yessy Debora Sibarani	G5	Audit Quality Assurance & Development Specialist	Divisi Audit Internal	Divisi Audit Internal	
+20	"3615.26051992.01032018	"	Ishar Alamsyah Nasution	G4	Junior Auditor Investigasi	Divisi Audit Internal	Divisi Audit Internal	
+21	4008.12022000.06122021	Siti Azlika Salsabilla	G3	Officer Tindak lanjut Audit	Divisi Audit Internal	Divisi Audit Internal	
+22	1345.10091979.01082005	OK. Indra Mulya	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Tembung	Terpenuhi
+23	"2219.27051985.01062010	"	Dina Tarisma	G5	Auditor Wilayah I	Divisi Audit Internal	Cabang Tembung	Terpenuhi
+24	"2997.20051989.01072013	"	Andi Hankarsa Harefa	G5	Auditor Wilayah I	Divisi Audit Internal	Cabang Teluk Dalam	Terpenuhi
+25	"1277.20081981.01082005	"	Bram Ilhami Saragih	G8	Auditor Wilayah II	Divisi Audit Internal	Cabang Tebing Tinggi	Terpenuhi
+26	1780.03021983.15032008	Febro Landoasi Hutabarat	G7	Auditor Wilayah II	Divisi Audit Internal	Cabang Tarutung	Kurang
+27	1729.17081981.15032008	Aidil Fadli Mardia	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Syariah Tebing Tinggi	Terpenuhi
+28	2199.01121987.01062010	Yudha Praditya Kartiwa	G6	Auditor Wilayah I	Divisi Audit Internal	Cabang Syariah Tebing Tinggi	Terpenuhi
+29	1285.09041979.01082005	Deddy Rahmansyah Hutabarat	G9	Senior Auditor Wilayah I	Divisi Audit Internal	Cabang Syariah Sibolga	Terpenuhi
+30	1883.09071985.15032008	Edward Lubis	G7	Auditor Wilayah II	Divisi Audit Internal	Cabang Syariah Pematang Siantar	Kurang
+31	1242.03031980.11082004	Fifi Maharani	G8	Auditor Wilayah II	Divisi Audit Internal	Cabang Syariah Padang Sidimpuan	Kurang
+32	1241.08111980.11082004	Dicky Syahputra	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Syariah Medan Ringroad	Terpenuhi
+33	0816.01061972.01021996	Yunita	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Syariah Medan Ringroad	Terpenuhi
+34	1158.07121981.11082004	Alfitri Pasaribu	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Syariah Medan	Kurang
+35	1364.24081982.01082005	Sukron Samosir	G11	Senior Auditor Wilayah I	Divisi Audit Internal	Cabang Stabat	Terpenuhi
+36	1553.12111978.01072006	Syahril Rianto Sidabutar	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Stabat	Terpenuhi
+37	3023.29041988.01072013	Budi Arianto	G6	Auditor Wilayah II	Divisi Audit Internal	Cabang Sipirok	Kurang
+38	3060.12091986.01072013	Franky Sitorus	G5	Auditor Wilayah II	Divisi Audit Internal	Cabang Sidikalang	Kurang
+39	1778.15041983.15032008	Fandi Ahmad Tarigan	G6	Auditor Wilayah I	Divisi Audit Internal	Cabang Sibuhuan	Kurang
+40	1800.07081981.15032008	Irwansyah Silalahi	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Sibolga	Terpenuhi
+41	2195.29031985.01062010	Topan Tornado	G6	Auditor Wilayah II	Divisi Audit Internal	Cabang Sei Rampah	Kurang
+42	3231.07081987.01072013	Ricky Holmes Sinaga	G4	Junior Auditor Wilayah I	Divisi Audit Internal	Cabang Rantau Prapat	Kurang
+43	1205.05121979.11082004	Todi Syahputra Idris	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Pematang Raya	Kurang
+44	1714.13101973.09072007	Dedi Hermawan	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Pekanbaru	Terpenuhi
+45	1735.10111981.15032008	Alwan Sudarso	G5	Auditor Wilayah I	Divisi Audit Internal	Cabang Panyabungan	Kurang
+46	1847.30071982.15032008	Reymond Julianto Damanik	G6	Auditor Wilayah I	Divisi Audit Internal	Cabang Pangururan	Kurang
+47	1334.16051977.01082005	Morhotma Siahaan	G7	Auditor Wilayah II	Divisi Audit Internal	Cabang Pandan	Kurang
+48	1528.03051979.01072006	Muhammad Fadhil Daulay	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Ngumban Surbakti	Terpenuhi
+49	2265.25061986.01062010	Putri Elvi Nazlia Nasution	G6	Auditor Wilayah I	Divisi Audit Internal	Cabang Ngumban Surbakti	Terpenuhi
+50	1700.27121973.05062007	Sumantri Harto Pranoto	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Melawai	Terpenuhi
+51	1129.03111977.11082004	Novri Wahyu Perdana	G11	Senior Auditor Wilayah I	Divisi Audit Internal	Cabang Medan Sukaramai	Terpenuhi
+52	1486.26101980.01072006	Baginda Irwansyah Nasution	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Medan Sukaramai	Terpenuhi
+53	1103.06011977.11082004	Dede Ashadi	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Medan Iskandar Muda	Terpenuhi
+54	"1301.23051981.01082005	"	Ganda Mirfa Lubis	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Medan Iskandar Muda	Terpenuhi
+55	1131.31101978.11082004	Oloandy Sitanggang	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Lubuk Pakam	Terpenuhi
+56	1354.07081980.01082005	Robby Putra Zaluchu	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Lubuk Pakam	Terpenuhi
+57	2486.13011984.01102011	Bachrul Jefry Andus Sitanggang	G6	Auditor Wilayah I	Divisi Audit Internal	Cabang Lima Puluh	Kurang
+58	2651.09071986.01102011	Sulaiman Mazlan	G6	Auditor Wilayah I	Divisi Audit Internal	Cabang Kota Pinang	Kurang
+59	1154.05061978.11082004	Winfrid B.T Manullang	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Koordinator Pematang Siantar	Kurang
+60	1288.06031980.01082005	Doly Murdah Harahap	G8	Auditor Wilayah II	Divisi Audit Internal	Cabang Koordinator Padang Sidimpuan	Terpenuhi
+61	3829.28061983.21022020	Sandi Sanjaya	G4	Junior Auditor Wilayah II	Divisi Audit Internal	Cabang Koordinator Padang Sidimpuan	Terpenuhi
+62	1322.19101977.01082005	Jackson Aruntara Siagian	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Koordinator Medan	Terpenuhi
+63	1278.04061977.01082005	Bryliandana Setiawan	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Koordinator Medan	Terpenuhi
+64	2224.23031986.01062010	Fatma Zuleira Sinaga	G6	Auditor Wilayah I	Divisi Audit Internal	Cabang Koordinator Medan	Terpenuhi
+65	3565.04031993.01022017	Rafika Dewi Aulia Batubara	G4	Junior Auditor Wilayah I	Divisi Audit Internal	Cabang Koordinator Medan	Terpenuhi
+66	1271.18021978.01082005	Arya Chandra	G8	Auditor Wilayah II	Divisi Audit Internal	Cabang Kisaran	Terpenuhi
+67	1759.03091984.15032008	Dedy Kurniawan S	G6	Auditor Wilayah II	Divisi Audit Internal	Cabang Kisaran	Terpenuhi
+68	1473.27101979.01072006	Achmad Sodikin	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Kampung Lalang	Terpenuhi
+69	1163.13081979.11082004	Daniel Rudi Salam Silaban	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Kampung Lalang	Terpenuhi
+70	1773.18111983.15032008	Erik Suryadi Mangapul Hutauruk	G7	Auditor Wilayah II	Divisi Audit Internal	Cabang Kabanjahe	Kurang
+71	1151.30031979.11082004	Titis Budi Prihatin	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Gunung Tua	Kurang
+72	1286.03061978.01082005	Dedisman Zega	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Gunung Sitoli	Terpenuhi
+73	1886.11011983.15032008	Fendry Sekhi Hulu	G7	Auditor Wilayah I	Divisi Audit Internal	Cabang Gunung Sitoli	Terpenuhi
+74	1118.21121979.11082004	Kristian W. Sitanggang	G8	Auditor Wilayah II	Divisi Audit Internal	Cabang Dolok Sanggul	Terpenuhi
+75	1002.14091972.01021998	M Israk Wahyudi	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Binjai	Terpenuhi
+76	1250.19011981.11082004	Nurleyla Hasibuan	G8	Auditor Wilayah I	Divisi Audit Internal	Cabang Binjai	Terpenuhi
+77	"1751.29121981.15032008	"	Chrisman TP Sibarani	G7	Auditor Wilayah II	Divisi Audit Internal	Cabang Balige	Kurang
+78	2482.09111986.01102011	Armando Akselanor	G4	Junior Auditor Wilayah II	Divisi Audit Internal	Cabang Aek Kanopan	Kurang
+79	1497.22071980.01072006	Dolly Maulana Harahap				Cabang Tanjung Balai	Kosong
+80	2247.28041984.01062010	Malrina Atsumi Sari Lubis				Cabang Batam	Kosong

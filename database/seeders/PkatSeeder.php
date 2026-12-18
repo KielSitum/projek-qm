@@ -6,7 +6,6 @@ use App\Models\ExitMeeting;
 use App\Models\LaporanAudit;
 use App\Models\RatingPkat;
 use App\Models\TahunRating;
-use App\Models\UnitKerja;
 use Illuminate\Database\Seeder;
 
 /**
@@ -697,15 +696,18 @@ class PkatSeeder extends Seeder
 
     public function run(): void
     {
-        $unit = [];
-        foreach (self::UNIT as [$nama, $jenis, $rhp]) {
-            $unit[$nama] = UnitKerja::updateOrCreate(['nama' => $nama], ['jenis' => $jenis, 'jumlah_rhp' => $rhp]);
+        // Daftar kantor mengikuti UnitKerjaSeeder; nama lama dicocokkan ke kantor baru, yang tidak ada dilewati.
+        foreach (self::UNIT as [$nama, , $rhp]) {
+            UnitKerjaSeeder::cari($nama)?->update(['jumlah_rhp' => $rhp]);
         }
 
         foreach (self::RATING as $tahun => $daftar) {
             foreach ($daftar as $nama => $rating) {
+                if (! $kantor = UnitKerjaSeeder::cari($nama)) {
+                    continue;
+                }
                 RatingPkat::updateOrCreate(
-                    ['unit_kerja_id' => $unit[$nama]->id, 'tahun' => $tahun],
+                    ['unit_kerja_id' => $kantor->id, 'tahun' => $tahun],
                     ['rating' => $rating],
                 );
             }
@@ -723,10 +725,13 @@ class PkatSeeder extends Seeder
         }
 
         foreach (self::SLA as [$nomor, $tahun, $kantor, $aktivitas, $status, $audit, $pra, $approval, $dirut, $dewan, $direktur, $terbit]) {
+            if (! $kantorBaru = UnitKerjaSeeder::cari($kantor)) {
+                continue;
+            }
             LaporanAudit::updateOrCreate(['nomor_lha' => $nomor], [
                 'tahun_pkat' => $tahun,
-                'unit_kerja_id' => $unit[$kantor]->id,
-                'aktivitas' => $aktivitas,
+                'unit_kerja_id' => $kantorBaru->id,
+                'aktivitas' => str_replace($kantor, $kantorBaru->nama, $aktivitas),
                 'status' => $status,
                 'tanggal_audit' => $audit,
                 'tanggal_pra_exit' => $pra,

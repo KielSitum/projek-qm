@@ -8,13 +8,17 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class UnitKerja extends Model
 {
-    protected $fillable = ['nama', 'jenis', 'induk_id', 'jumlah_rhp', 'rating_pkat', 'rating_audit'];
+    protected $fillable = [
+        'kode_kantor', 'nama', 'jenis', 'id_jenis_kantor', 'id_kelas_kantor', 'induk_cabang', 'induk_cabkor', 'alamat_kantor',
+        'induk_id', 'jumlah_rhp', 'rating_pkat', 'rating_audit',
+    ];
 
     public function getSingkatanAttribute(): string
     {
         return match ($this->jenis) {
             'Kantor Cabang' => 'KC',
             'Kantor Cabang Pembantu' => 'KCP',
+            'Kantor Kas' => 'KK',
             'Unit Kerja Khusus' => 'UKK',
             default => $this->jenis,
         };

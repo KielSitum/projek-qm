@@ -2,8 +2,12 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\CatatanEksternal;
+use App\Models\KategoriDokumen;
 use App\Models\LaporanAudit;
+use App\Models\RatingAudit;
 use App\Models\RatingPkat;
+use App\Models\TahunRating;
 use App\Models\Rekomendasi;
 use App\Models\Temuan;
 use App\Services\PenilaianAuditorService;
@@ -73,18 +77,37 @@ class DashboardController extends Controller
             'label' => 'Lihat QA',
         ];
 
-        // Audit Rating mengikuti rating PKAT yang diinput di halaman PKAT & Audit Rating, per tahun.
+        // Audit Rating mengikuti rating audit yang diinput di halaman PKAT & Audit Rating, per tahun.
         $tahunSekarang = (int) config('audit.tahun_pkat');
-        $opsiTahunRating = RatingPkat::distinct()->pluck('tahun')->map(fn ($t) => (int) $t)
+        // Pilihan tahun sama dengan filter di halaman PKAT & Audit Rating.
+        $opsiTahunRating = RatingPkat::distinct()->pluck('tahun')->merge(TahunRating::pluck('tahun'))->map(fn ($t) => (int) $t)
             ->push($tahunSekarang)->unique()->sortDesc()->values();
         $ratingTahun = (int) $request->query('rating_tahun', $tahunSekarang);
         if (! $opsiTahunRating->contains($ratingTahun)) {
             $ratingTahun = $tahunSekarang;
         }
-        $hitung = RatingPkat::where('tahun', $ratingTahun)->selectRaw('rating, count(*) as n')->groupBy('rating')->pluck('n', 'rating');
+        $hitung = RatingAudit::where('tahun', $ratingTahun)->selectRaw('rating, count(*) as n')->groupBy('rating')->pluck('n', 'rating');
         $ratingHitung = collect(config('audit.rating_unit'))->mapWithKeys(fn ($r) => [$r => (int) ($hitung[$r] ?? 0)]);
 
+        // Temuan penilaian pihak eksternal: dari Laporan Wajib > Catatan Penilaian Pihak Eksternal.
+        $kategoriCatatan = KategoriDokumen::whereIn('kode', LibraryLaporanController::KODE_CATATAN)->pluck('id');
+        $opsiTahunTemuan = CatatanEksternal::whereIn('kategori_dokumen_id', $kategoriCatatan)->distinct()->pluck('tahun')
+            ->map(fn ($t) => (int) $t)->push($tahunSekarang)->unique()->sortDesc()->values();
+        $temuanTahun = (int) $request->query('temuan_tahun', $tahunSekarang);
+        if (! $opsiTahunTemuan->contains($temuanTahun)) {
+            $temuanTahun = $tahunSekarang;
+        }
+        $temuanHitung = CatatanEksternal::whereIn('kategori_dokumen_id', $kategoriCatatan)
+            ->where('tahun', $temuanTahun)
+            ->selectRaw('status, count(*) as n')->groupBy('status')->pluck('n', 'status');
+        $temuanSelesai = (int) ($temuanHitung['Selesai'] ?? 0);
+        $temuanProses = (int) ($temuanHitung['Dalam proses'] ?? 0);
+
         return view('pages.dashboard', [
+            'temuanTahun' => $temuanTahun,
+            'opsiTahunTemuan' => $opsiTahunTemuan,
+            'temuanSelesai' => $temuanSelesai,
+            'temuanProses' => $temuanProses,
             'ratingTahun' => $ratingTahun,
             'opsiTahunRating' => $opsiTahunRating,
             'ratingHitung' => $ratingHitung,
